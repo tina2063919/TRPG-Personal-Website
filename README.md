@@ -26,9 +26,9 @@
 
 1. 在網址後面加上 `#admin`，例如
    `https://tina2063919.github.io/TRPG-Personal-Website/#admin`
-2. 右下角會出現「登入」按鈕，貼上 token 即可
+2. 右上角會出現「登入」按鈕，貼上 token 即可
 3. Token 只會存在你這台瀏覽器（localStorage），不會傳到其他地方；
-   登入後右下角可隨時「登出」
+   登入後右上角可隨時「登出」
 
 ### 3. 可以做的事
 

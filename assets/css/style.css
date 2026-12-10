@@ -435,7 +435,7 @@ body.admin div.admin-only { display: block !important; }
 .row-actions { display: inline-flex; gap: 4px; }
 
 .admin-fab {
-  position: fixed; right: 20px; bottom: 20px; z-index: 50;
+  position: fixed; right: 20px; top: 16px; z-index: 50;
   display: flex; gap: 8px; align-items: center;
 }
 .admin-fab .btn { box-shadow: var(--shadow-lg); }

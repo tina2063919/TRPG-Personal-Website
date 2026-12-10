@@ -69,6 +69,7 @@ function logFields(logs, chars) {
     { key: "month", label: "月份", type: "select", options: [["", "未填"], ...Array.from({ length: 12 }, (_, i) => [String(i + 1), `${i + 1} 月`])] },
     { key: "system", label: "系統", suggest: uniq(["CoC 6th", "CoC 7th", "エモクロアTRPG", ...logs.map((x) => x.system)]) },
     { key: "ho", label: "HO（選填）", placeholder: "例：HO1 高中生" },
+    { key: "source", label: "劇本來源（網址）", placeholder: "https://" },
     { key: "replay", label: "團錄網址（選填）", placeholder: "https://…" },
     { key: "review", label: "心得網址（選填）", placeholder: "https://…" },
     { key: "cover", label: "主圖", type: "image" },
@@ -566,6 +567,7 @@ async function pageLog() {
   const { main } = await shell({ active: "logs", title: l ? l.title : "找不到紀錄", iconName: "checklist" });
   if (!l) return notFound(main, "logs.html", "遊玩紀錄");
   const charByName = (n) => chars.find((c) => norm(c.name) && (norm(c.name) === norm(n) || norm(n).startsWith(norm(c.name))));
+  const src = safeUrl(l.source);
 
   main.innerHTML = `
     <div class="crumbs"><a href="logs.html${l.role ? "#role=" + l.role : ""}">${icon("arrowLeft")} 遊玩紀錄</a><span style="flex:1"></span>
@@ -575,6 +577,7 @@ async function pageLog() {
       ${propRow("年份", "calendar", esc([l.year, parseInt(l.month, 10) ? `${parseInt(l.month, 10)} 月` : ""].filter(Boolean).join(" 年 ")))}
       ${propRow("系統", "dice", pill(l.system))}
       ${propRow("HO", "user", esc(l.ho))}
+      ${propRow("劇本來源", "link", src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(l.source)}</a>` : "")}
     </tbody></table>
     <div class="ext-links">
       ${extBtn(l.replay, "團錄")}${extBtn(l.review, "心得")}
