@@ -137,6 +137,35 @@
  "wishNote": "都可以提供AI機翻繁體文件（自己跑的）",
  "wish": [
   {
+   "name": "エモクロア TRPG",
+   "items": [
+    {
+     "title": "「幽罪」系列",
+     "url": "https://booth.pm/zh-tw/items/8493819"
+    },
+    {
+     "title": "Jewel",
+     "url": "https://booth.pm/zh-tw/items/8323064"
+    },
+    {
+     "title": "0に捧げるオントロジー",
+     "url": "https://booth.pm/zh-tw/items/8301642"
+    },
+    {
+     "title": "あらしの夜に生まれた悪魔",
+     "url": "https://booth.pm/zh-tw/items/5271395"
+    },
+    {
+     "title": "First Exorcism",
+     "url": "https://booth.pm/zh-tw/items/3741394"
+    },
+    {
+     "title": "また君に囁くもの",
+     "url": "https://talto.cc/projects/1IQ_C3x8b9iryEKPpCgn8"
+    }
+   ]
+  },
+  {
    "name": "CoC",
    "items": [
     {
@@ -198,35 +227,6 @@
     {
      "title": "████が消えた夏",
      "url": "https://talto.cc/projects/ci34dte3OHn5hH7JERb_Q"
-    }
-   ]
-  },
-  {
-   "name": "エモクロア TRPG",
-   "items": [
-    {
-     "title": "「幽罪」系列",
-     "url": "https://booth.pm/zh-tw/items/8493819"
-    },
-    {
-     "title": "Jewel",
-     "url": "https://booth.pm/zh-tw/items/8323064"
-    },
-    {
-     "title": "0に捧げるオントロジー",
-     "url": "https://booth.pm/zh-tw/items/8301642"
-    },
-    {
-     "title": "あらしの夜に生まれた悪魔",
-     "url": "https://booth.pm/zh-tw/items/5271395"
-    },
-    {
-     "title": "First Exorcism",
-     "url": "https://booth.pm/zh-tw/items/3741394"
-    },
-    {
-     "title": "また君に囁くもの",
-     "url": "https://talto.cc/projects/1IQ_C3x8b9iryEKPpCgn8"
     }
    ]
   }
