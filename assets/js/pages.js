@@ -628,7 +628,7 @@ async function pageCharacters() {
       (!q || norm([c.name, ...(c.jobs || []), ...(c.tags || []), ...(c.profile || []).map((p) => p.v)].join(" ")).includes(q)));
     $("#count").textContent = `共 ${rows.length} 位${rows.length !== all.length ? `（全部 ${all.length}）` : ""}`;
     $("#list").innerHTML = rows.map((c) => `
-      <a class="gcard portrait" href="character.html?id=${encodeURIComponent(c.id)}">
+      <a class="gcard portrait${c.lost ? " lost" : ""}" href="character.html?id=${encodeURIComponent(c.id)}">
         <div class="thumb">${thumb(c.portrait || c.cover, c.name)}
           ${c.lost ? `<span class="badge-r">${pill("撕卡", "warn")}</span>` : ""}
           <span class="badge">${pill(c.system, "purple")}</span></div>
