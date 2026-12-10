@@ -209,9 +209,10 @@ async function pageScenarios() {
         <option value="yes" ${st.ccf === "yes" ? "selected" : ""}>已有房間</option>
         <option value="no" ${st.ccf === "no" ? "selected" : ""}>尚無房間</option>
       </select>
+      <button class="btn" id="tagToggle" aria-expanded="false"></button>
       <button class="btn primary admin-only" id="add">${icon("plus")}新增團本</button>
     </div>
-    <div class="chipbar" id="tags">${tags.map((t) => `<button class="chip ${st.tag.split(",").includes(t) ? "on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    <div class="chipbar tag-area" id="tags">${tags.map((t) => `<button class="chip ${st.tag.split(",").includes(t) ? "on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
     <div class="sortbar">
       <p class="count" id="count"></p><span style="flex:1"></span>
       <select class="select" id="sort">
@@ -243,6 +244,9 @@ async function pageScenarios() {
         return st.dir === "desc" ? -c : c;
       });
     }
+    const open = main.classList.contains("show-tags");
+    $("#tagToggle").innerHTML = `元素${selTags.length ? `（已選 ${selTags.length}）` : ""} ${open ? "▴" : "▾"}`;
+    $("#tagToggle").setAttribute("aria-expanded", open);
     $("#sort").value = st.sort;
     $("#dir").textContent = st.dir === "asc" ? "▲ 升冪" : "▼ 降冪";
     $("#dir").disabled = !st.sort;
@@ -252,7 +256,7 @@ async function pageScenarios() {
           <div class="thumb">${thumb(s.cover, s.title)}<span class="badge">${pill(s.system, "purple")}</span>${s.ccf ? `<span class="badge-r">${pill("CCF", "grad")}</span>` : ""}</div>
           <div class="body"><div class="name">${esc(s.title)}</div>
             <div class="meta">${esc([s.players, s.info?.["時間"]].filter(Boolean).join("・"))}</div>
-            ${(s.tags || []).length ? pills(s.tags) : ""}</div>
+            ${(s.tags || []).length ? `<div class="tag-area">${pills(s.tags)}</div>` : ""}</div>
         </a>`).join("") || '<div class="empty" style="grid-column:1/-1">沒有符合條件的團本</div>';
   };
 
@@ -263,7 +267,9 @@ async function pageScenarios() {
     st.tag = $$("#tags .chip.on").map((x) => x.dataset.t).join(",");
     draw();
   }));
-  $("#sort").onchange = (e) => { st.sort = e.target.value; st.dir = "asc"; draw(); };
+  main.classList.toggle("show-tags", !!st.tag);
+  $("#tagToggle").onclick = () => { main.classList.toggle("show-tags"); draw(); };
+  $("#sort").onchange =(e) => { st.sort = e.target.value; st.dir = "asc"; draw(); };
   $("#dir").onclick = () => { st.dir = st.dir === "asc" ? "desc" : "asc"; draw(); };
   $("#add").onclick = () => crud({ store: "scenarios", all, title: "團本", fields: scenarioFields(all), folder: "scenarios", detail: "scenario.html", list: "scenarios.html", defaults: { players: "單人", info: {} } });
   draw();
@@ -475,7 +481,7 @@ const logLink = (l) => `<a href="log.html?id=${encodeURIComponent(l.id)}">${icon
 async function pageLogs() {
   const { main } = await shell({ active: "logs", title: "遊玩紀錄", iconName: "checklist" });
   const [all, chars] = await Promise.all([Store.load("logs"), Store.load("characters")]);
-  const D = { role: "", q: "", sys: "", year: "" };
+  const D = { role: "", q: "", sys: "", year: "", sort: "", dir: "asc" };
   const st = hashState(D);
   const systems = uniq(all.map((x) => x.system)).sort();
   const years = uniq(all.map((x) => x.year)).sort().reverse();
@@ -493,7 +499,11 @@ async function pageLogs() {
       <select class="select" id="year">${options(years, st.year, "全部年份")}</select>
       <button class="btn primary admin-only" id="add">${icon("plus")}新增紀錄</button>
     </div>
-    <div id="list"></div>`;
+    <p class="count" id="count"></p>
+    <div class="db"><div class="db-scroll"><table class="dbt responsive">
+      <thead><tr>
+        <th data-s="title">劇本名稱</th><th data-s="role">身份</th><th data-s="year">年份</th><th class="nosort">玩家姓名</th>
+      </tr></thead><tbody id="rows"></tbody></table></div></div>`;
 
   const draw = () => {
     writeHash(st, D);
@@ -502,18 +512,30 @@ async function pageLogs() {
     const rows = all.filter((l) =>
       (!st.role || l.role === st.role) && (!st.sys || l.system === st.sys) && (!st.year || l.year === st.year) &&
       (!q || norm([l.title, l.ho, ...(l.members || []).flatMap((m) => [m.character, m.player])].join(" ")).includes(q)));
-    const byYear = {};
-    rows.forEach((l) => (byYear[l.year || "未填年份"] = byYear[l.year || "未填年份"] || []).push(l));
-    const ys = Object.keys(byYear).sort().reverse();
-    $("#list").innerHTML = ys.map((y) => `
-      <div class="year-head">${esc(y)}<span class="n">${byYear[y].length} 篇</span></div>
-      <div class="grid">${byYear[y].map((l) => `
-        <a class="gcard" href="log.html?id=${encodeURIComponent(l.id)}">
-          <div class="thumb">${thumb(l.cover, l.title)}<span class="badge">${pill(l.role === "GM" ? "GM 帶團" : "PL 跑團", l.role === "GM" ? "grad" : "")}</span></div>
-          <div class="body"><div class="name">${esc(l.title)}</div>
-            <div class="meta">${esc([l.system, l.ho].filter(Boolean).join("・"))}</div></div>
-        </a>`).join("")}</div>`).join("") || '<div class="empty">沒有符合條件的紀錄</div>';
+    const val = (l) => String(l[st.sort] || "");
+    const sorted = rows.map((l, i) => [l, i]).sort(([a, i], [b, j]) => {
+      const c = st.sort === "year" || !st.sort
+        ? val(a).localeCompare(val(b)) * (st.sort ? 1 : -1)
+        : val(a).localeCompare(val(b), "ja");
+      return (st.dir === "desc" ? -c : c) || i - j;
+    }).map(([l]) => l);
+    $$("th[data-s]", main).forEach((th) => {
+      th.querySelector(".arrow")?.remove();
+      if (th.dataset.s === st.sort) th.insertAdjacentHTML("beforeend", `<span class="arrow">${st.dir === "asc" ? "▲" : "▼"}</span>`);
+    });
+    $("#count").textContent = `共 ${rows.length} 篇${rows.length !== all.length ? `（全部 ${all.length}）` : ""}`;
+    $("#rows").innerHTML = sorted.map((l) => `<tr>
+        <td class="title"><a href="log.html?id=${encodeURIComponent(l.id)}">${esc(l.title)}</a></td>
+        <td data-label="身份">${pill(l.role === "GM" ? "GM 帶團" : l.role === "PL" ? "PL 跑團" : l.role, l.role === "GM" ? "grad" : "")}</td>
+        <td data-label="年份">${esc(l.year || "—")}</td>
+        <td data-label="玩家">${pills(uniq((l.members || []).map((m) => (m.player || "").trim()).filter(Boolean)), "soft")}</td>
+      </tr>`).join("") || `<tr><td colspan="4" class="empty">沒有符合條件的紀錄</td></tr>`;
   };
+  $$("th[data-s]", main).forEach((th) => (th.onclick = () => {
+    if (st.sort === th.dataset.s) st.dir = st.dir === "asc" ? "desc" : "asc";
+    else { st.sort = th.dataset.s; st.dir = th.dataset.s === "year" ? "desc" : "asc"; }
+    draw();
+  }));
   $$(".tab", main).forEach((t) => (t.onclick = () => { st.role = t.dataset.r; draw(); }));
   $("#q").oninput = (e) => { st.q = e.target.value; draw(); };
   ["sys", "year"].forEach((k) => ($("#" + k).onchange = (e) => { st[k] = e.target.value; draw(); }));

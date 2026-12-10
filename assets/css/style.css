@@ -297,6 +297,9 @@ table.dbt { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .gcard .meta { font-size: .82rem; color: var(--muted); }
 .gcard .pills { gap: 4px; margin-top: 2px; }
 .gcard .body .pill { font-size: .72rem; }
+.tag-area { display: none; }
+.show-tags .tag-area { display: block; }
+.show-tags .chipbar.tag-area { display: flex; }
 .sortbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .sortbar .count { margin: 0; }
 .year-head {
