@@ -212,12 +212,18 @@ async function pageScenarios() {
       <button class="btn primary admin-only" id="add">${icon("plus")}新增團本</button>
     </div>
     <div class="chipbar" id="tags">${tags.map((t) => `<button class="chip ${st.tag.split(",").includes(t) ? "on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
-    <p class="count" id="count"></p>
-    <div class="db"><div class="db-scroll"><table class="dbt responsive">
-      <thead><tr>
-        <th data-s="title">名稱</th><th data-s="system">系統</th><th data-s="players">人數</th>
-        <th data-s="ccf" class="center">CCF房間</th><th class="nosort">元素</th>
-      </tr></thead><tbody id="rows"></tbody></table></div></div>`;
+    <div class="sortbar">
+      <p class="count" id="count"></p><span style="flex:1"></span>
+      <select class="select" id="sort">
+        <option value="">排序：預設</option>
+        <option value="title">排序：名稱</option>
+        <option value="system">排序：系統</option>
+        <option value="players">排序：人數</option>
+        <option value="ccf">排序：CCF 房間</option>
+      </select>
+      <button class="btn" id="dir" title="切換升冪／降冪"></button>
+    </div>
+    <div class="grid" id="rows"></div>`;
 
   const draw = () => {
     writeHash(st, D);
@@ -237,17 +243,17 @@ async function pageScenarios() {
         return st.dir === "desc" ? -c : c;
       });
     }
-    $$("th[data-s]", main).forEach((th) => {
-      th.querySelector(".arrow")?.remove();
-      if (th.dataset.s === st.sort) th.insertAdjacentHTML("beforeend", `<span class="arrow">${st.dir === "asc" ? "▲" : "▼"}</span>`);
-    });
+    $("#sort").value = st.sort;
+    $("#dir").textContent = st.dir === "asc" ? "▲ 升冪" : "▼ 降冪";
+    $("#dir").disabled = !st.sort;
     $("#count").textContent = `共 ${rows.length} 本${rows.length !== all.length ? `（全部 ${all.length}）` : ""}`;
-    $("#rows").innerHTML = rows.map((s) => `<tr>
-        <td class="title"><a href="scenario.html?id=${encodeURIComponent(s.id)}">${esc(s.title)}</a></td>
-        <td data-label="系統">${pill(s.system, "purple")}</td>
-        <td data-label="人數">${pill(s.players)}</td>
-        <td class="center" data-label="CCF">${checkbox(s.ccf)}</td>
-        <td>${pills(s.tags)}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">沒有符合條件的團本</td></tr>`;
+    $("#rows").innerHTML = rows.map((s) => `
+        <a class="gcard" href="scenario.html?id=${encodeURIComponent(s.id)}">
+          <div class="thumb">${thumb(s.cover, s.title)}<span class="badge">${pill(s.system, "purple")}</span>${s.ccf ? `<span class="badge-r">${pill("CCF", "grad")}</span>` : ""}</div>
+          <div class="body"><div class="name">${esc(s.title)}</div>
+            <div class="meta">${esc([s.players, s.info?.["時間"]].filter(Boolean).join("・"))}</div>
+            ${(s.tags || []).length ? pills(s.tags) : ""}</div>
+        </a>`).join("") || '<div class="empty" style="grid-column:1/-1">沒有符合條件的團本</div>';
   };
 
   $("#q").oninput = (e) => { st.q = e.target.value; draw(); };
@@ -257,11 +263,8 @@ async function pageScenarios() {
     st.tag = $$("#tags .chip.on").map((x) => x.dataset.t).join(",");
     draw();
   }));
-  $$("th[data-s]", main).forEach((th) => (th.onclick = () => {
-    if (st.sort === th.dataset.s) st.dir = st.dir === "asc" ? "desc" : "asc";
-    else { st.sort = th.dataset.s; st.dir = "asc"; }
-    draw();
-  }));
+  $("#sort").onchange = (e) => { st.sort = e.target.value; st.dir = "asc"; draw(); };
+  $("#dir").onclick = () => { st.dir = st.dir === "asc" ? "desc" : "asc"; draw(); };
   $("#add").onclick = () => crud({ store: "scenarios", all, title: "團本", fields: scenarioFields(all), folder: "scenarios", detail: "scenario.html", list: "scenarios.html", defaults: { players: "單人", info: {} } });
   draw();
 }

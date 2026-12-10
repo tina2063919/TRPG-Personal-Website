@@ -295,6 +295,10 @@ table.dbt { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .gcard .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .gcard .name { font-weight: 800; line-height: 1.35; }
 .gcard .meta { font-size: .82rem; color: var(--muted); }
+.gcard .pills { gap: 4px; margin-top: 2px; }
+.gcard .body .pill { font-size: .72rem; }
+.sortbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.sortbar .count { margin: 0; }
 .year-head {
   display: flex; align-items: center; gap: 12px; margin: 26px 0 12px;
   font-weight: 800; font-size: 1.2rem; color: var(--purple-700);
