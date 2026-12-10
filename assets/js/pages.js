@@ -500,10 +500,7 @@ async function pageLogs() {
       <button class="btn primary admin-only" id="add">${icon("plus")}新增紀錄</button>
     </div>
     <p class="count" id="count"></p>
-    <div class="db"><div class="db-scroll"><table class="dbt responsive">
-      <thead><tr>
-        <th data-s="title">劇本名稱</th><th data-s="role">身份</th><th data-s="year">年份</th><th class="nosort">玩家姓名</th>
-      </tr></thead><tbody id="rows"></tbody></table></div></div>`;
+    <div id="list"></div>`;
 
   const draw = () => {
     writeHash(st, D);
@@ -512,30 +509,32 @@ async function pageLogs() {
     const rows = all.filter((l) =>
       (!st.role || l.role === st.role) && (!st.sys || l.system === st.sys) && (!st.year || l.year === st.year) &&
       (!q || norm([l.title, l.ho, ...(l.members || []).flatMap((m) => [m.character, m.player])].join(" ")).includes(q)));
-    const val = (l) => String(l[st.sort] || "");
-    const sorted = rows.map((l, i) => [l, i]).sort(([a, i], [b, j]) => {
-      const c = st.sort === "year" || !st.sort
-        ? val(a).localeCompare(val(b)) * (st.sort ? 1 : -1)
-        : val(a).localeCompare(val(b), "ja");
+    const sorted = !st.sort ? rows : rows.map((l, i) => [l, i]).sort(([a, i], [b, j]) => {
+      const c = String(a[st.sort] || "").localeCompare(String(b[st.sort] || ""), "ja");
       return (st.dir === "desc" ? -c : c) || i - j;
     }).map(([l]) => l);
-    $$("th[data-s]", main).forEach((th) => {
-      th.querySelector(".arrow")?.remove();
-      if (th.dataset.s === st.sort) th.insertAdjacentHTML("beforeend", `<span class="arrow">${st.dir === "asc" ? "▲" : "▼"}</span>`);
-    });
+    const byYear = {};
+    sorted.forEach((l) => (byYear[l.year || "未填年份"] = byYear[l.year || "未填年份"] || []).push(l));
+    const ys = Object.keys(byYear).sort().reverse();
+    const th = (k, label) => `<th data-s="${k}">${label}${st.sort === k ? `<span class="arrow">${st.dir === "asc" ? "▲" : "▼"}</span>` : ""}</th>`;
     $("#count").textContent = `共 ${rows.length} 篇${rows.length !== all.length ? `（全部 ${all.length}）` : ""}`;
-    $("#rows").innerHTML = sorted.map((l) => `<tr>
-        <td class="title"><a href="log.html?id=${encodeURIComponent(l.id)}">${esc(l.title)}</a></td>
-        <td data-label="身份">${pill(l.role === "GM" ? "GM 帶團" : l.role === "PL" ? "PL 跑團" : l.role, l.role === "GM" ? "grad" : "")}</td>
-        <td data-label="年份">${esc(l.year || "—")}</td>
-        <td data-label="玩家">${pills(uniq((l.members || []).map((m) => (m.player || "").trim()).filter(Boolean)), "soft")}</td>
-      </tr>`).join("") || `<tr><td colspan="4" class="empty">沒有符合條件的紀錄</td></tr>`;
+    $("#list").innerHTML = ys.map((y) => `
+      <div class="year-head">${esc(y)}<span class="n">${byYear[y].length} 篇</span></div>
+      <div class="db"><div class="db-scroll"><table class="dbt responsive logt">
+        <thead><tr>${th("title", "劇本名稱")}${th("role", "身份")}<th class="nosort">玩家姓名</th></tr></thead>
+        <tbody>${byYear[y].map((l) => `<tr>
+          <td class="title"><a href="log.html?id=${encodeURIComponent(l.id)}">${esc(l.title)}</a></td>
+          <td data-label="身份">${pill(l.role === "GM" ? "GM 帶團" : l.role === "PL" ? "PL 跑團" : l.role, l.role === "GM" ? "grad" : "")}</td>
+          <td data-label="玩家">${pills(uniq((l.members || []).map((m) => (m.player || "").trim()).filter((p) => p && !(l.role === "GM" && p === "夏夏"))), "soft")}</td>
+        </tr>`).join("")}</tbody></table></div></div>`).join("") || '<div class="empty">沒有符合條件的紀錄</div>';
   };
-  $$("th[data-s]", main).forEach((th) => (th.onclick = () => {
-    if (st.sort === th.dataset.s) st.dir = st.dir === "asc" ? "desc" : "asc";
-    else { st.sort = th.dataset.s; st.dir = th.dataset.s === "year" ? "desc" : "asc"; }
+  $("#list").onclick = (e) => {
+    const h = e.target.closest("th[data-s]");
+    if (!h) return;
+    if (st.sort === h.dataset.s) st.dir = st.dir === "asc" ? "desc" : "asc";
+    else { st.sort = h.dataset.s; st.dir = "asc"; }
     draw();
-  }));
+  };
   $$(".tab", main).forEach((t) => (t.onclick = () => { st.role = t.dataset.r; draw(); }));
   $("#q").oninput = (e) => { st.q = e.target.value; draw(); };
   ["sys", "year"].forEach((k) => ($("#" + k).onchange = (e) => { st[k] = e.target.value; draw(); }));

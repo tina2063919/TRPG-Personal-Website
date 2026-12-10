@@ -10,12 +10,17 @@
   "members": [
    {
     "role": "DL",
-    "character": "夏夏",
-    "player": "墨蛉"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "西 南西",
+    "player": "墨蛉"
+   },
+   {
+    "role": "PL",
+    "character": "久瀬 凪",
     "player": "Jukai"
    }
   ],
@@ -58,12 +63,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "J"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "小泉柊花",
+    "player": "J"
+   },
+   {
+    "role": "PL",
+    "character": "小泉植也",
     "player": "昭"
    }
   ],
@@ -143,13 +153,33 @@
   "members": [
    {
     "role": "GM",
-    "character": "AC",
-    "player": "北落"
+    "character": "",
+    "player": "AC"
    },
    {
     "role": "PL",
     "character": "米格爾",
+    "player": "北落"
+   },
+   {
+    "role": "PL",
+    "character": "亞歷克斯",
     "player": "森田"
+   },
+   {
+    "role": "PL",
+    "character": "羅納．沃爾斯",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "艾傑特．賽門汪德",
+    "player": "星影"
+   },
+   {
+    "role": "PL",
+    "character": "西爾維．米勒",
+    "player": "三無"
    }
   ],
   "endings": [],
@@ -189,8 +219,8 @@
   "members": [
    {
     "role": "DL",
-    "character": "夏夏",
-    "player": ""
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
@@ -446,12 +476,17 @@
   "members": [
    {
     "role": "DL",
-    "character": "夏夏",
-    "player": "墨蛉"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "栗花落 洋汰",
+    "player": "墨蛉"
+   },
+   {
+    "role": "PL",
+    "character": "赤城 翔",
     "player": "奶茶"
    }
   ],
@@ -499,8 +534,8 @@
   "members": [
    {
     "role": "經理",
-    "character": "哈密瓜",
-    "player": ""
+    "character": "",
+    "player": "哈密瓜"
    },
    {
     "role": "特工",
@@ -537,12 +572,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "喵子"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "巽 明裕",
+    "player": "喵子"
+   },
+   {
+    "role": "PL",
+    "character": "佐藤 定",
     "player": "冰塊"
    }
   ],
@@ -623,8 +663,8 @@
   "members": [
    {
     "role": "DL",
-    "character": "夏夏",
-    "player": ""
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "HO Seven",
@@ -651,12 +691,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "J"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "小泉柊花",
+    "player": "J"
+   },
+   {
+    "role": "PL",
+    "character": "小泉植也",
     "player": "昭"
    }
   ],
@@ -676,12 +721,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "J"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "小泉柊花",
+    "player": "J"
+   },
+   {
+    "role": "PL",
+    "character": "小泉植也",
     "player": "昭"
    }
   ],
@@ -747,12 +797,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "J"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "小泉柊花",
+    "player": "J"
+   },
+   {
+    "role": "PL",
+    "character": "小泉植也",
     "player": "昭"
    }
   ],
@@ -1149,12 +1204,17 @@
   "members": [
    {
     "role": "DL",
-    "character": "夏夏",
-    "player": "川川"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "藥師堂 旭",
+    "player": "川川"
+   },
+   {
+    "role": "PL",
+    "character": "七五三掛 桜理",
     "player": "ㄅㄐ"
    }
   ],
@@ -1174,12 +1234,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "有利"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "鴉越 旬",
+    "player": "有利"
+   },
+   {
+    "role": "PL",
+    "character": "鳥谷泉水",
     "player": "有利"
    }
   ],
@@ -1197,12 +1262,22 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "赫赫"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "眞行寺繪里佳",
+    "player": "赫赫"
+   },
+   {
+    "role": "PL",
+    "character": "眞行寺孝三",
+    "player": "赫赫"
+   },
+   {
+    "role": "PL",
+    "character": "眞行寺葵",
     "player": "赫赫"
    }
   ],
@@ -1220,12 +1295,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "Casita"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "櫻井 翔太",
+    "player": "Casita"
+   },
+   {
+    "role": "PL",
+    "character": "諾伊",
     "player": "KPC"
    }
   ],
@@ -1243,12 +1323,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "阿克",
-    "player": "和悅"
+    "character": "",
+    "player": "阿克"
    },
    {
     "role": "PL",
     "character": "庫茲涅佐夫・布里斯",
+    "player": "和悅"
+   },
+   {
+    "role": "PL",
+    "character": "阿列克謝・巴拉諾夫",
     "player": "夏夏"
    }
   ],
@@ -1316,13 +1401,23 @@
   "members": [
    {
     "role": "KP",
-    "character": "阿克",
-    "player": "蛇蛇"
+    "character": "",
+    "player": "阿克"
    },
    {
     "role": "PL",
     "character": "奧格華・格林",
+    "player": "蛇蛇"
+   },
+   {
+    "role": "PL",
+    "character": "巴蘭・伊爾迪茲汗",
     "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "特雷維亞・索恩",
+    "player": "ㄇㄅ"
    }
   ],
   "endings": [],
@@ -1339,13 +1434,28 @@
   "members": [
    {
     "role": "GM",
-    "character": "柴貓",
-    "player": "過期牛奶"
+    "character": "",
+    "player": "柴貓"
    },
    {
     "role": "PL",
     "character": "庫．希德",
+    "player": "過期牛奶"
+   },
+   {
+    "role": "PL",
+    "character": "弗萊哈",
     "player": "狼介"
+   },
+   {
+    "role": "PL",
+    "character": "莫亞",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "奇涅斯",
+    "player": "AI"
    }
   ],
   "endings": [],
@@ -1385,13 +1495,23 @@
   "members": [
    {
     "role": "KP",
-    "character": "空貓",
-    "player": "川"
+    "character": "",
+    "player": "空貓"
    },
    {
     "role": "PL",
     "character": "古久院 咲",
+    "player": "川"
+   },
+   {
+    "role": "PL",
+    "character": "椏．弗洛德",
     "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "曉",
+    "player": "ㄅㄐ"
    }
   ],
   "endings": [],
@@ -1438,12 +1558,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "ㄇㄅ"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "基斯 ‧ 弗蘭克斯",
+    "player": "ㄇㄅ"
+   },
+   {
+    "role": "PL",
+    "character": "彼得 ‧ 戴維斯",
     "player": "蛇"
    }
   ],
@@ -1461,12 +1586,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "阿克"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "倉田 零夜",
+    "player": "阿克"
+   },
+   {
+    "role": "PL",
+    "character": "葦 知子",
     "player": "ㄇㄅ"
    }
   ],
@@ -1486,13 +1616,23 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "阿克"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "宇佐美聡",
+    "player": "阿克"
+   },
+   {
+    "role": "PL",
+    "character": "森谷壯一",
     "player": "蛇"
+   },
+   {
+    "role": "PL",
+    "character": "福井吉龜",
+    "player": "ㄇㄅ"
    }
   ],
   "endings": [],
@@ -1509,13 +1649,33 @@
   "members": [
    {
     "role": "KP",
-    "character": "阿克",
-    "player": "蛇"
+    "character": "",
+    "player": "阿克"
    },
    {
     "role": "PL",
     "character": "古久保　浩平",
+    "player": "蛇"
+   },
+   {
+    "role": "PL",
+    "character": "桑尼．班奈特",
     "player": "和悅"
+   },
+   {
+    "role": "PL",
+    "character": "竹谷一希",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "理左．里卡多",
+    "player": "呆"
+   },
+   {
+    "role": "PL",
+    "character": "福井吉龜",
+    "player": "ㄇㄅ"
    }
   ],
   "endings": [],
@@ -1572,12 +1732,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "蛇"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "奧格華．格林",
+    "player": "蛇"
+   },
+   {
+    "role": "PL",
+    "character": "岩月多絵",
     "player": "KPC"
    }
   ],
@@ -1725,13 +1890,23 @@
   "members": [
    {
     "role": "KP",
-    "character": "呆",
-    "player": "ㄅㄐ"
+    "character": "",
+    "player": "呆"
    },
    {
     "role": "PL",
     "character": "西子 侑記",
+    "player": "ㄅㄐ"
+   },
+   {
+    "role": "PL",
+    "character": "久鷹",
     "player": "和悅"
+   },
+   {
+    "role": "PL",
+    "character": "利亞姆",
+    "player": "夏夏"
    }
   ],
   "endings": [],
@@ -1748,13 +1923,23 @@
   "members": [
    {
     "role": "KP",
-    "character": "Aqulia",
-    "player": "禾子"
+    "character": "",
+    "player": "Aqulia"
    },
    {
     "role": "PL",
     "character": "謝宇江",
+    "player": "禾子"
+   },
+   {
+    "role": "PL",
+    "character": "關和彦",
     "player": "漢司"
+   },
+   {
+    "role": "PL",
+    "character": "白郁琳",
+    "player": "夏夏"
    }
   ],
   "endings": [],
@@ -1771,12 +1956,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "YUKA"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "安",
+    "player": "YUKA"
+   },
+   {
+    "role": "PL",
+    "character": "藤林千映",
     "player": "KPC"
    }
   ],
@@ -1794,13 +1984,23 @@
   "members": [
    {
     "role": "KP",
-    "character": "Aqulia",
-    "player": "禾子"
+    "character": "",
+    "player": "Aqulia"
    },
    {
     "role": "PL",
     "character": "歐陽燕",
+    "player": "禾子"
+   },
+   {
+    "role": "PL",
+    "character": "歐怡馨",
     "player": "漢司"
+   },
+   {
+    "role": "PL",
+    "character": "歐千芳",
+    "player": "夏夏"
    }
   ],
   "endings": [],
@@ -1817,13 +2017,23 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "空貓"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "布萊克",
+    "player": "空貓"
+   },
+   {
+    "role": "PL",
+    "character": "潘．艾克",
     "player": "川川"
+   },
+   {
+    "role": "PL",
+    "character": "埃文 格林",
+    "player": "ㄇㄅ"
    }
   ],
   "endings": [],
@@ -1840,13 +2050,23 @@
   "members": [
    {
     "role": "KP",
-    "character": "Aqulia",
-    "player": "禾子"
+    "character": "",
+    "player": "Aqulia"
    },
    {
     "role": "PL",
     "character": "林育書",
+    "player": "禾子"
+   },
+   {
+    "role": "PL",
+    "character": "關幸文",
     "player": "漢司"
+   },
+   {
+    "role": "PL",
+    "character": "黃詠霖",
+    "player": "夏夏"
    }
   ],
   "endings": [],
@@ -1870,6 +2090,11 @@
     "role": "PL",
     "character": "一条禪雅",
     "player": ""
+   },
+   {
+    "role": "PL",
+    "character": "劉善加",
+    "player": ""
    }
   ],
   "endings": [],
@@ -1892,6 +2117,11 @@
    {
     "role": "PL",
     "character": "森夏",
+    "player": ""
+   },
+   {
+    "role": "PL",
+    "character": "渡邊 虎",
     "player": "和悅"
    }
   ],
@@ -1909,12 +2139,17 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
-    "player": "ㄅㄐ"
+    "character": "",
+    "player": "夏夏"
    },
    {
     "role": "PL",
     "character": "晴澤讀子",
+    "player": "ㄅㄐ"
+   },
+   {
+    "role": "PL",
+    "character": "晴澤夜見",
     "player": "ㄅㄐ"
    }
   ],
@@ -1985,8 +2220,8 @@
   "members": [
    {
     "role": "DL",
-    "character": "澤",
-    "player": ""
+    "character": "",
+    "player": "澤"
    },
    {
     "role": "PL",
@@ -2089,13 +2324,23 @@
   "members": [
    {
     "role": "KP",
-    "character": "夏夏",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "",
     "player": "空貓"
    },
    {
     "role": "PL",
     "character": "",
     "player": "川"
+   },
+   {
+    "role": "PL",
+    "character": "",
+    "player": "BPCC"
    }
   ],
   "endings": [],
@@ -2112,13 +2357,33 @@
   "members": [
    {
     "role": "KP",
-    "character": "空貓",
-    "player": "葉瑜"
+    "character": "",
+    "player": "空貓"
    },
    {
     "role": "PL",
     "character": "FF",
+    "player": "葉瑜"
+   },
+   {
+    "role": "PL",
+    "character": "徐玄",
     "player": "川"
+   },
+   {
+    "role": "PL",
+    "character": "朴閔昊",
+    "player": "蓮墨"
+   },
+   {
+    "role": "PL",
+    "character": "緒方彌",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "威廉",
+    "player": "霧雨"
    }
   ],
   "endings": [],

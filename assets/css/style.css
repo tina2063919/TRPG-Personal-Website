@@ -542,3 +542,10 @@ footer.site-foot { text-align: center; color: var(--muted); font-size: .82rem; p
   .dbt.responsive td[data-label]::before { content: attr(data-label) "："; color: var(--muted); font-size: .8rem; }
   .list-row .cells { grid-template-columns: 1fr; }
 }
+
+/* 遊玩紀錄：各年份表格欄寬一致 */
+@media (min-width: 601px) {
+  table.logt { table-layout: fixed; }
+  table.logt th:nth-child(1) { width: 45%; }
+  table.logt th:nth-child(2) { width: 120px; }
+}
