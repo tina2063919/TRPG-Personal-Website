@@ -329,6 +329,7 @@ async function pageQueue() {
     { key: "title", label: "劇本名稱", required: true, full: true, suggest: scen.map((s) => s.title) },
     { key: "players", label: k === "pl" ? "GM：玩家" : "玩家", full: true, placeholder: k === "pl" ? "例：莫昀：千葉、夏夏" : "例：莫昀、三號" },
     { key: "schedule", label: "排程", placeholder: "🟢 / 🟡 / 🟣 / ⚫ 或日期", suggest: ["🟢", "🟡", "🟣", "⚫"] },
+    ...(k === "pl" ? [{ key: "sheet", label: "車卡", type: "bool", text: "已車卡" }] : []),
   ];
 
   const tableHtml = (k) => {
@@ -339,16 +340,17 @@ async function pageQueue() {
         <button class="btn admin-only" data-legend>${icon("edit")}編輯排程說明</button>
         <button class="btn primary admin-only" data-add="${k}">${icon("plus")}新增</button></div>
       <div class="db"><div class="db-scroll"><table class="dbt responsive">
-        <thead><tr><th class="nosort">劇本名稱</th><th class="nosort">${k === "pl" ? "GM：玩家" : "玩家"}</th><th class="nosort center">排程</th><th class="nosort admin-only"></th></tr></thead>
+        <thead><tr><th class="nosort">劇本名稱</th><th class="nosort">${k === "pl" ? "GM：玩家" : "玩家"}</th><th class="nosort center">排程</th>${k === "pl" ? '<th class="nosort center">車卡</th>' : ""}<th class="nosort admin-only"></th></tr></thead>
         <tbody>${rows.map((r, i) => `<tr>
           <td class="title">${scenLink(r.title)}</td>
           <td data-label="${k === "pl" ? "GM：玩家" : "玩家"}">${esc(r.players)}</td>
           <td class="center status">${esc(r.schedule)}</td>
+          ${k === "pl" ? `<td class="center" data-label="車卡">${checkbox(r.sheet)}</td>` : ""}
           <td class="admin-only" style="white-space:nowrap"><span class="row-actions">
             <button class="btn icon" data-mv="${k}:${i}:-1" title="上移">${icon("up")}</button>
             <button class="btn icon" data-mv="${k}:${i}:1" title="下移">${icon("down")}</button>
             <button class="btn icon" data-ed="${k}:${i}" title="編輯">${icon("edit")}</button></span></td>
-        </tr>`).join("") || `<tr><td colspan="4" class="empty">目前沒有項目</td></tr>`}</tbody>
+        </tr>`).join("") || `<tr><td colspan="${k === "pl" ? 5 : 4}" class="empty">目前沒有項目</td></tr>`}</tbody>
       </table></div></div>`;
   };
   const wishHtml = () => `
