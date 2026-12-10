@@ -136,7 +136,8 @@
   {
    "title": "聖餐儀式",
    "players": "紅茶：和和、羽月、阿悠、夏夏",
-   "schedule": "⚫"
+   "schedule": "⚫",
+   "sheet": true
   }
  ],
  "wishNote": "都可以提供AI機翻繁體文件（自己跑的）",
