@@ -1,0 +1,668 @@
+/* ============================================================
+   pages.js — 各頁面的畫面與編輯表單
+   ============================================================ */
+
+const PLAYER_ORDER = { 單人: 1, 雙人: 2, 三人: 3, 四人: 4, 多人: 5 };
+const INFO_KEYS = ["人數", "時間", "時代", "撕卡程度", "戰鬥", "推薦技能", "其他"];
+const DEFAULT_PROFILE_ROWS = ["姓名", "年齡", "身高", "體重", "國籍", "種族", "繪師"].map((k) => ({ k, v: "" }));
+
+const pill = (t, cls = "") => (t ? `<span class="pill ${cls}">${esc(t)}</span>` : "");
+const pills = (arr, cls = "") => `<div class="pills">${(arr || []).map((t) => pill(t, cls)).join("")}</div>`;
+const checkbox = (on) => `<span class="check ${on ? "on" : ""}" title="${on ? "是" : "否"}"></span>`;
+const thumb = (src, title) =>
+  src ? `<img src="${esc(imgSrc(src))}" alt="" loading="lazy">` : `<div class="ph">${esc([...String(title || "?")][0])}</div>`;
+const sameTitle = (a, b) => norm(a) && norm(a) === norm(b);
+const options = (arr, cur, allLabel) =>
+  `<option value="">${esc(allLabel)}</option>` + arr.map((v) => `<option ${v === cur ? "selected" : ""}>${esc(v)}</option>`).join("");
+
+function propRow(label, iconName, valueHtml) {
+  return valueHtml ? `<tr><th>${icon(iconName)}${esc(label)}</th><td>${valueHtml}</td></tr>` : "";
+}
+
+/* 簡單的列表狀態：存在網址 hash，重新整理不會掉 */
+function hashState(defaults) {
+  const s = { ...defaults };
+  const p = new URLSearchParams(location.hash.slice(1));
+  for (const k of Object.keys(defaults)) if (p.has(k)) s[k] = p.get(k);
+  return s;
+}
+function writeHash(state, defaults) {
+  const p = new URLSearchParams();
+  for (const [k, v] of Object.entries(state)) if (v && v !== defaults[k]) p.set(k, v);
+  const admin = /admin/.test(location.hash) ? "admin" : "";
+  const h = p.toString() || admin;
+  history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+}
+
+/* ============================================================
+   表單欄位定義
+   ============================================================ */
+function scenarioFields(all) {
+  return [
+    { key: "title", label: "劇本名稱", required: true, full: true },
+    { key: "system", label: "系統", suggest: uniq(["CoC 6th", "CoC 7th", "エモクロアTRPG", ...all.map((x) => x.system)]) },
+    { key: "players", label: "人數", type: "select", options: ["單人", "雙人", "三人", "四人", "多人"] },
+    { key: "tags", label: "元素", type: "tags", suggest: uniq(all.flatMap((x) => x.tags || [])).sort() },
+    { key: "ccf", label: "CCF 房間", type: "bool", text: "已有 CCF 房間" },
+    { key: "source", label: "劇本來源（網址）", placeholder: "https://" },
+    { key: "cover", label: "封面圖", type: "image" },
+    { type: "group", label: "劇本資訊" },
+    ...INFO_KEYS.map((k) => ({ key: `info.${k}`, label: k, full: k === "其他" })),
+    { type: "group", label: "內容" },
+    { key: "rules", label: "角色創建規則", type: "md" },
+    { key: "synopsis", label: "劇情概要", type: "md", tall: true },
+    { key: "extra", label: "其他補充（選填）", type: "md" },
+  ];
+}
+function logFields(logs, chars) {
+  return [
+    { key: "title", label: "劇本名稱", required: true, full: true },
+    { key: "role", label: "身分", type: "select", options: [["GM", "GM（帶團紀錄）"], ["PL", "PL（跑團紀錄）"]] },
+    { key: "year", label: "年份", placeholder: String(new Date().getFullYear()) },
+    { key: "system", label: "系統", suggest: uniq(["CoC 6th", "CoC 7th", "エモクロアTRPG", ...logs.map((x) => x.system)]) },
+    { key: "ho", label: "HO（選填）", placeholder: "例：HO1 高中生" },
+    { key: "cover", label: "主圖", type: "image" },
+    {
+      key: "members", label: "車友組成", type: "list", addLabel: "新增成員",
+      fields: [
+        { key: "role", label: "身分（KP / KPC / PC / HO1…）", suggest: ["KP", "KPC", "PC", "HO1", "HO2", "HO3", "HO4"] },
+        { key: "character", label: "角色名", suggest: chars.map((c) => c.name) },
+        { key: "player", label: "玩家" },
+      ],
+    },
+    { key: "endings", label: "結局", type: "lines", placeholder: "例：ED　【遺忘之物就在這裡】（一行一個）" },
+    { key: "body", label: "紀錄內容／圖片", type: "md", tall: true },
+  ];
+}
+function charFields(all, logs) {
+  return [
+    { key: "name", label: "角色名", required: true, full: true },
+    { key: "system", label: "版本", suggest: uniq(["CoC 6th", "CoC 7th", ...all.map((x) => x.system)]) },
+    { key: "country", label: "國家", suggest: uniq(all.map((x) => x.country)) },
+    { key: "gender", label: "性別", suggest: uniq(["男", "女", ...all.map((x) => x.gender)]) },
+    { key: "era", label: "年代", suggest: uniq(["現代", ...all.map((x) => x.era)]) },
+    { key: "jobs", label: "職業", type: "tags", suggest: uniq(all.flatMap((x) => x.jobs || [])) },
+    { key: "lost", label: "撕卡", type: "bool", text: "已撕卡" },
+    { key: "tags", label: "標籤（# 關鍵字）", type: "tags", placeholder: "例：孤兒、專一、調香師" },
+    { key: "cover", label: "頁首橫幅圖", type: "image" },
+    { key: "portrait", label: "角色形象", type: "image" },
+    { key: "profile", label: "基本資料", type: "list", addLabel: "新增欄位", fields: [{ key: "k", label: "項目" }, { key: "v", label: "內容" }] },
+    {
+      key: "logs", label: "跑團紀錄（勾選）", type: "refs",
+      hint: "車友組成裡角色名相同的紀錄也會自動列出",
+      options: logs.map((l) => ({ value: l.id, label: `${l.year || "—"}｜${l.title}${l.role ? `（${l.role}）` : ""}` })),
+    },
+    { key: "body", label: "其他介紹（選填）", type: "md", tall: true },
+  ];
+}
+
+/* 新增 / 編輯 / 刪除 — 陣列型資料（劇本、紀錄、角色）*/
+function crud({ store, all, item, title, fields, folder, detail, list, rerender, defaults = {} }) {
+  const isNew = !item;
+  openForm({
+    title: (isNew ? "新增" : "編輯") + title,
+    fields,
+    folder,
+    value: item || defaults,
+    onSave: async (data) => {
+      const next = [...all];
+      if (isNew) {
+        data.id = uid();
+        next.unshift(data);
+      } else {
+        const i = next.findIndex((x) => x.id === item.id);
+        next[i] = { ...item, ...data };
+      }
+      const ok = await saveWithToast(store, next, `${isNew ? "新增" : "更新"}${title}：${data.title || data.name}`);
+      if (ok) {
+        if (isNew) location.href = `${detail}?id=${data.id}`;
+        else rerender && rerender();
+      }
+      return ok;
+    },
+    onDelete: isNew ? null : async () => {
+      const next = all.filter((x) => x.id !== item.id);
+      const ok = await saveWithToast(store, next, `刪除${title}：${item.title || item.name}`);
+      if (ok) setTimeout(() => (location.href = list), 600);
+      return ok;
+    },
+  });
+}
+
+/* ============================================================
+   首頁
+   ============================================================ */
+async function pageHome() {
+  const profile = await Store.load("profile");
+  const { main } = await shell({ active: "home", title: profile.siteTitle || "TRPG 紀錄", iconImg: profile.icon, compact: false });
+  const [scen, logs, chars, queue] = await Promise.all(["scenarios", "logs", "characters", "queue"].map((n) => Store.load(n)));
+
+  const draw = () => {
+    const p = profile;
+    main.innerHTML = `
+      <div class="profile-banner" style="display:flex;align-items:center;gap:10px">
+        <h2 style="flex:1">${esc(p.names || "")}</h2>
+        <button class="btn admin-only" id="edit-profile">${icon("edit")}編輯首頁</button>
+      </div>
+      <div class="intro-grid">
+        ${p.namecard ? `<div class="namecard"><img src="${esc(imgSrc(p.namecard))}" alt="名片"></div>` : ""}
+        <div>
+          <div class="greeting">${inlineMd(p.greeting || "")}</div>
+          <div class="md">${md(p.intro)}</div>
+        </div>
+      </div>
+      <div class="stats">
+        <a class="stat" href="scenarios.html"><b>${scen.length}</b><span>可開團本</span></a>
+        <a class="stat" href="queue.html"><b>${(queue.gm || []).length + (queue.pl || []).length}</b><span>待跑</span></a>
+        <a class="stat" href="logs.html"><b>${logs.length}</b><span>遊玩紀錄</span></a>
+        <a class="stat" href="characters.html"><b>${chars.length}</b><span>角色</span></a>
+      </div>
+      ${(p.systems || []).length ? `<h2 class="section-title blue">${icon("dice")}接觸過的系統</h2>
+      <div class="systems">${p.systems.map((s) => `<div class="system-item">${icon(s.icon || "dice")}${esc(s.name)}</div>`).join("")}</div>` : ""}
+      ${(p.links || []).length ? `<h2 class="section-title">${icon("link")}其餘連結</h2>
+      <div class="links">${p.links.map((l) => `<a class="link-item" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${icon(l.icon || "link")}<span style="flex:1">${esc(l.label)}</span>${icon("external")}</a>`).join("")}</div>` : ""}
+    `;
+    $("#edit-profile").onclick = () => openForm({
+      title: "編輯首頁",
+      folder: "site",
+      value: profile,
+      fields: [
+        { key: "siteTitle", label: "網站名稱", required: true },
+        { key: "names", label: "名號列", placeholder: "夏夏／史萊姆／萊姆" },
+        { key: "greeting", label: "招呼語", full: true, hint: "用 ==文字== 可變成紫色" },
+        { key: "intro", label: "自我介紹", type: "md", tall: true },
+        { key: "icon", label: "頁面圖示（頭像）", type: "image" },
+        { key: "namecard", label: "名片圖", type: "image" },
+        { key: "cover", label: "頁首橫幅圖", type: "image" },
+        { key: "systems", label: "接觸過的系統", type: "list", addLabel: "新增系統", fields: [{ key: "name", label: "系統名稱" }, { key: "icon", label: "圖示", type: "select", options: ICON_CHOICES }] },
+        { key: "links", label: "其餘連結", type: "list", addLabel: "新增連結", fields: [{ key: "label", label: "名稱" }, { key: "url", label: "網址" }, { key: "icon", label: "圖示", type: "select", options: ICON_CHOICES }] },
+        { key: "contacts", label: "聯絡方式", type: "list", addLabel: "新增聯絡方式", hint: "圖示可填圖片路徑，例如 images/site/discord.webp；網址可留空", fields: [{ key: "label", label: "帳號" }, { key: "url", label: "網址（選填）" }, { key: "icon", label: "圖示路徑" }] },
+      ],
+      onSave: async (data) => {
+        const ok = await saveWithToast("profile", data, "更新首頁");
+        if (ok) setTimeout(() => location.reload(), 500);
+        return ok;
+      },
+    });
+  };
+  draw();
+}
+
+/* ============================================================
+   可開團本
+   ============================================================ */
+async function pageScenarios() {
+  const { main } = await shell({ active: "scenarios", title: "可開團本", iconName: "book" });
+  const all = await Store.load("scenarios");
+  const D = { q: "", sys: "", ppl: "", ccf: "", tag: "", sort: "", dir: "asc" };
+  const st = hashState(D);
+  const systems = uniq(all.map((x) => x.system)).sort();
+  const tags = uniq(all.flatMap((x) => x.tags || [])).sort();
+
+  main.innerHTML = `
+    <div class="toolbar">
+      <label class="search">${icon("search")}<input type="search" id="q" placeholder="搜尋劇本名稱…" value="${esc(st.q)}"></label>
+      <select class="select" id="sys">${options(systems, st.sys, "全部系統")}</select>
+      <select class="select" id="ppl">${options(Object.keys(PLAYER_ORDER), st.ppl, "全部人數")}</select>
+      <select class="select" id="ccf">
+        <option value="">CCF 房間：不限</option>
+        <option value="yes" ${st.ccf === "yes" ? "selected" : ""}>已有房間</option>
+        <option value="no" ${st.ccf === "no" ? "selected" : ""}>尚無房間</option>
+      </select>
+      <button class="btn primary admin-only" id="add">${icon("plus")}新增團本</button>
+    </div>
+    <div class="chipbar" id="tags">${tags.map((t) => `<button class="chip ${st.tag.split(",").includes(t) ? "on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    <p class="count" id="count"></p>
+    <div class="db"><div class="db-scroll"><table class="dbt responsive">
+      <thead><tr>
+        <th data-s="title">名稱</th><th data-s="system">系統</th><th data-s="players">人數</th>
+        <th data-s="ccf" class="center">CCF房間</th><th class="nosort">元素</th>
+      </tr></thead><tbody id="rows"></tbody></table></div></div>`;
+
+  const draw = () => {
+    writeHash(st, D);
+    const selTags = st.tag ? st.tag.split(",") : [];
+    let rows = all.filter((s) =>
+      (!st.q || norm(s.title).includes(norm(st.q))) &&
+      (!st.sys || s.system === st.sys) &&
+      (!st.ppl || s.players === st.ppl) &&
+      (!st.ccf || (st.ccf === "yes") === !!s.ccf) &&
+      selTags.every((t) => (s.tags || []).includes(t)));
+    if (st.sort) {
+      const k = st.sort;
+      const val = (s) => (k === "players" ? PLAYER_ORDER[s.players] || 9 : k === "ccf" ? (s.ccf ? 0 : 1) : String(s[k] || ""));
+      rows = [...rows].sort((a, b) => {
+        const x = val(a), y = val(b);
+        const c = typeof x === "number" ? x - y : x.localeCompare(y, "ja");
+        return st.dir === "desc" ? -c : c;
+      });
+    }
+    $$("th[data-s]", main).forEach((th) => {
+      th.querySelector(".arrow")?.remove();
+      if (th.dataset.s === st.sort) th.insertAdjacentHTML("beforeend", `<span class="arrow">${st.dir === "asc" ? "▲" : "▼"}</span>`);
+    });
+    $("#count").textContent = `共 ${rows.length} 本${rows.length !== all.length ? `（全部 ${all.length}）` : ""}`;
+    $("#rows").innerHTML = rows.map((s) => `<tr>
+        <td class="title"><a href="scenario.html?id=${encodeURIComponent(s.id)}">${esc(s.title)}</a></td>
+        <td data-label="系統">${pill(s.system, "purple")}</td>
+        <td data-label="人數">${pill(s.players)}</td>
+        <td class="center" data-label="CCF">${checkbox(s.ccf)}</td>
+        <td>${pills(s.tags)}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">沒有符合條件的團本</td></tr>`;
+  };
+
+  $("#q").oninput = (e) => { st.q = e.target.value; draw(); };
+  ["sys", "ppl", "ccf"].forEach((k) => ($("#" + k).onchange = (e) => { st[k] = e.target.value; draw(); }));
+  $$("#tags .chip").forEach((c) => (c.onclick = () => {
+    c.classList.toggle("on");
+    st.tag = $$("#tags .chip.on").map((x) => x.dataset.t).join(",");
+    draw();
+  }));
+  $$("th[data-s]", main).forEach((th) => (th.onclick = () => {
+    if (st.sort === th.dataset.s) st.dir = st.dir === "asc" ? "desc" : "asc";
+    else { st.sort = th.dataset.s; st.dir = "asc"; }
+    draw();
+  }));
+  $("#add").onclick = () => crud({ store: "scenarios", all, title: "團本", fields: scenarioFields(all), folder: "scenarios", detail: "scenario.html", list: "scenarios.html", defaults: { players: "單人", info: {} } });
+  draw();
+}
+
+async function pageScenario() {
+  const all = await Store.load("scenarios");
+  const s = all.find((x) => x.id === qs("id"));
+  const { main } = await shell({ active: "scenarios", title: s ? s.title : "找不到團本", iconName: "book" });
+  if (!s) return notFound(main, "scenarios.html", "可開團本");
+  const logs = await Store.load("logs");
+  const related = logs.filter((l) => sameTitle(l.title, s.title));
+  const info = s.info || {};
+  const src = safeUrl(s.source);
+
+  main.innerHTML = `
+    <div class="crumbs"><a href="scenarios.html">${icon("arrowLeft", "")} 可開團本</a><span style="flex:1"></span>
+      <button class="btn admin-only" id="edit">${icon("edit")}編輯</button></div>
+    <table class="props"><tbody>
+      ${propRow("人數", "users", pill(s.players))}
+      ${propRow("系統", "dice", pill(s.system, "purple"))}
+      ${propRow("元素", "tag", (s.tags || []).length ? pills(s.tags) : "")}
+      ${propRow("CCF房間", "home", checkbox(s.ccf))}
+      ${propRow("劇本來源", "link", src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(s.source)}</a>` : "")}
+    </tbody></table>
+    ${s.cover ? `<figure class="cover-figure"><img src="${esc(imgSrc(s.cover))}" alt=""></figure>` : ""}
+    <h2 class="section-title">${icon("book")}劇本資訊</h2>
+    <div class="info-grid">
+      ${INFO_KEYS.map((k) => `<div class="info-row ${k === "其他" ? "full" : ""}"><b>${k === "戰鬥" ? "戰　鬥" : esc(k)}</b><span>${esc(info[k] || "—")}</span></div>`).join("")}
+    </div>
+    ${s.rules ? `<h2 class="section-title">${icon("user")}角色創建規則</h2><div class="md">${md(s.rules)}</div>` : ""}
+    ${s.synopsis ? `<h2 class="section-title">${icon("sparkle")}劇情概要</h2><div class="md">${md(s.synopsis)}</div>` : ""}
+    ${s.extra ? `<h2 class="section-title">${icon("list")}補充</h2><div class="md">${md(s.extra)}</div>` : ""}
+    ${related.length ? `<h2 class="section-title blue">${icon("checklist")}相關遊玩紀錄</h2>
+      <div class="link-list">${related.map(logLink).join("")}</div>` : ""}
+  `;
+  $("#edit").onclick = () => crud({ store: "scenarios", all, item: s, title: "團本", fields: scenarioFields(all), folder: "scenarios", detail: "scenario.html", list: "scenarios.html", rerender: () => location.reload() });
+}
+
+/* ============================================================
+   待跑清單
+   ============================================================ */
+async function pageQueue() {
+  const { main } = await shell({ active: "queue", title: "待跑清單", iconName: "list" });
+  const queue = await Store.load("queue");
+  const scen = await Store.load("scenarios");
+  let tab = location.hash.replace("#", "").replace("admin", "") || "gm";
+  if (!["gm", "pl", "wish"].includes(tab)) tab = "gm";
+
+  const save = (msg) => saveWithToast("queue", queue, msg);
+  const scenLink = (t) => {
+    const s = scen.find((x) => sameTitle(x.title, t));
+    return s ? `<a href="scenario.html?id=${encodeURIComponent(s.id)}">${esc(t)}</a>` : esc(t);
+  };
+  const entryFields = (k) => [
+    { key: "title", label: "劇本名稱", required: true, full: true, suggest: scen.map((s) => s.title) },
+    { key: "players", label: k === "pl" ? "GM：玩家" : "玩家", full: true, placeholder: k === "pl" ? "例：莫昀：千葉、夏夏" : "例：莫昀、三號" },
+    { key: "schedule", label: "排程", placeholder: "🟢 / 🟡 / 🟣 / ⚫ 或日期", suggest: ["🟢", "🟡", "🟣", "⚫"] },
+  ];
+
+  const tableHtml = (k) => {
+    const rows = queue[k] || [];
+    return `
+      ${queue.legend ? `<div class="legend">${inlineMd(queue.legend)}</div>` : ""}
+      <div class="toolbar"><span class="count" style="flex:1">共 ${rows.length} 筆</span>
+        <button class="btn admin-only" data-legend>${icon("edit")}編輯排程說明</button>
+        <button class="btn primary admin-only" data-add="${k}">${icon("plus")}新增</button></div>
+      <div class="db"><div class="db-scroll"><table class="dbt responsive">
+        <thead><tr><th class="nosort">劇本名稱</th><th class="nosort">${k === "pl" ? "GM：玩家" : "玩家"}</th><th class="nosort center">排程</th><th class="nosort admin-only"></th></tr></thead>
+        <tbody>${rows.map((r, i) => `<tr>
+          <td class="title">${scenLink(r.title)}</td>
+          <td data-label="${k === "pl" ? "GM：玩家" : "玩家"}">${esc(r.players)}</td>
+          <td class="center status">${esc(r.schedule)}</td>
+          <td class="admin-only" style="white-space:nowrap"><span class="row-actions">
+            <button class="btn icon" data-mv="${k}:${i}:-1" title="上移">${icon("up")}</button>
+            <button class="btn icon" data-mv="${k}:${i}:1" title="下移">${icon("down")}</button>
+            <button class="btn icon" data-ed="${k}:${i}" title="編輯">${icon("edit")}</button></span></td>
+        </tr>`).join("") || `<tr><td colspan="4" class="empty">目前沒有項目</td></tr>`}</tbody>
+      </table></div></div>`;
+  };
+  const wishHtml = () => `
+    <div class="toolbar">
+      ${queue.wishNote ? `<div class="md" style="flex:1"><p>${inlineMd(queue.wishNote)}</p></div>` : '<span style="flex:1"></span>'}
+      <button class="btn admin-only" data-legend>${icon("edit")}編輯說明</button>
+      <button class="btn primary admin-only" data-addgroup>${icon("plus")}新增分類</button>
+    </div>
+    <div class="wish-cols">${(queue.wish || []).map((g, gi) => `
+      <div class="card wish-group">
+        <h3>${icon(gi % 2 ? "ghost" : "alien")}<span style="flex:1">${esc(g.name)}</span>
+          <button class="btn icon admin-only" data-gmv="${gi}:-1" title="左移">${icon("up")}</button>
+          <button class="btn icon admin-only" data-ged="${gi}" title="編輯分類">${icon("edit")}</button></h3>
+        <ul>${(g.items || []).map((it) => {
+          const u = safeUrl(it.url);
+          return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${icon("book")}<span>${esc(it.title)}</span></a>` : `<span class="t">${icon("book")}${esc(it.title)}</span>`}</li>`;
+        }).join("")}</ul>
+      </div>`).join("") || '<div class="empty">許願池是空的</div>'}</div>`;
+
+  const groupForm = (g, gi) => openForm({
+    title: g ? "編輯許願分類" : "新增許願分類",
+    value: g || { name: "", items: [] },
+    fields: [
+      { key: "name", label: "分類名稱", required: true, full: true, placeholder: "例：CoC" },
+      { key: "items", label: "劇本", type: "list", addLabel: "新增劇本", fields: [{ key: "title", label: "劇本名稱" }, { key: "url", label: "網址" }] },
+    ],
+    onSave: async (data) => {
+      queue.wish = queue.wish || [];
+      if (g) queue.wish[gi] = data; else queue.wish.push(data);
+      const ok = await save("更新許願池");
+      if (ok) draw();
+      return ok;
+    },
+    onDelete: g ? async () => {
+      queue.wish.splice(gi, 1);
+      const ok = await save("刪除許願分類");
+      if (ok) draw();
+      return ok;
+    } : null,
+  });
+
+  const draw = () => {
+    const n = (k) => (queue[k] || []).length;
+    main.innerHTML = `
+      <div class="tabs">
+        <button class="tab ${tab === "gm" ? "on" : ""}" data-tab="gm">GM身分<span class="n">${n("gm")}</span></button>
+        <button class="tab ${tab === "pl" ? "on" : ""}" data-tab="pl">PL身分<span class="n">${n("pl")}</span></button>
+        <button class="tab ${tab === "wish" ? "on" : ""}" data-tab="wish">許願池<span class="n">${(queue.wish || []).reduce((a, g) => a + (g.items || []).length, 0)}</span></button>
+      </div>
+      <div id="pane">${tab === "wish" ? wishHtml() : tableHtml(tab)}</div>`;
+    $$(".tab", main).forEach((b) => (b.onclick = () => {
+      tab = b.dataset.tab;
+      history.replaceState(null, "", "#" + tab);
+      draw();
+    }));
+    $$("[data-add]", main).forEach((b) => (b.onclick = () => openForm({
+      title: `新增（${tab === "pl" ? "PL" : "GM"}身分）`,
+      fields: entryFields(tab),
+      onSave: async (data) => {
+        queue[tab] = queue[tab] || [];
+        queue[tab].push(data);
+        const ok = await save(`新增待跑：${data.title}`);
+        if (ok) draw();
+        return ok;
+      },
+    })));
+    $$("[data-ed]", main).forEach((b) => (b.onclick = () => {
+      const [k, i] = b.dataset.ed.split(":");
+      openForm({
+        title: "編輯待跑",
+        fields: entryFields(k),
+        value: queue[k][+i],
+        onSave: async (data) => {
+          queue[k][+i] = data;
+          const ok = await save(`更新待跑：${data.title}`);
+          if (ok) draw();
+          return ok;
+        },
+        onDelete: async () => {
+          const [r] = queue[k].splice(+i, 1);
+          const ok = await save(`刪除待跑：${r.title}`);
+          if (ok) draw();
+          return ok;
+        },
+      });
+    }));
+    $$("[data-mv]", main).forEach((b) => (b.onclick = async () => {
+      const [k, i, d] = b.dataset.mv.split(":").map((x, j) => (j ? +x : x));
+      const arr = queue[k];
+      const j = i + d;
+      if (j < 0 || j >= arr.length) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      draw();
+      await save("調整待跑順序");
+    }));
+    $$("[data-legend]", main).forEach((b) => (b.onclick = () => openForm({
+      title: "編輯說明文字",
+      value: queue,
+      fields: [
+        { key: "legend", label: "排程說明（顯示在 GM / PL 表格上方）", full: true, placeholder: "例：🟢 已排定　🟡 調整中　🟣 進行中　⚫ 暫停" },
+        { key: "wishNote", label: "許願池說明", full: true },
+      ],
+      onSave: async (data) => {
+        queue.legend = data.legend;
+        queue.wishNote = data.wishNote;
+        const ok = await save("更新說明文字");
+        if (ok) draw();
+        return ok;
+      },
+    })));
+    $$("[data-addgroup]", main).forEach((b) => (b.onclick = () => groupForm(null)));
+    $$("[data-ged]", main).forEach((b) => (b.onclick = () => groupForm(queue.wish[+b.dataset.ged], +b.dataset.ged)));
+    $$("[data-gmv]", main).forEach((b) => (b.onclick = async () => {
+      const [gi, d] = b.dataset.gmv.split(":").map(Number);
+      const j = gi + d;
+      if (j < 0) return;
+      [queue.wish[gi], queue.wish[j]] = [queue.wish[j], queue.wish[gi]];
+      draw();
+      await save("調整許願池順序");
+    }));
+  };
+  draw();
+}
+
+/* ============================================================
+   遊玩紀錄
+   ============================================================ */
+const logLink = (l) => `<a href="log.html?id=${encodeURIComponent(l.id)}">${icon("checklist")}<span class="grow">${esc(l.title)}</span>
+  ${pill(l.role === "GM" ? "GM" : "PL", l.role === "GM" ? "purple" : "")}<span class="muted" style="font-size:.85rem">${esc(l.year || "")}</span></a>`;
+
+async function pageLogs() {
+  const { main } = await shell({ active: "logs", title: "遊玩紀錄", iconName: "checklist" });
+  const [all, chars] = await Promise.all([Store.load("logs"), Store.load("characters")]);
+  const D = { role: "", q: "", sys: "", year: "" };
+  const st = hashState(D);
+  const systems = uniq(all.map((x) => x.system)).sort();
+  const years = uniq(all.map((x) => x.year)).sort().reverse();
+  const cnt = (r) => all.filter((l) => !r || l.role === r).length;
+
+  main.innerHTML = `
+    <div class="tabs">
+      <button class="tab" data-r="">全部<span class="n">${cnt("")}</span></button>
+      <button class="tab" data-r="GM">帶團紀錄<span class="n">${cnt("GM")}</span></button>
+      <button class="tab" data-r="PL">跑團紀錄<span class="n">${cnt("PL")}</span></button>
+    </div>
+    <div class="toolbar">
+      <label class="search">${icon("search")}<input type="search" id="q" placeholder="搜尋劇本、角色、玩家…" value="${esc(st.q)}"></label>
+      <select class="select" id="sys">${options(systems, st.sys, "全部系統")}</select>
+      <select class="select" id="year">${options(years, st.year, "全部年份")}</select>
+      <button class="btn primary admin-only" id="add">${icon("plus")}新增紀錄</button>
+    </div>
+    <div id="list"></div>`;
+
+  const draw = () => {
+    writeHash(st, D);
+    $$(".tab", main).forEach((t) => t.classList.toggle("on", t.dataset.r === st.role));
+    const q = norm(st.q);
+    const rows = all.filter((l) =>
+      (!st.role || l.role === st.role) && (!st.sys || l.system === st.sys) && (!st.year || l.year === st.year) &&
+      (!q || norm([l.title, l.ho, ...(l.members || []).flatMap((m) => [m.character, m.player])].join(" ")).includes(q)));
+    const byYear = {};
+    rows.forEach((l) => (byYear[l.year || "未填年份"] = byYear[l.year || "未填年份"] || []).push(l));
+    const ys = Object.keys(byYear).sort().reverse();
+    $("#list").innerHTML = ys.map((y) => `
+      <div class="year-head">${esc(y)}<span class="n">${byYear[y].length} 篇</span></div>
+      <div class="grid">${byYear[y].map((l) => `
+        <a class="gcard" href="log.html?id=${encodeURIComponent(l.id)}">
+          <div class="thumb">${thumb(l.cover, l.title)}<span class="badge">${pill(l.role === "GM" ? "GM 帶團" : "PL 跑團", l.role === "GM" ? "grad" : "")}</span></div>
+          <div class="body"><div class="name">${esc(l.title)}</div>
+            <div class="meta">${esc([l.system, l.ho].filter(Boolean).join("・"))}</div></div>
+        </a>`).join("")}</div>`).join("") || '<div class="empty">沒有符合條件的紀錄</div>';
+  };
+  $$(".tab", main).forEach((t) => (t.onclick = () => { st.role = t.dataset.r; draw(); }));
+  $("#q").oninput = (e) => { st.q = e.target.value; draw(); };
+  ["sys", "year"].forEach((k) => ($("#" + k).onchange = (e) => { st[k] = e.target.value; draw(); }));
+  $("#add").onclick = () => crud({
+    store: "logs", all, title: "遊玩紀錄", fields: logFields(all, chars), folder: "logs", detail: "log.html", list: "logs.html",
+    defaults: { role: st.role || "GM", year: String(new Date().getFullYear()), members: [{ role: "KP" }, { role: "PC" }] },
+  });
+  draw();
+}
+
+async function pageLog() {
+  const [all, chars, scen] = await Promise.all([Store.load("logs"), Store.load("characters"), Store.load("scenarios")]);
+  const l = all.find((x) => x.id === qs("id"));
+  const { main } = await shell({ active: "logs", title: l ? l.title : "找不到紀錄", iconName: "checklist" });
+  if (!l) return notFound(main, "logs.html", "遊玩紀錄");
+  const charByName = (n) => chars.find((c) => norm(c.name) && (norm(c.name) === norm(n) || norm(n).startsWith(norm(c.name))));
+  const scenario = scen.find((s) => sameTitle(s.title, l.title));
+  const linkedChars = uniq([
+    ...chars.filter((c) => (c.logs || []).includes(l.id)).map((c) => c.id),
+    ...(l.members || []).map((m) => charByName(m.character)?.id),
+  ]).map((id) => chars.find((c) => c.id === id));
+
+  main.innerHTML = `
+    <div class="crumbs"><a href="logs.html${l.role ? "#role=" + l.role : ""}">${icon("arrowLeft")} 遊玩紀錄</a><span style="flex:1"></span>
+      <button class="btn admin-only" id="edit">${icon("edit")}編輯</button></div>
+    <table class="props"><tbody>
+      ${propRow("身分", "mask", pill(l.role === "GM" ? "GM（帶團）" : "PL（跑團）", l.role === "GM" ? "grad" : ""))}
+      ${propRow("年份", "calendar", esc(l.year))}
+      ${propRow("系統", "dice", pill(l.system))}
+      ${propRow("HO", "user", esc(l.ho))}
+    </tbody></table>
+    ${l.cover ? `<figure class="cover-figure"><img src="${esc(imgSrc(l.cover))}" alt=""></figure>` : ""}
+    ${(l.members || []).length ? `<h2 class="section-title">${icon("users")}車友組成</h2>
+      <table class="members"><tbody>${l.members.map((m) => {
+        const c = charByName(m.character);
+        const cn = m.character ? (c ? `<a class="chara" href="character.html?id=${encodeURIComponent(c.id)}">${esc(m.character)}</a>` : `<span class="chara">${esc(m.character)}</span>`) : "";
+        return `<tr><td class="role">${esc(m.role)}</td><td>${cn}</td><td>${esc(m.player)}</td></tr>`;
+      }).join("")}</tbody></table>` : ""}
+    ${(l.endings || []).map((e) => `<div class="ending"><small>ENDING</small>${esc(e)}</div>`).join("")}
+    ${l.body ? `<div class="md" style="margin-top:18px">${md(l.body)}</div>` : ""}
+    ${scenario || linkedChars.length ? `<h2 class="section-title blue">${icon("link")}相關連結</h2><div class="link-list">
+      ${scenario ? `<a href="scenario.html?id=${encodeURIComponent(scenario.id)}">${icon("book")}<span class="grow">${esc(scenario.title)}</span><span class="muted">團本介紹</span></a>` : ""}
+      ${linkedChars.map((c) => `<a href="character.html?id=${encodeURIComponent(c.id)}">${icon("pawn")}<span class="grow">${esc(c.name)}</span><span class="muted">${esc(c.system || "")}</span></a>`).join("")}
+    </div>` : ""}
+  `;
+  $("#edit").onclick = () => crud({ store: "logs", all, item: l, title: "遊玩紀錄", fields: logFields(all, chars), folder: "logs", detail: "log.html", list: "logs.html", rerender: () => location.reload() });
+}
+
+/* ============================================================
+   角色一覽表
+   ============================================================ */
+async function pageCharacters() {
+  const { main } = await shell({ active: "characters", title: "角色一覽表", iconName: "pawn" });
+  const [all, logs] = await Promise.all([Store.load("characters"), Store.load("logs")]);
+  const D = { q: "", sys: "", country: "", gender: "", era: "", lost: "" };
+  const st = hashState(D);
+  const opt = (k) => uniq(all.map((x) => x[k])).sort();
+
+  main.innerHTML = `
+    <div class="toolbar">
+      <label class="search">${icon("search")}<input type="search" id="q" placeholder="搜尋角色、職業、標籤…" value="${esc(st.q)}"></label>
+      <select class="select" id="sys">${options(opt("system"), st.sys, "全部版本")}</select>
+      <select class="select" id="country">${options(opt("country"), st.country, "全部國家")}</select>
+      <select class="select" id="gender">${options(opt("gender"), st.gender, "全部性別")}</select>
+      <select class="select" id="era">${options(opt("era"), st.era, "全部年代")}</select>
+      <select class="select" id="lost">
+        <option value="">撕卡：不限</option>
+        <option value="no" ${st.lost === "no" ? "selected" : ""}>存活</option>
+        <option value="yes" ${st.lost === "yes" ? "selected" : ""}>已撕卡</option>
+      </select>
+      <button class="btn primary admin-only" id="add">${icon("plus")}新增角色</button>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="list"></div>`;
+
+  const draw = () => {
+    writeHash(st, D);
+    const q = norm(st.q);
+    const rows = all.filter((c) =>
+      (!st.sys || c.system === st.sys) && (!st.country || c.country === st.country) &&
+      (!st.gender || c.gender === st.gender) && (!st.era || c.era === st.era) &&
+      (!st.lost || (st.lost === "yes") === !!c.lost) &&
+      (!q || norm([c.name, ...(c.jobs || []), ...(c.tags || []), ...(c.profile || []).map((p) => p.v)].join(" ")).includes(q)));
+    $("#count").textContent = `共 ${rows.length} 位${rows.length !== all.length ? `（全部 ${all.length}）` : ""}`;
+    $("#list").innerHTML = rows.map((c) => `
+      <a class="gcard portrait" href="character.html?id=${encodeURIComponent(c.id)}">
+        <div class="thumb">${thumb(c.portrait || c.cover, c.name)}
+          ${c.lost ? `<span class="badge-r">${pill("撕卡", "warn")}</span>` : ""}
+          <span class="badge">${pill(c.system, "purple")}</span></div>
+        <div class="body"><div class="name">${esc(c.name)}</div>
+          <div class="meta">${esc([c.country, c.gender, (c.jobs || []).join("、")].filter(Boolean).join("・"))}</div></div>
+      </a>`).join("") || '<div class="empty">沒有符合條件的角色</div>';
+  };
+  $("#q").oninput = (e) => { st.q = e.target.value; draw(); };
+  ["sys", "country", "gender", "era", "lost"].forEach((k) => ($("#" + k).onchange = (e) => { st[k] = e.target.value; draw(); }));
+  $("#add").onclick = () => {
+    crud({ store: "characters", all, title: "角色", fields: charFields(all, logs), folder: "characters", detail: "character.html", list: "characters.html", defaults: { era: "現代", profile: DEFAULT_PROFILE_ROWS } });
+  };
+  draw();
+}
+
+async function pageCharacter() {
+  const [all, logs] = await Promise.all([Store.load("characters"), Store.load("logs")]);
+  const c = all.find((x) => x.id === qs("id"));
+  const { main } = await shell({ active: "characters", title: c ? c.name : "找不到角色", iconName: "pawn", heroImg: c?.cover || undefined, compact: false });
+  if (!c) return notFound(main, "characters.html", "角色一覽表");
+  const n = norm(c.name);
+  const myLogs = uniq([
+    ...(c.logs || []),
+    ...logs.filter((l) => (l.members || []).some((m) => norm(m.character) && (norm(m.character) === n || norm(m.character).startsWith(n)))).map((l) => l.id),
+  ]).map((id) => logs.find((l) => l.id === id)).filter(Boolean)
+    .sort((a, b) => String(b.year).localeCompare(String(a.year)));
+
+  main.innerHTML = `
+    <div class="crumbs"><a href="characters.html">${icon("arrowLeft")} 角色一覽表</a><span style="flex:1"></span>
+      <button class="btn admin-only" id="edit">${icon("edit")}編輯</button></div>
+    <table class="props"><tbody>
+      ${propRow("版本", "dice", pill(c.system))}
+      ${propRow("國家", "globe", pill(c.country, "purple"))}
+      ${propRow("性別", "gender", pill(c.gender))}
+      ${propRow("職業", "briefcase", (c.jobs || []).length ? pills(c.jobs, "purple") : "")}
+      ${propRow("年代", "clock", pill(c.era))}
+      ${propRow("撕卡", "skull", checkbox(c.lost))}
+    </tbody></table>
+    ${(c.tags || []).length ? `<div class="hashtags">${c.tags.map((t) => `<span>#${esc(t)}</span>`).join("")}</div>` : ""}
+    <div class="char-grid">
+      <div><h4 class="sub-head">角色形象</h4>
+        ${c.portrait ? `<div class="portrait"><img src="${esc(imgSrc(c.portrait))}" alt="${esc(c.name)}"></div>` : '<div class="empty card">尚無圖片</div>'}</div>
+      <div><h4 class="sub-head">基本資料</h4>
+        <table class="kv"><tbody>${(c.profile || []).map((p) => `<tr><td>${esc(p.k)}</td><td>${esc(p.v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</tbody></table></div>
+    </div>
+    ${c.body ? `<h2 class="section-title">${icon("sparkle")}介紹</h2><div class="md">${md(c.body)}</div>` : ""}
+    <h2 class="section-title">${icon("checklist")}跑團紀錄<span class="spacer"></span><span class="muted" style="font-size:.85rem;font-weight:500">${myLogs.length} 篇</span></h2>
+    ${myLogs.length ? `<div class="link-list">${myLogs.map(logLink).join("")}</div>` : '<p class="muted">尚無紀錄</p>'}
+  `;
+  $("#edit").onclick = () => crud({ store: "characters", all, item: c, title: "角色", fields: charFields(all, logs), folder: "characters", detail: "character.html", list: "characters.html", rerender: () => location.reload() });
+}
+
+/* ============================================================
+   啟動
+   ============================================================ */
+const PAGES = {
+  home: pageHome, scenarios: pageScenarios, scenario: pageScenario, queue: pageQueue,
+  logs: pageLogs, log: pageLog, characters: pageCharacters, character: pageCharacter,
+};
+document.addEventListener("DOMContentLoaded", async () => {
+  renderAdminFab();
+  try {
+    await PAGES[document.body.dataset.page]();
+  } catch (e) {
+    console.error(e);
+    const m = $("#main") || $("#app");
+    m.innerHTML = `<div class="empty">載入失敗：${esc(e.message)}<br>請重新整理頁面。</div>`;
+  }
+});

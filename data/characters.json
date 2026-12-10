@@ -1,0 +1,1782 @@
+[
+ {
+  "id": "dbe372d98f1c",
+  "name": "九鬼宵",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "女",
+  "jobs": [
+   "小學生"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "數學天才",
+   "熊娃娃不能離手"
+  ],
+  "cover": "images/characters/dbe372d98f1c-cover.webp",
+  "portrait": "images/characters/dbe372d98f1c.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "九鬼宵"
+   },
+   {
+    "k": "年齡",
+    "v": "8"
+   },
+   {
+    "k": "身高",
+    "v": "112"
+   },
+   {
+    "k": "體重",
+    "v": "18"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "eb0cfc8d1d85"
+  ],
+  "body": ""
+ },
+ {
+  "id": "c75c735ad1dc",
+  "name": "小早川 魁",
+  "system": "CoC 6th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "畫家"
+  ],
+  "era": "現代",
+  "lost": true,
+  "tags": [
+   "藝術家",
+   "渴望認同"
+  ],
+  "cover": "images/characters/c75c735ad1dc-cover.webp",
+  "portrait": "images/characters/c75c735ad1dc.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "小早川 魁"
+   },
+   {
+    "k": "年齡",
+    "v": "37"
+   },
+   {
+    "k": "身高",
+    "v": "187"
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": "澤"
+   }
+  ],
+  "logs": [
+   "e3414175a743"
+  ],
+  "body": ""
+ },
+ {
+  "id": "ccc3e2e4c183",
+  "name": "小荷匠一",
+  "system": "CoC 6th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "生物老師"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "生物老師",
+   "不懂感情"
+  ],
+  "cover": "images/characters/ccc3e2e4c183-cover.webp",
+  "portrait": "images/characters/ccc3e2e4c183.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "小荷匠一"
+   },
+   {
+    "k": "年齡",
+    "v": "30"
+   },
+   {
+    "k": "身高",
+    "v": "182"
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "db59933e5c74"
+  ],
+  "body": ""
+ },
+ {
+  "id": "f1ef8674e6d6",
+  "name": "天海 雫",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "女",
+  "jobs": [
+   "演員"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "服裝模特",
+   "壓抑",
+   "偽裝"
+  ],
+  "cover": "images/characters/f1ef8674e6d6-cover.webp",
+  "portrait": "images/characters/f1ef8674e6d6.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "天海 雫"
+   },
+   {
+    "k": "年齡",
+    "v": "27"
+   },
+   {
+    "k": "身高",
+    "v": "182"
+   },
+   {
+    "k": "體重",
+    "v": "57"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": "玥狐"
+   }
+  ],
+  "logs": [
+   "fce47a9b1ecd",
+   "ceef46d164db"
+  ],
+  "body": ""
+ },
+ {
+  "id": "f08b8bb946f0",
+  "name": "巴蘭・伊爾迪茲汗",
+  "system": "CoC 7th",
+  "country": "歐美",
+  "gender": "男",
+  "jobs": [
+   "宇航研究員"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "燒傷",
+   "安靜",
+   "飛向宇宙浩瀚無垠"
+  ],
+  "cover": "images/characters/f08b8bb946f0-cover.webp",
+  "portrait": "images/characters/f08b8bb946f0.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "巴蘭・伊爾迪茲汗"
+   },
+   {
+    "k": "年齡",
+    "v": "33"
+   },
+   {
+    "k": "身高",
+    "v": "170"
+   },
+   {
+    "k": "體重",
+    "v": "68"
+   },
+   {
+    "k": "國籍",
+    "v": "土耳其"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "c0304abe55fd"
+  ],
+  "body": ""
+ },
+ {
+  "id": "f92f9f7352c3",
+  "name": "月見里 琥珀",
+  "system": "CoC 6th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "調香師"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "孤兒",
+   "專一",
+   "調香師"
+  ],
+  "cover": "images/characters/f92f9f7352c3-cover.webp",
+  "portrait": "images/characters/f92f9f7352c3.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "月見里 琥珀\n（遠藤 涼）"
+   },
+   {
+    "k": "年齡",
+    "v": "28"
+   },
+   {
+    "k": "身高",
+    "v": "197"
+   },
+   {
+    "k": "體重",
+    "v": "86"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "db59933e5c74"
+  ],
+  "body": ""
+ },
+ {
+  "id": "c1c0e336f1f6",
+  "name": "月島依月",
+  "system": "CoC 6th",
+  "country": "日本",
+  "gender": "女",
+  "jobs": [
+   "上班族"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "上班族",
+   "有丈夫"
+  ],
+  "cover": "images/characters/c1c0e336f1f6-cover.webp",
+  "portrait": "images/characters/c1c0e336f1f6.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "月島依月"
+   },
+   {
+    "k": "年齡",
+    "v": "28"
+   },
+   {
+    "k": "身高",
+    "v": "152"
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "dc2a39d6df92"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d8e195073cb8",
+  "name": "片倉斎",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "上班族",
+   "工程師"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "麻瓜",
+   "家庭離異"
+  ],
+  "cover": "images/characters/d8e195073cb8-cover.webp",
+  "portrait": "images/characters/d8e195073cb8.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "片倉斎"
+   },
+   {
+    "k": "年齡",
+    "v": "24"
+   },
+   {
+    "k": "身高",
+    "v": "179"
+   },
+   {
+    "k": "體重",
+    "v": "57"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "c44edd89b6e8"
+  ],
+  "body": ""
+ },
+ {
+  "id": "cea93b9db51c",
+  "name": "卡米拉",
+  "system": "三角機構",
+  "country": "歐美",
+  "gender": "女",
+  "jobs": [
+   "公司高管"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "海王",
+   "黑咖啡消水腫",
+   "社交禮儀"
+  ],
+  "cover": "images/characters/cea93b9db51c-cover.webp",
+  "portrait": "images/characters/cea93b9db51c.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "卡米拉"
+   },
+   {
+    "k": "年齡",
+    "v": "28"
+   },
+   {
+    "k": "身高",
+    "v": ""
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": ""
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": "玥狐"
+   }
+  ],
+  "logs": [
+   "ddcc1238caa3"
+  ],
+  "body": "![](images/characters/cea93b9db51c-img.webp)"
+ },
+ {
+  "id": "c3a6225100e9",
+  "name": "古賀蔵之介",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "帽子縫紉師",
+   "骨董商"
+  ],
+  "era": "現代",
+  "lost": true,
+  "tags": [
+   "帽子縫紉師",
+   "古董商"
+  ],
+  "cover": "images/characters/c3a6225100e9-cover.webp",
+  "portrait": "images/characters/c3a6225100e9.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "古賀 蔵之介"
+   },
+   {
+    "k": "年齡",
+    "v": "27"
+   },
+   {
+    "k": "身高",
+    "v": "176"
+   },
+   {
+    "k": "體重",
+    "v": "63"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "e2a39dc0960c",
+   "de67388ff05e"
+  ],
+  "body": ""
+ },
+ {
+  "id": "c7682cee50c0",
+  "name": "白郁琳",
+  "system": "CoC 7th",
+  "country": "台灣",
+  "gender": "女",
+  "jobs": [
+   "學生"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "大小姐",
+   "何不食肉糜？買不起？那我買給你吃！"
+  ],
+  "cover": "images/characters/c7682cee50c0-cover.webp",
+  "portrait": "images/characters/c7682cee50c0.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "白郁琳"
+   },
+   {
+    "k": "年齡",
+    "v": "17"
+   },
+   {
+    "k": "身高",
+    "v": "153"
+   },
+   {
+    "k": "體重",
+    "v": "40"
+   },
+   {
+    "k": "國籍",
+    "v": "台灣"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "ea7d26954c2c"
+  ],
+  "body": ""
+ },
+ {
+  "id": "f887a69aad8c",
+  "name": "安赫爾．古鐵雷斯",
+  "system": "CoC 7th",
+  "country": "歐美",
+  "gender": "男",
+  "jobs": [
+   "雕塑家"
+  ],
+  "era": "1920's",
+  "lost": false,
+  "tags": [
+   "臭直男"
+  ],
+  "cover": "images/characters/f887a69aad8c-cover.webp",
+  "portrait": "images/characters/f887a69aad8c.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "安赫爾．古鐵雷斯"
+   },
+   {
+    "k": "年齡",
+    "v": "27"
+   },
+   {
+    "k": "身高",
+    "v": ""
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "義大利"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [],
+  "body": ""
+ },
+ {
+  "id": "fd0abe28fabc",
+  "name": "竹谷一希",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "會計師"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "社畜",
+   "半死不活"
+  ],
+  "cover": "images/characters/fd0abe28fabc-cover.webp",
+  "portrait": "images/characters/fd0abe28fabc.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "竹谷一希"
+   },
+   {
+    "k": "年齡",
+    "v": "28"
+   },
+   {
+    "k": "身高",
+    "v": "193"
+   },
+   {
+    "k": "體重",
+    "v": "67"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "cf6ef84043a0"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d78e2032a7a6",
+  "name": "依耶塔．安德坦亞",
+  "system": "CoC 7th",
+  "country": "歐美",
+  "gender": "女",
+  "jobs": [
+   "大小姐"
+  ],
+  "era": "1950's",
+  "lost": false,
+  "tags": [
+   "忌妒",
+   "家族繼承",
+   "自卑"
+  ],
+  "cover": "images/characters/d78e2032a7a6-cover.webp",
+  "portrait": "images/characters/d78e2032a7a6.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "依耶塔．安德坦亞"
+   },
+   {
+    "k": "年齡",
+    "v": "20"
+   },
+   {
+    "k": "身高",
+    "v": "167"
+   },
+   {
+    "k": "體重",
+    "v": "55"
+   },
+   {
+    "k": "國籍",
+    "v": ""
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [],
+  "body": ""
+ },
+ {
+  "id": "f6fd3fe016c9",
+  "name": "奈瑞爾",
+  "system": "CoC 6th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "魔法使"
+  ],
+  "era": "奇幻",
+  "lost": false,
+  "tags": [
+   "魔法師",
+   "有白月光"
+  ],
+  "cover": "images/characters/f6fd3fe016c9-cover.webp",
+  "portrait": "images/characters/f6fd3fe016c9.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "奈瑞爾"
+   },
+   {
+    "k": "年齡",
+    "v": "248"
+   },
+   {
+    "k": "身高",
+    "v": "194"
+   },
+   {
+    "k": "體重",
+    "v": "77"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [],
+  "body": ""
+ },
+ {
+  "id": "f3f0eb992bb3",
+  "name": "岩月多絵",
+  "system": "CoC 6th",
+  "country": "日本",
+  "gender": "女",
+  "jobs": [
+   "打工族"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "打工的",
+   "力氣超大",
+   "喜歡做菜"
+  ],
+  "cover": "images/characters/f3f0eb992bb3-cover.webp",
+  "portrait": "images/characters/f3f0eb992bb3.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "岩月多絵"
+   },
+   {
+    "k": "年齡",
+    "v": "26"
+   },
+   {
+    "k": "身高",
+    "v": "152"
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "d8d642adab50"
+  ],
+  "body": ""
+ },
+ {
+  "id": "ce9b457536e1",
+  "name": "東峰茉希",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "女",
+  "jobs": [
+   "護理師"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "實驗體",
+   "超能力",
+   "天使"
+  ],
+  "cover": "images/characters/ce9b457536e1-cover.webp",
+  "portrait": "images/characters/ce9b457536e1.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "東峰茉希"
+   },
+   {
+    "k": "年齡",
+    "v": ""
+   },
+   {
+    "k": "身高",
+    "v": "184"
+   },
+   {
+    "k": "體重",
+    "v": "78"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "實驗體"
+   },
+   {
+    "k": "繪師",
+    "v": "玥狐"
+   }
+  ],
+  "logs": [
+   "db9f871c1b4d",
+   "c30008d10d76"
+  ],
+  "body": ""
+ },
+ {
+  "id": "fd90cfb4e0ae",
+  "name": "河野幸安",
+  "system": "CoC 6th",
+  "country": "日本",
+  "gender": "女",
+  "jobs": [
+   "黑幫打手"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "高個子",
+   "打架"
+  ],
+  "cover": "images/characters/fd90cfb4e0ae-cover.webp",
+  "portrait": "images/characters/fd90cfb4e0ae.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "河野幸安"
+   },
+   {
+    "k": "年齡",
+    "v": "28"
+   },
+   {
+    "k": "身高",
+    "v": "192"
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "fe30b8859d58"
+  ],
+  "body": ""
+ },
+ {
+  "id": "df6481e5c1c2",
+  "name": "長田悠人",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "學生"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "被霸凌",
+   "殘疾"
+  ],
+  "cover": "images/characters/df6481e5c1c2-cover.webp",
+  "portrait": "images/characters/df6481e5c1c2.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "長田悠人"
+   },
+   {
+    "k": "年齡",
+    "v": "17"
+   },
+   {
+    "k": "身高",
+    "v": "153"
+   },
+   {
+    "k": "體重",
+    "v": "38"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "d15fa75e5520"
+  ],
+  "body": ""
+ },
+ {
+  "id": "dfd60a3239e0",
+  "name": "阿列克謝・巴拉諾夫",
+  "system": "CoC 7th",
+  "country": "歐美",
+  "gender": "男",
+  "jobs": [
+   "登山家"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "登山",
+   "極限運動者",
+   "樂天派"
+  ],
+  "cover": "images/characters/dfd60a3239e0-cover.webp",
+  "portrait": "images/characters/dfd60a3239e0.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "阿列克謝・巴拉諾夫"
+   },
+   {
+    "k": "年齡",
+    "v": "32"
+   },
+   {
+    "k": "身高",
+    "v": ""
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "俄羅斯"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "f451fa657054"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d387969ac9fe",
+  "name": "柳原律樹",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "博物館管理員",
+   "工程師"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "演員",
+   "認真",
+   "電波?"
+  ],
+  "cover": "images/characters/d387969ac9fe-cover.webp",
+  "portrait": "images/characters/d387969ac9fe.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "柳原律樹"
+   },
+   {
+    "k": "年齡",
+    "v": "30"
+   },
+   {
+    "k": "身高",
+    "v": "179"
+   },
+   {
+    "k": "體重",
+    "v": "62"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "fb3465415474"
+  ],
+  "body": ""
+ },
+ {
+  "id": "e38c9d603fcf",
+  "name": "風紗",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "無性別",
+  "jobs": [
+   "魔王"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "風精靈",
+   "人外"
+  ],
+  "cover": "images/characters/e38c9d603fcf-cover.webp",
+  "portrait": "images/characters/e38c9d603fcf.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "風紗"
+   },
+   {
+    "k": "年齡",
+    "v": "1"
+   },
+   {
+    "k": "身高",
+    "v": ""
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "程式碼"
+   },
+   {
+    "k": "繪師",
+    "v": "澤"
+   }
+  ],
+  "logs": [
+   "cd339d02a22b"
+  ],
+  "body": ""
+ },
+ {
+  "id": "e7238390504c",
+  "name": "莫亞",
+  "system": "ソード・ワールド2.5",
+  "country": "劍世界",
+  "gender": "男",
+  "jobs": [
+   "妖精使"
+  ],
+  "era": "奇幻",
+  "lost": false,
+  "tags": [
+   "驕傲兔子",
+   "要帶妹妹看獨角獸"
+  ],
+  "cover": "images/characters/e7238390504c-cover.webp",
+  "portrait": "images/characters/e7238390504c.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "莫亞"
+   },
+   {
+    "k": "年齡",
+    "v": ""
+   },
+   {
+    "k": "身高",
+    "v": "118"
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": ""
+   },
+   {
+    "k": "種族",
+    "v": "塔比特"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "dc30cf65defc"
+  ],
+  "body": ""
+ },
+ {
+  "id": "ec98b51374ae",
+  "name": "勝山靖志",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "秘書"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "老好人",
+   "不善拒絕"
+  ],
+  "cover": "images/characters/ec98b51374ae-cover.webp",
+  "portrait": "images/characters/ec98b51374ae.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "勝山靖志"
+   },
+   {
+    "k": "年齡",
+    "v": "29"
+   },
+   {
+    "k": "身高",
+    "v": "176"
+   },
+   {
+    "k": "體重",
+    "v": "64"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "ce46f055fe95",
+   "c98f0e5a056f",
+   "f3810b68c147"
+  ],
+  "body": ""
+ },
+ {
+  "id": "fd1641178405",
+  "name": "森田 航",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "演員"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "演員",
+   "認真",
+   "電波?"
+  ],
+  "cover": "images/characters/fd1641178405-cover.webp",
+  "portrait": "images/characters/fd1641178405.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "森田 航"
+   },
+   {
+    "k": "年齡",
+    "v": "28"
+   },
+   {
+    "k": "身高",
+    "v": "186"
+   },
+   {
+    "k": "體重",
+    "v": "73"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "d341fe351fb4"
+  ],
+  "body": ""
+ },
+ {
+  "id": "fc2ece8fa802",
+  "name": "渡辺怜",
+  "system": "エモクロアTRPG",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "私家偵探"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "高傲",
+   "為愛執著"
+  ],
+  "cover": "images/characters/fc2ece8fa802-cover.webp",
+  "portrait": "images/characters/fc2ece8fa802.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "渡辺怜"
+   },
+   {
+    "k": "年齡",
+    "v": "28"
+   },
+   {
+    "k": "身高",
+    "v": ""
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "f68eeda2a92b"
+  ],
+  "body": ""
+ },
+ {
+  "id": "e84eedf694a8",
+  "name": "硝基",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "殺手"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "生物老師",
+   "不懂感情"
+  ],
+  "cover": "images/characters/e84eedf694a8-cover.webp",
+  "portrait": "images/characters/e84eedf694a8.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "硝基"
+   },
+   {
+    "k": "年齡",
+    "v": "30上下"
+   },
+   {
+    "k": "身高",
+    "v": "192"
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": "柳"
+   }
+  ],
+  "logs": [],
+  "body": ""
+ },
+ {
+  "id": "f1a8a0a201b7",
+  "name": "菖蒲",
+  "system": "CoC 6th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "都市傳說課職員"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "一號表情"
+  ],
+  "cover": "images/characters/f1a8a0a201b7-cover.webp",
+  "portrait": "images/characters/f1a8a0a201b7.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "菖蒲"
+   },
+   {
+    "k": "年齡",
+    "v": "35"
+   },
+   {
+    "k": "身高",
+    "v": "189"
+   },
+   {
+    "k": "體重",
+    "v": "83"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "都市傳說"
+   },
+   {
+    "k": "繪師",
+    "v": "柳"
+   }
+  ],
+  "logs": [
+   "fc9c5343abdf"
+  ],
+  "body": ""
+ },
+ {
+  "id": "ca7aa592a963",
+  "name": "黃詠霖",
+  "system": "CoC 7th",
+  "country": "台灣",
+  "gender": "女",
+  "jobs": [
+   "學生",
+   "藝術科"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "攝影"
+  ],
+  "cover": "images/characters/ca7aa592a963-cover.webp",
+  "portrait": "images/characters/ca7aa592a963.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "黃詠霖"
+   },
+   {
+    "k": "年齡",
+    "v": "21"
+   },
+   {
+    "k": "身高",
+    "v": ""
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "台灣"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "fd919d1f592c"
+  ],
+  "body": ""
+ },
+ {
+  "id": "ccd29eddf737",
+  "name": "黑",
+  "system": "CoC 6th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "駭客"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "生物老師",
+   "不懂感情"
+  ],
+  "cover": "images/characters/ccd29eddf737-cover.webp",
+  "portrait": "images/characters/ccd29eddf737.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "才鄉檀/D/黑"
+   },
+   {
+    "k": "年齡",
+    "v": "28"
+   },
+   {
+    "k": "身高",
+    "v": ""
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "f2bc79fba593",
+   "d6750308225e",
+   "d8df91ff213f",
+   "cc1a2c11ad83",
+   "e0a9c13d4356",
+   "e6e60e59eed6"
+  ],
+  "body": ""
+ },
+ {
+  "id": "feac92354293",
+  "name": "歐千芳",
+  "system": "CoC 7th",
+  "country": "台灣",
+  "gender": "女",
+  "jobs": [
+   "演員"
+  ],
+  "era": "現代",
+  "lost": false,
+  "tags": [
+   "歐家三姊妹",
+   "大姊",
+   "舞台劇"
+  ],
+  "cover": "images/characters/feac92354293-cover.webp",
+  "portrait": "images/characters/feac92354293.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "歐千芳"
+   },
+   {
+    "k": "年齡",
+    "v": "29"
+   },
+   {
+    "k": "身高",
+    "v": "163"
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "台灣"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": "入水煙花"
+   }
+  ],
+  "logs": [
+   "f32a800e1a2c"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d0f86da56c0d",
+  "name": "羅納．沃爾斯",
+  "system": "CoC 7th",
+  "country": "歐美",
+  "gender": "男",
+  "jobs": [
+   "黑幫打手"
+  ],
+  "era": "現代",
+  "lost": true,
+  "tags": [
+   "重情義",
+   "弟控"
+  ],
+  "cover": "images/characters/d0f86da56c0d-cover.webp",
+  "portrait": "images/characters/d0f86da56c0d.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "羅納．沃爾斯"
+   },
+   {
+    "k": "年齡",
+    "v": "52"
+   },
+   {
+    "k": "身高",
+    "v": "197"
+   },
+   {
+    "k": "體重",
+    "v": "93"
+   },
+   {
+    "k": "國籍",
+    "v": "美國"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "d6a8dccfe981"
+  ],
+  "body": ""
+ },
+ {
+  "id": "f46b56c7ebbb",
+  "name": "藤林千映",
+  "system": "CoC 6th",
+  "country": "日本",
+  "gender": "女",
+  "jobs": [
+   "私家偵探"
+  ],
+  "era": "現代",
+  "lost": true,
+  "tags": [
+   "正義妹妹"
+  ],
+  "cover": "images/characters/f46b56c7ebbb-cover.webp",
+  "portrait": "images/characters/f46b56c7ebbb.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "藤林千映"
+   },
+   {
+    "k": "年齡",
+    "v": "27"
+   },
+   {
+    "k": "身高",
+    "v": "168"
+   },
+   {
+    "k": "體重",
+    "v": "62"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "logs": [
+   "e62a0200a5b9"
+  ],
+  "body": ""
+ },
+ {
+  "id": "c772805f329d",
+  "name": "蘿瑟琳．菲爾德",
+  "system": "CoC 6th",
+  "country": "歐美",
+  "gender": "女",
+  "jobs": [
+   "聖歌隊"
+  ],
+  "era": "1920's",
+  "lost": false,
+  "tags": [
+   "愛說謊"
+  ],
+  "cover": "images/characters/c772805f329d-cover.webp",
+  "portrait": "images/characters/c772805f329d.webp",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "蘿瑟琳．菲爾德"
+   },
+   {
+    "k": "年齡",
+    "v": "10"
+   },
+   {
+    "k": "身高",
+    "v": "124"
+   },
+   {
+    "k": "體重",
+    "v": ""
+   },
+   {
+    "k": "國籍",
+    "v": "倫敦"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": "玥狐"
+   }
+  ],
+  "logs": [
+   "ffbbf8562194"
+  ],
+  "body": ""
+ }
+]

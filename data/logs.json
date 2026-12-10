@@ -1,0 +1,2127 @@
+[
+ {
+  "id": "d4dc25239bc5",
+  "title": "黄昏時ニ案山子ガ踊ル",
+  "role": "GM",
+  "year": "2026",
+  "system": "エモクロアTRPG",
+  "ho": "",
+  "cover": "images/logs/d4dc25239bc5.webp",
+  "members": [
+   {
+    "role": "DL",
+    "character": "夏夏",
+    "player": "墨蛉"
+   },
+   {
+    "role": "PL",
+    "character": "西 南西",
+    "player": "Jukai"
+   }
+  ],
+  "endings": [
+   "END A 現世幽世表裏一體"
+  ],
+  "body": "![](images/logs/d4dc25239bc5-img.webp)"
+ },
+ {
+  "id": "c98f0e5a056f",
+  "title": "静寂の密葬",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "KPLess"
+   },
+   {
+    "role": "PL",
+    "character": "勝山靖志",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "fce7fdba59a3",
+  "title": "鈴かもしれない",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "J"
+   },
+   {
+    "role": "PL",
+    "character": "小泉柊花",
+    "player": "昭"
+   }
+  ],
+  "endings": [
+   "結局B：可能是鈴鐺"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d341fe351fb4",
+  "title": "舞台「擬曲」",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/d341fe351fb4.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "鹿目 弦",
+    "player": "倉鼠"
+   },
+   {
+    "role": "KPC",
+    "character": "森田 航",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [
+   "END1: Alternate"
+  ],
+  "body": ""
+ },
+ {
+  "id": "ceef46d164db",
+  "title": "舞台「擬曲」",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/ceef46d164db.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "真行寺繪里佳",
+    "player": "赫赫"
+   },
+   {
+    "role": "KPC",
+    "character": "天海雫",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [
+   "END1: Alternate"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d6a8dccfe981",
+  "title": "致命劇本",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "GM",
+    "character": "AC",
+    "player": "北落"
+   },
+   {
+    "role": "PL",
+    "character": "米格爾",
+    "player": "森田"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "fce47a9b1ecd",
+  "title": "腐乱腐乱",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "https://images.plurk.com/1M40TRvZr5UAuFUBMxANWn.png",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "赫赫"
+   },
+   {
+    "role": "PC",
+    "character": "天海 雫",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "f68eeda2a92b",
+  "title": "私の初恋、マドモアゼル",
+  "role": "GM",
+  "year": "2026",
+  "system": "ガイアケアTRPG",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "DL",
+    "character": "夏夏",
+    "player": ""
+   },
+   {
+    "role": "PL",
+    "character": "亞托米娜",
+    "player": "倉鼠"
+   },
+   {
+    "role": "DPC",
+    "character": "渡辺 怜",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "f3810b68c147",
+  "title": "私という、空白",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "KPLess"
+   },
+   {
+    "role": "PL",
+    "character": "勝山靖志",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "eb0cfc8d1d85",
+  "title": "真綿のクベース",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "陡冬"
+   },
+   {
+    "role": "KPC",
+    "character": "星谷 葵",
+    "player": "陡冬"
+   },
+   {
+    "role": "PC",
+    "character": "九鬼 宵",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [
+   "END.3：真綿的早產兒"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d15fa75e5520",
+  "title": "片鱗",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "HO1 高中生",
+  "cover": "images/logs/d15fa75e5520.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "澤"
+   },
+   {
+    "role": "HO1 高中生",
+    "character": "長田悠人",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO2 殺人鬼",
+    "character": "???/泰勒",
+    "player": "A"
+   }
+  ],
+  "endings": [
+   "END B-2"
+  ],
+  "body": "![](images/logs/d15fa75e5520-img.webp)"
+ },
+ {
+  "id": "e181d3c82ed9",
+  "title": "水晶公主號",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "布丁"
+   },
+   {
+    "role": "PC",
+    "character": "塞西莉亞",
+    "player": "倉鼠"
+   },
+   {
+    "role": "PC",
+    "character": "安赫爾．古鐵雷斯",
+    "player": "夏夏"
+   },
+   {
+    "role": "PC",
+    "character": "納森尼爾．查維斯",
+    "player": "冰藍"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "de67388ff05e",
+  "title": "所有鬧鐘均已關閉",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "images/logs/de67388ff05e.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "莫昀"
+   },
+   {
+    "role": "PC",
+    "character": "古賀 蔵之介",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [
+   "ENDING 2. 所有鬧鐘均已關閉"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d722bcaa5852",
+  "title": "夏枯れ、蝉吟。",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "中村 結人",
+    "player": "水滴"
+   },
+   {
+    "role": "KPC",
+    "character": "小川 律",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "ee42f3e6e96f",
+  "title": "商 · 不幸堂",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/ee42f3e6e96f.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO1 不幸的販售者",
+    "character": "朱殷",
+    "player": "YAGI"
+   },
+   {
+    "role": "HO2 不幸的購買者",
+    "character": "黛",
+    "player": "Mi"
+   }
+  ],
+  "endings": [
+   "End 2 一體兩面幸不幸"
+  ],
+  "body": ""
+ },
+ {
+  "id": "f4a2dd4aeda0",
+  "title": "商 · 不幸堂",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/f4a2dd4aeda0.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO1 不幸的販售者",
+    "character": "梵",
+    "player": "凌雨"
+   },
+   {
+    "role": "HO2 不幸的購買者",
+    "character": "神宮寺　無著",
+    "player": "赫赫"
+   }
+  ],
+  "endings": [
+   "End 2 一體兩面幸不幸"
+  ],
+  "body": ""
+ },
+ {
+  "id": "c4251f0f0f2f",
+  "title": "命の声",
+  "role": "GM",
+  "year": "2026",
+  "system": "エモクロアTRPG",
+  "ho": "",
+  "cover": "images/logs/c4251f0f0f2f.webp",
+  "members": [
+   {
+    "role": "DL",
+    "character": "夏夏",
+    "player": "墨蛉"
+   },
+   {
+    "role": "PL",
+    "character": "栗花落 洋汰",
+    "player": "奶茶"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "fb3465415474",
+  "title": "冥界婚礼",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "images/logs/fb3465415474.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "倉鼠"
+   },
+   {
+    "role": "KPC",
+    "character": "須藤臨也",
+    "player": "倉鼠"
+   },
+   {
+    "role": "PC",
+    "character": "柳原律樹",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [
+   "ED　【遺忘之物就在這裡】"
+  ],
+  "body": "![](images/logs/fb3465415474-img.webp)"
+ },
+ {
+  "id": "ddcc1238caa3",
+  "title": "不老泉",
+  "role": "PL",
+  "year": "2026",
+  "system": "三角機構",
+  "ho": "",
+  "cover": "images/logs/ddcc1238caa3.webp",
+  "members": [
+   {
+    "role": "經理",
+    "character": "哈密瓜",
+    "player": ""
+   },
+   {
+    "role": "特工",
+    "character": "卡米拉",
+    "player": "夏夏"
+   },
+   {
+    "role": "特工",
+    "character": "巧達",
+    "player": "赫赫"
+   },
+   {
+    "role": "特工",
+    "character": "茄子",
+    "player": "闇流"
+   },
+   {
+    "role": "特工",
+    "character": "諾亞",
+    "player": "莫昀"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "da109205464e",
+  "title": "不想變成男同的調查員vs想要變成男同的世界！？",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "images/logs/da109205464e.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "喵子"
+   },
+   {
+    "role": "PL",
+    "character": "巽 明裕",
+    "player": "冰塊"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "e0a9c13d4356",
+  "title": "ミニマム刑事、それでも働く",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "原田 颯真",
+    "player": "莫昀"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "f2a729a4b8d5",
+  "title": "ソープスクール",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "images/logs/f2a729a4b8d5.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO1 老師的視線很冰冷",
+    "character": "横瀬 慎介",
+    "player": "和和"
+   },
+   {
+    "role": "HO2 老師總是笑容滿面",
+    "character": "香月 実",
+    "player": "Mika"
+   },
+   {
+    "role": "HO3 老師講話很溫柔",
+    "character": "佐久間 柊",
+    "player": "柳"
+   },
+   {
+    "role": "HO4 老師在想什麼呢",
+    "character": "久見木 和纱",
+    "player": "IAN"
+   }
+  ],
+  "endings": [
+   "End B"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d4900ce197a4",
+  "title": "セブンとセボン",
+  "role": "GM",
+  "year": "2026",
+  "system": "エモクロアTRPG",
+  "ho": "",
+  "cover": "images/logs/d4900ce197a4.webp",
+  "members": [
+   {
+    "role": "DL",
+    "character": "夏夏",
+    "player": ""
+   },
+   {
+    "role": "HO Seven",
+    "character": "惣間 樹",
+    "player": "Nagi"
+   },
+   {
+    "role": "HO Sebon",
+    "character": "雛田 直",
+    "player": "吉利丁"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "cfac3c0e550a",
+  "title": "ステュディオーロに座るのは",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "J"
+   },
+   {
+    "role": "PL",
+    "character": "小泉柊花",
+    "player": "昭"
+   }
+  ],
+  "endings": [
+   "END A『確定的指定席位』"
+  ],
+  "body": ""
+ },
+ {
+  "id": "cd88180271ad",
+  "title": "シン・首無ライダー",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "J"
+   },
+   {
+    "role": "PL",
+    "character": "小泉柊花",
+    "player": "昭"
+   }
+  ],
+  "endings": [
+   "結局A：理所當然的日常"
+  ],
+  "body": ""
+ },
+ {
+  "id": "e6e60e59eed6",
+  "title": "シンデレラ*バディ",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "原田 颯真",
+    "player": "莫昀"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "dc2a39d6df92",
+  "title": "シシャ誤入",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "KPLess"
+   },
+   {
+    "role": "PL",
+    "character": "月島 依月",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "cc5710bb98bc",
+  "title": "エレクトリカル因習村～サイバー祠の謎～",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "J"
+   },
+   {
+    "role": "PL",
+    "character": "小泉柊花",
+    "player": "昭"
+   }
+  ],
+  "endings": [
+   "結局B"
+  ],
+  "body": ""
+ },
+ {
+  "id": "db59933e5c74",
+  "title": "りんごと紫陽花",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "HO 幸運體質",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "KPLess"
+   },
+   {
+    "role": "HO 幸運體質",
+    "character": "小荷匠一",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "fc9c5343abdf",
+  "title": "ようこそ！迷冥市役所都市伝説課へ！",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "HO1 都市伝説課の担当者",
+  "cover": "https://images.plurk.com/6llEUH6liaEAuIEqquhtOy.png",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "惠子"
+   },
+   {
+    "role": "HO1 職員",
+    "character": "菖蒲",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO2 新人",
+    "character": "三毛",
+    "player": "柳"
+   }
+  ],
+  "endings": [
+   "END5 「歡迎來到都市傳說化!」"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d1a1040e8051",
+  "title": "とある夏の迷子",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "哈薙．埃瑞絲",
+    "player": "pom0328tw"
+   }
+  ],
+  "endings": [
+   "▼ END1-β：某個夏日的別人的事"
+  ],
+  "body": ""
+ },
+ {
+  "id": "e648afa94b3e",
+  "title": "とある夏の迷子",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "周防崇",
+    "player": "明源"
+   }
+  ],
+  "endings": [
+   "▼ END1-β：某個夏日的別人的事"
+  ],
+  "body": ""
+ },
+ {
+  "id": "f4cca4df99a7",
+  "title": "とある夏の迷子",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "石川淳実",
+    "player": "提米"
+   }
+  ],
+  "endings": [
+   "▼ END1-β：某個夏日的別人的事"
+  ],
+  "body": ""
+ },
+ {
+  "id": "e937961cd5f4",
+  "title": "とある夏の迷子",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "伊藤喜正田",
+    "player": "電玩副總裁"
+   }
+  ],
+  "endings": [
+   "▼ END2：某個夏日的下落不明"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d7f27d923d62",
+  "title": "とある夏の迷子",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "命宮秤",
+    "player": "星影"
+   }
+  ],
+  "endings": [
+   "▼ END1-β：某個夏日的別人的事"
+  ],
+  "body": ""
+ },
+ {
+  "id": "c44edd89b6e8",
+  "title": "『灰になってよかった』",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "柳"
+   },
+   {
+    "role": "KPC",
+    "character": "仁木順平",
+    "player": "柳"
+   },
+   {
+    "role": "PC",
+    "character": "片倉 斋",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [
+   "END 3 灰にならなくてよかった"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d6750308225e",
+  "title": "SYNC",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "原田 颯真",
+    "player": "莫昀"
+   }
+  ],
+  "endings": [
+   "END.A 謳歌正義的Synchronize"
+  ],
+  "body": ""
+ },
+ {
+  "id": "c30008d10d76",
+  "title": "Ramblin’ Highway",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "KPLess"
+   },
+   {
+    "role": "PL",
+    "character": "東峰茉希",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "dc9a982a9710",
+  "title": "RWY,GDN,777",
+  "role": "PL",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "KPLess"
+   },
+   {
+    "role": "PL",
+    "character": "河野幸安",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "f2bc79fba593",
+  "title": "Navigator",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "原田 颯真",
+    "player": "莫昀"
+   }
+  ],
+  "endings": [
+   "END.A 電子戰場的Navigator"
+  ],
+  "body": ""
+ },
+ {
+  "id": "cc1a2c11ad83",
+  "title": "Good morning, Highway",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "原田 颯真",
+    "player": "莫昀"
+   }
+  ],
+  "endings": [
+   "END.1 Good morning, highway"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d8df91ff213f",
+  "title": "Break free SYNC",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "原田 颯真",
+    "player": "莫昀"
+   }
+  ],
+  "endings": [
+   "END.A BREAK THE SYNC"
+  ],
+  "body": ""
+ },
+ {
+  "id": "ca7199dcb6ed",
+  "title": "46番目の天使",
+  "role": "GM",
+  "year": "2026",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "森久淳平",
+    "player": "莫昀"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "df621aaa46e8",
+  "title": "黄昏時ニ案山子ガ踊ル",
+  "role": "GM",
+  "year": "2025",
+  "system": "エモクロアTRPG",
+  "ho": "",
+  "cover": "https://images.plurk.com/6AkVJTtbFREbIslF8AvqUa.png",
+  "members": [
+   {
+    "role": "DL",
+    "character": "夏夏",
+    "player": "川川"
+   },
+   {
+    "role": "PL",
+    "character": "藥師堂 旭",
+    "player": "ㄅㄐ"
+   }
+  ],
+  "endings": [
+   "END A 現世幽世表裏一體"
+  ],
+  "body": "![](images/logs/df621aaa46e8-img.webp)"
+ },
+ {
+  "id": "f82e4c3f1646",
+  "title": "雨宿りは、一杯の珈琲と共に",
+  "role": "GM",
+  "year": "2025",
+  "system": "CoC",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "有利"
+   },
+   {
+    "role": "PL",
+    "character": "鴉越 旬",
+    "player": "有利"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "d5601ead92cb",
+  "title": "雨宿りは、一杯の珈琲と共に",
+  "role": "GM",
+  "year": "2025",
+  "system": "CoC",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "赫赫"
+   },
+   {
+    "role": "PL",
+    "character": "眞行寺繪里佳",
+    "player": "赫赫"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "c22f296a4c80",
+  "title": "雨宿りは、一杯の珈琲と共に",
+  "role": "GM",
+  "year": "2025",
+  "system": "CoC",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "Casita"
+   },
+   {
+    "role": "PL",
+    "character": "櫻井 翔太",
+    "player": "KPC"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "f451fa657054",
+  "title": "遭難者C",
+  "role": "PL",
+  "year": "2025",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "images/logs/c0304abe55fd.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "阿克",
+    "player": "和悅"
+   },
+   {
+    "role": "PL",
+    "character": "庫茲涅佐夫・布里斯",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "ffbbf8562194",
+  "title": "週末の原罪",
+  "role": "PL",
+  "year": "2025",
+  "system": "CoC 6th",
+  "ho": "HO1 無價值",
+  "cover": "https://images.plurk.com/2aCoXXyDYvjRNp3TCshetg.png",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "狐狸"
+   },
+   {
+    "role": "HO1 無價值",
+    "character": "蘿瑟琳．菲爾德",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO2 豐壤",
+    "character": "德米特",
+    "player": "一坨"
+   },
+   {
+    "role": "HO3 怪物",
+    "character": "凱因．阿莫爾",
+    "player": "若晴"
+   },
+   {
+    "role": "HO4 不信",
+    "character": "弗雷德里克",
+    "player": "KPC"
+   },
+   {
+    "role": "HO5 比類",
+    "character": "柯琳．克魯茲",
+    "player": "KPC"
+   },
+   {
+    "role": "HO6 混色",
+    "character": "阿奇博爾德",
+    "player": "竹竹"
+   }
+  ],
+  "endings": [
+   "END A 默示錄"
+  ],
+  "body": ""
+ },
+ {
+  "id": "c0304abe55fd",
+  "title": "火星より",
+  "role": "PL",
+  "year": "2025",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "images/logs/c0304abe55fd.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "阿克",
+    "player": "蛇蛇"
+   },
+   {
+    "role": "PL",
+    "character": "奧格華・格林",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "dc30cf65defc",
+  "title": "沉默都市",
+  "role": "PL",
+  "year": "2025",
+  "system": "ソード・ワールド2.5",
+  "ho": "",
+  "cover": "images/logs/dc30cf65defc.webp",
+  "members": [
+   {
+    "role": "GM",
+    "character": "柴貓",
+    "player": "過期牛奶"
+   },
+   {
+    "role": "PL",
+    "character": "庫．希德",
+    "player": "狼介"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "ce46f055fe95",
+  "title": "望君長留",
+  "role": "PL",
+  "year": "2025",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "Castia"
+   },
+   {
+    "role": "PL",
+    "character": "勝山靖志",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "c2af8dc1b0c1",
+  "title": "微光畫廊－花之女神",
+  "role": "PL",
+  "year": "2025",
+  "system": "非現實處理局",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "空貓",
+    "player": "川"
+   },
+   {
+    "role": "PL",
+    "character": "古久院 咲",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "e7bb0d4db1bb",
+  "title": "商 · 不幸堂",
+  "role": "GM",
+  "year": "2025",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/e7bb0d4db1bb.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO1 不幸的販售者",
+    "character": "源 苦生",
+    "player": "啾啾"
+   },
+   {
+    "role": "HO2 不幸的購買者",
+    "character": "柳 碧",
+    "player": "惠子"
+   }
+  ],
+  "endings": [
+   "End 2 一體兩面幸不幸"
+  ],
+  "body": ""
+ },
+ {
+  "id": "eaa7641d5b09",
+  "title": "不想變成男同的調查員vs想要變成男同的世界！？",
+  "role": "GM",
+  "year": "2025",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "images/logs/eaa7641d5b09.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "ㄇㄅ"
+   },
+   {
+    "role": "PL",
+    "character": "基斯 ‧ 弗蘭克斯",
+    "player": "蛇"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "e327e6f33790",
+  "title": "ステュディオーロに座るのは",
+  "role": "GM",
+  "year": "2025",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/e327e6f33790.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "阿克"
+   },
+   {
+    "role": "PL",
+    "character": "倉田 零夜",
+    "player": "ㄇㄅ"
+   }
+  ],
+  "endings": [
+   "END A『確定的指定席位』"
+  ],
+  "body": ""
+ },
+ {
+  "id": "fe6f70ee6860",
+  "title": "エレクトリカル因習村～サイバー祠の謎～",
+  "role": "GM",
+  "year": "2025",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "images/logs/fe6f70ee6860.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "阿克"
+   },
+   {
+    "role": "PL",
+    "character": "宇佐美聡",
+    "player": "蛇"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "cf6ef84043a0",
+  "title": "けだもの窟に吠ゆる頃に",
+  "role": "PL",
+  "year": "2025",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "https://images.plurk.com/DXt74Kef1zpkSO5GmRg4i.png",
+  "members": [
+   {
+    "role": "KP",
+    "character": "阿克",
+    "player": "蛇"
+   },
+   {
+    "role": "PL",
+    "character": "古久保　浩平",
+    "player": "和悅"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "db9f871c1b4d",
+  "title": "かいぶつたちとマホラカルト",
+  "role": "PL",
+  "year": "2025",
+  "system": "CoC 7th",
+  "ho": "HO4 天使",
+  "cover": "https://images.plurk.com/2VLiBPdRvKt0kOPA372S9b.png",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "竹竹"
+   },
+   {
+    "role": "HO1 狼",
+    "character": "狼煙",
+    "player": "木可"
+   },
+   {
+    "role": "HO2 魔女",
+    "character": "魔女",
+    "player": "狐狸"
+   },
+   {
+    "role": "HO3 鬼",
+    "character": "格里戈利",
+    "player": "KPC"
+   },
+   {
+    "role": "HO4 天使",
+    "character": "東峰茉希",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [
+   "End 怪物歸去之地"
+  ],
+  "body": ""
+ },
+ {
+  "id": "d8d642adab50",
+  "title": "お、捨てKPCだ。可哀想に…",
+  "role": "GM",
+  "year": "2025",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/d8d642adab50.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "蛇"
+   },
+   {
+    "role": "PL",
+    "character": "奧格華．格林",
+    "player": "KPC"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "e2a39dc0960c",
+  "title": "Hat Hat Hat…",
+  "role": "PL",
+  "year": "2025",
+  "system": "CoC 7th",
+  "ho": "HO 店長",
+  "cover": "images/logs/e2a39dc0960c.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "赫赫"
+   },
+   {
+    "role": "HO 店長",
+    "character": "古賀 蔵之介",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO 店員",
+    "character": "古賀 七宝",
+    "player": "莫昀"
+   }
+  ],
+  "endings": [
+   "END.R Reincarnation／生而變換"
+  ],
+  "body": ""
+ },
+ {
+  "id": "e3414175a743",
+  "title": "静なるテロリスタ",
+  "role": "PL",
+  "year": "2024",
+  "system": "CoC 6th",
+  "ho": "HO3 美術家",
+  "cover": "images/logs/e3414175a743.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "惠子"
+   },
+   {
+    "role": "HO1 童子",
+    "character": "果穗",
+    "player": "澤"
+   },
+   {
+    "role": "HO2 歷史學者",
+    "character": "間舎 玉",
+    "player": "Beat"
+   },
+   {
+    "role": "HO3 美術家",
+    "character": "小早川 魁",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO4 異邦人",
+    "character": "沃狄",
+    "player": "A"
+   }
+  ],
+  "endings": [
+   "Another End「鯨魚與你」"
+  ],
+  "body": "![](images/logs/e3414175a743-img.webp)"
+ },
+ {
+  "id": "c1b50d8037f8",
+  "title": "醉生世界",
+  "role": "GM",
+  "year": "2024",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/c1b50d8037f8.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO1 不幸的販售者",
+    "character": "世話 明日",
+    "player": "澤"
+   },
+   {
+    "role": "HO2 不幸的購買者",
+    "character": "大神 理宇",
+    "player": "A"
+   }
+  ],
+  "endings": [
+   "End 2 轉生"
+  ],
+  "body": ""
+ },
+ {
+  "id": "e9d36c6ef49a",
+  "title": "商 · 不幸堂",
+  "role": "GM",
+  "year": "2024",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/e9d36c6ef49a.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO1 不幸的販售者",
+    "character": "依昂",
+    "player": "和悅"
+   },
+   {
+    "role": "HO2 不幸的購買者",
+    "character": "諾",
+    "player": "蛇"
+   }
+  ],
+  "endings": [
+   "End 2 一體兩面幸不幸"
+  ],
+  "body": ""
+ },
+ {
+  "id": "cec3ec2890d4",
+  "title": "黑山羊之眼",
+  "role": "PL",
+  "year": "2023",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "呆",
+    "player": "ㄅㄐ"
+   },
+   {
+    "role": "PL",
+    "character": "西子 侑記",
+    "player": "和悅"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "ea7d26954c2c",
+  "title": "黃鳥",
+  "role": "PL",
+  "year": "2023",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "Aqulia",
+    "player": "禾子"
+   },
+   {
+    "role": "PL",
+    "character": "謝宇江",
+    "player": "漢司"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "e62a0200a5b9",
+  "title": "青白い馬",
+  "role": "GM",
+  "year": "2023",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/e62a0200a5b9.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "YUKA"
+   },
+   {
+    "role": "PL",
+    "character": "安",
+    "player": "KPC"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "f32a800e1a2c",
+  "title": "蜜月",
+  "role": "PL",
+  "year": "2023",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "Aqulia",
+    "player": "禾子"
+   },
+   {
+    "role": "PL",
+    "character": "歐陽燕",
+    "player": "漢司"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "f2923c95d1b5",
+  "title": "異世界電梯",
+  "role": "GM",
+  "year": "2023",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "空貓"
+   },
+   {
+    "role": "PL",
+    "character": "布萊克",
+    "player": "川川"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "fd919d1f592c",
+  "title": "無邊界的景色",
+  "role": "PL",
+  "year": "2023",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "Aqulia",
+    "player": "禾子"
+   },
+   {
+    "role": "PL",
+    "character": "林育書",
+    "player": "漢司"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "c2e545cffc02",
+  "title": "奇怪的寵物店",
+  "role": "GM",
+  "year": "2023",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "一条禪雅",
+    "player": ""
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "efb1723330ed",
+  "title": "奇怪的寵物店",
+  "role": "GM",
+  "year": "2023",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "森夏",
+    "player": "和悅"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "e372cc401500",
+  "title": "奇怪的寵物店",
+  "role": "GM",
+  "year": "2023",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "ㄅㄐ"
+   },
+   {
+    "role": "PL",
+    "character": "晴澤讀子",
+    "player": "ㄅㄐ"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "fe26564d0de6",
+  "title": "商 · 不幸堂",
+  "role": "GM",
+  "year": "2023",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/fe26564d0de6.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO1 不幸的販售者",
+    "character": "世話 明日",
+    "player": "澤"
+   },
+   {
+    "role": "HO2 不幸的購買者",
+    "character": "大神 理宇",
+    "player": "A"
+   }
+  ],
+  "endings": [
+   "End 2 一體兩面幸不幸"
+  ],
+  "body": ""
+ },
+ {
+  "id": "f767ad12aaa5",
+  "title": "你的歸處",
+  "role": "GM",
+  "year": "2023",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/f767ad12aaa5.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "卡莉普索",
+    "player": "ㄅㄐ"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "d12a81a54579",
+  "title": "『Hello new world.』",
+  "role": "PL",
+  "year": "2023",
+  "system": "エモクロアTRPG",
+  "ho": "",
+  "cover": "images/logs/d12a81a54579.webp",
+  "members": [
+   {
+    "role": "DL",
+    "character": "澤",
+    "player": ""
+   },
+   {
+    "role": "PL",
+    "character": "艾莉西亞",
+    "player": "夏夏"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "cd339d02a22b",
+  "title": "MAGNIFICAS",
+  "role": "PL",
+  "year": "2023",
+  "system": "CoC 7th",
+  "ho": "HO2 BUG",
+  "cover": "https://images.plurk.com/7aSia0IQiJg7cyWCpNWV3m.png",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "A"
+   },
+   {
+    "role": "HO1 CROW",
+    "character": "Kara",
+    "player": "澤"
+   },
+   {
+    "role": "HO2 BUG",
+    "character": "風",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO3 COYOTE",
+    "character": "柚子",
+    "player": "Beat"
+   }
+  ],
+  "endings": [
+   "END 2 無法看見盡頭的天空"
+  ],
+  "body": "![](images/logs/cd339d02a22b-img.webp)"
+ },
+ {
+  "id": "edd6ee4094a9",
+  "title": "46番目の天使",
+  "role": "GM",
+  "year": "2023",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "images/logs/edd6ee4094a9.webp",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PL",
+    "character": "杉津 白夜",
+    "player": "啾啾（哥哥）"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "fe30b8859d58",
+  "title": "狩獵蛇沙之夜",
+  "role": "PL",
+  "year": "2022",
+  "system": "CoC 6th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": ""
+   },
+   {
+    "role": "PL",
+    "character": "",
+    "player": ""
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "dab1a468de0b",
+  "title": "爆裂蘿莉",
+  "role": "GM",
+  "year": "2022",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "夏夏",
+    "player": "空貓"
+   },
+   {
+    "role": "PL",
+    "character": "",
+    "player": "川"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ },
+ {
+  "id": "f2cdbf9e6b5f",
+  "title": "參拜的路上",
+  "role": "PL",
+  "year": "2022",
+  "system": "CoC 7th",
+  "ho": "",
+  "cover": "",
+  "members": [
+   {
+    "role": "KP",
+    "character": "空貓",
+    "player": "葉瑜"
+   },
+   {
+    "role": "PL",
+    "character": "FF",
+    "player": "川"
+   }
+  ],
+  "endings": [],
+  "body": ""
+ }
+]
