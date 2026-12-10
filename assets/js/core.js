@@ -71,6 +71,15 @@ const qs = (k) => new URLSearchParams(location.search).get(k);
 const norm = (s) => String(s || "").replace(/[\s　·・.,，、『』「」【】!！?？~～*＊]/g, "").toLowerCase();
 const uniq = (arr) => [...new Set(arr.filter((x) => x !== undefined && x !== null && String(x).trim() !== ""))];
 
+// 把 GitHub API 的錯誤轉成看得懂的中文
+function ghError(status, j, fallback) {
+  const msg = (j && j.message) || "";
+  if (status === 403 && /not accessible by (personal access|integration)/i.test(msg))
+    return "權杖沒有寫入權限：請到 GitHub 把這個權杖的 Repository permissions → Contents 改成「Read and write」，並確認 Repository access 有包含 TRPG-Personal-Website";
+  if (status === 401) return "GitHub 權杖已失效，請重新登入";
+  return msg || `${fallback} (${status})`;
+}
+
 function safeUrl(u) {
   u = String(u || "").trim();
   if (!u) return "";
@@ -244,7 +253,7 @@ const Store = {
     if (!r.ok) {
       const j = await r.json().catch(() => ({}));
       if (r.status === 409) throw new Error("檔案已在別處被修改，請重新整理頁面後再試");
-      throw new Error(j.message || `儲存失敗 (${r.status})`);
+      throw new Error(ghError(r.status, j, "儲存失敗"));
     }
     const j = await r.json();
     this.shas[name] = j.content.sha;
@@ -264,7 +273,7 @@ const Store = {
     });
     if (!r.ok) {
       const j = await r.json().catch(() => ({}));
-      throw new Error(j.message || `上傳失敗 (${r.status})`);
+      throw new Error(ghError(r.status, j, "上傳失敗"));
     }
     this.localImages[path] = URL.createObjectURL(blob);
     return path;

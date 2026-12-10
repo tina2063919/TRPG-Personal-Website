@@ -549,10 +549,6 @@ async function pageLog() {
   const { main } = await shell({ active: "logs", title: l ? l.title : "找不到紀錄", iconName: "checklist" });
   if (!l) return notFound(main, "logs.html", "遊玩紀錄");
   const charByName = (n) => chars.find((c) => norm(c.name) && (norm(c.name) === norm(n) || norm(n).startsWith(norm(c.name))));
-  const linkedChars = uniq([
-    ...chars.filter((c) => (c.logs || []).includes(l.id)).map((c) => c.id),
-    ...(l.members || []).map((m) => charByName(m.character)?.id),
-  ]).map((id) => chars.find((c) => c.id === id));
 
   main.innerHTML = `
     <div class="crumbs"><a href="logs.html${l.role ? "#role=" + l.role : ""}">${icon("arrowLeft")} 遊玩紀錄</a><span style="flex:1"></span>
@@ -580,9 +576,6 @@ async function pageLog() {
       }).join("")}</tbody></table>` : ""}
     ${(l.endings || []).map((e) => `<div class="ending"><small>ENDING</small>${esc(e)}</div>`).join("")}
     ${l.body ? `<div class="md" style="margin-top:18px">${md(l.body)}</div>` : ""}
-    ${linkedChars.length ? `<h2 class="section-title blue">${icon("link")}相關連結</h2><div class="link-list">
-      ${linkedChars.map((c) => `<a href="character.html?id=${encodeURIComponent(c.id)}">${icon("pawn")}<span class="grow">${esc(c.name)}</span><span class="muted">${esc(c.system || "")}</span></a>`).join("")}
-    </div>` : ""}
   `;
   $$(".no-info", main).forEach((b) => (b.onclick = () => toast("無資訊")));
   $("#edit").onclick = () => crud({ store: "logs", all, item: l, title: "遊玩紀錄", fields: logFields(all, chars), folder: "logs", detail: "log.html", list: "logs.html", rerender: () => location.reload() });
