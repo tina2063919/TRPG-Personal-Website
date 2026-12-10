@@ -1390,7 +1390,7 @@
  },
  {
   "id": "e84eedf694a8",
-  "name": "硝基",
+  "name": "羅蘭花",
   "system": "CoC 7th",
   "country": "日本",
   "gender": "男",
@@ -1400,8 +1400,8 @@
   "era": "現代",
   "lost": false,
   "tags": [
-   "生物老師",
-   "不懂感情"
+   "殺手",
+   "腦袋不好"
   ],
   "cover": "images/characters/e84eedf694a8-cover.webp",
   "portrait": "images/characters/e84eedf694a8.webp",
@@ -1436,7 +1436,8 @@
    }
   ],
   "logs": [],
-  "body": ""
+  "body": "",
+  "sheet": "https://docs.google.com/spreadsheets/d/1ESMJS3QRm61lzzUgSqjCpAtAR-Du1s96nSc3nLbGVQ8/edit?gid=1841457785#gid=1841457785"
  },
  {
   "id": "f1a8a0a201b7",
