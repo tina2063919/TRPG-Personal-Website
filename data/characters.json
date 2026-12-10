@@ -1556,8 +1556,8 @@
   "era": "現代",
   "lost": false,
   "tags": [
-   "生物老師",
-   "不懂感情"
+   "自傲駭客",
+   "宅"
   ],
   "cover": "images/characters/ccd29eddf737-cover.webp",
   "portrait": "images/characters/ccd29eddf737.webp",
@@ -1592,14 +1592,15 @@
    }
   ],
   "logs": [
-   "f2bc79fba593",
-   "d6750308225e",
-   "d8df91ff213f",
-   "cc1a2c11ad83",
    "e0a9c13d4356",
-   "e6e60e59eed6"
+   "e6e60e59eed6",
+   "d6750308225e",
+   "f2bc79fba593",
+   "cc1a2c11ad83",
+   "d8df91ff213f"
   ],
-  "body": ""
+  "body": "",
+  "sheet": "https://docs.google.com/spreadsheets/d/1qIGFPboUSjWS8o-WAvS0HIAdmzVxtJ_EJbhscTFlCI4/edit?gid=918095301#gid=918095301"
  },
  {
   "id": "feac92354293",
