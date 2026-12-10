@@ -288,7 +288,7 @@
   "profile": [
    {
     "k": "姓名",
-    "v": "月見里 琥珀\n（遠藤 涼）"
+    "v": "月見里 琥珀（遠藤 涼）"
    },
    {
     "k": "年齡",
@@ -318,7 +318,8 @@
   "logs": [
    "db59933e5c74"
   ],
-  "body": ""
+  "body": "",
+  "sheet": "https://docs.google.com/spreadsheets/d/1ESMJS3QRm61lzzUgSqjCpAtAR-Du1s96nSc3nLbGVQ8/edit?gid=1544320750#gid=1544320750"
  },
  {
   "id": "c1c0e336f1f6",
