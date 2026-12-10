@@ -300,6 +300,7 @@ table.dbt { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .tag-area { display: none; }
 .show-tags .tag-area { display: block; }
 .show-tags .chipbar.tag-area { display: flex; }
+.ext-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
 .sortbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .sortbar .count { margin: 0; }
 .year-head {

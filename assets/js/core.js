@@ -299,7 +299,7 @@ function toast(msg, type = "") {
 
 document.addEventListener("click", (e) => {
   const img = e.target.closest(".md img, .cover-figure img, .portrait img, .namecard img");
-  if (!img) return;
+  if (!img || img.closest(".gcard")) return;
   const lb = el(`<div class="lightbox"><img src="${esc(img.currentSrc || img.src)}" alt=""></div>`);
   lb.onclick = () => lb.remove();
   document.body.append(lb);

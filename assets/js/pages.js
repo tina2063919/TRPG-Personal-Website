@@ -61,6 +61,8 @@ function logFields(logs, chars) {
     { key: "year", label: "年份", placeholder: String(new Date().getFullYear()) },
     { key: "system", label: "系統", suggest: uniq(["CoC 6th", "CoC 7th", "エモクロアTRPG", ...logs.map((x) => x.system)]) },
     { key: "ho", label: "HO（選填）", placeholder: "例：HO1 高中生" },
+    { key: "replay", label: "團錄網址（選填）", placeholder: "https://…" },
+    { key: "review", label: "心得網址（選填）", placeholder: "https://…" },
     { key: "cover", label: "主圖", type: "image" },
     {
       key: "members", label: "車友組成", type: "list", addLabel: "新增成員",
@@ -280,8 +282,6 @@ async function pageScenario() {
   const s = all.find((x) => x.id === qs("id"));
   const { main } = await shell({ active: "scenarios", title: s ? s.title : "找不到團本", iconName: "book" });
   if (!s) return notFound(main, "scenarios.html", "可開團本");
-  const logs = await Store.load("logs");
-  const related = logs.filter((l) => sameTitle(l.title, s.title));
   const info = s.info || {};
   const src = safeUrl(s.source);
 
@@ -303,8 +303,6 @@ async function pageScenario() {
     ${s.rules ? `<h2 class="section-title">${icon("user")}角色創建規則</h2><div class="md">${md(s.rules)}</div>` : ""}
     ${s.synopsis ? `<h2 class="section-title">${icon("sparkle")}劇情概要</h2><div class="md">${md(s.synopsis)}</div>` : ""}
     ${s.extra ? `<h2 class="section-title">${icon("list")}補充</h2><div class="md">${md(s.extra)}</div>` : ""}
-    ${related.length ? `<h2 class="section-title blue">${icon("checklist")}相關遊玩紀錄</h2>
-      <div class="link-list">${related.map(logLink).join("")}</div>` : ""}
   `;
   $("#edit").onclick = () => crud({ store: "scenarios", all, item: s, title: "團本", fields: scenarioFields(all), folder: "scenarios", detail: "scenario.html", list: "scenarios.html", rerender: () => location.reload() });
 }
@@ -546,12 +544,11 @@ async function pageLogs() {
 }
 
 async function pageLog() {
-  const [all, chars, scen] = await Promise.all([Store.load("logs"), Store.load("characters"), Store.load("scenarios")]);
+  const [all, chars] = await Promise.all([Store.load("logs"), Store.load("characters")]);
   const l = all.find((x) => x.id === qs("id"));
   const { main } = await shell({ active: "logs", title: l ? l.title : "找不到紀錄", iconName: "checklist" });
   if (!l) return notFound(main, "logs.html", "遊玩紀錄");
   const charByName = (n) => chars.find((c) => norm(c.name) && (norm(c.name) === norm(n) || norm(n).startsWith(norm(c.name))));
-  const scenario = scen.find((s) => sameTitle(s.title, l.title));
   const linkedChars = uniq([
     ...chars.filter((c) => (c.logs || []).includes(l.id)).map((c) => c.id),
     ...(l.members || []).map((m) => charByName(m.character)?.id),
@@ -566,6 +563,14 @@ async function pageLog() {
       ${propRow("系統", "dice", pill(l.system))}
       ${propRow("HO", "user", esc(l.ho))}
     </tbody></table>
+    <div class="ext-links">
+      ${[["replay", "團錄"], ["review", "心得"]].map(([k, label]) => {
+        let u = safeUrl(l[k]);
+        if (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u.replace(/^\/+/, "");
+        return u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${icon("link")}${label}</a>`
+          : `<button class="btn no-info" type="button">${icon("link")}${label}</button>`;
+      }).join("")}
+    </div>
     ${l.cover ? `<figure class="cover-figure"><img src="${esc(imgSrc(l.cover))}" alt=""></figure>` : ""}
     ${(l.members || []).length ? `<h2 class="section-title">${icon("users")}車友組成</h2>
       <table class="members"><tbody>${l.members.map((m) => {
@@ -575,11 +580,11 @@ async function pageLog() {
       }).join("")}</tbody></table>` : ""}
     ${(l.endings || []).map((e) => `<div class="ending"><small>ENDING</small>${esc(e)}</div>`).join("")}
     ${l.body ? `<div class="md" style="margin-top:18px">${md(l.body)}</div>` : ""}
-    ${scenario || linkedChars.length ? `<h2 class="section-title blue">${icon("link")}相關連結</h2><div class="link-list">
-      ${scenario ? `<a href="scenario.html?id=${encodeURIComponent(scenario.id)}">${icon("book")}<span class="grow">${esc(scenario.title)}</span><span class="muted">團本介紹</span></a>` : ""}
+    ${linkedChars.length ? `<h2 class="section-title blue">${icon("link")}相關連結</h2><div class="link-list">
       ${linkedChars.map((c) => `<a href="character.html?id=${encodeURIComponent(c.id)}">${icon("pawn")}<span class="grow">${esc(c.name)}</span><span class="muted">${esc(c.system || "")}</span></a>`).join("")}
     </div>` : ""}
   `;
+  $$(".no-info", main).forEach((b) => (b.onclick = () => toast("無資訊")));
   $("#edit").onclick = () => crud({ store: "logs", all, item: l, title: "遊玩紀錄", fields: logFields(all, chars), folder: "logs", detail: "log.html", list: "logs.html", rerender: () => location.reload() });
 }
 
