@@ -1,66 +1,233 @@
 {
  "legend": "",
  "gm": [
-  {"title": "∴故にサルバトロイド", "players": "莫昀、三號", "schedule": "🟢"},
-  {"title": "片鱗", "players": "蛇、和悅", "schedule": "🟢"},
-  {"title": "∴故にサルバトロイド", "players": "倉鼠、草野", "schedule": "🟡"},
-  {"title": "魔法使いの水葬", "players": "有利", "schedule": "🟣"},
-  {"title": "∴故にサルバトロイド", "players": "墨蛉、阿想", "schedule": ""},
-  {"title": "不想變成男同的調查員vs想要變成男同的世界！？", "players": "紅茶、端木綾", "schedule": "⚫"},
-  {"title": "鈴かもしれない", "players": "阿克", "schedule": "⚫"},
-  {"title": "伽藍堂", "players": "有利", "schedule": ""},
-  {"title": "モーンガータの魔法使い", "players": "莫昀", "schedule": "27/5/二"},
-  {"title": "黄昏時ニ案山子ガ踊ル", "players": "和和、IAN、Mika", "schedule": ""},
-  {"title": "狂氣山脈", "players": "阿克、ㄇㄅ、蛇", "schedule": ""},
-  {"title": "造花葬送曲", "players": "凌羽、Neko", "schedule": ""},
-  {"title": "命の声", "players": "川、ㄅㄐ", "schedule": ""},
-  {"title": "商不幸堂", "players": "竹竹、玥狐", "schedule": ""}
+  {
+   "title": "∴故にサルバトロイド",
+   "players": "莫昀、三號",
+   "schedule": "🟢"
+  },
+  {
+   "title": "片鱗",
+   "players": "蛇、和悅",
+   "schedule": "🟢"
+  },
+  {
+   "title": "∴故にサルバトロイド",
+   "players": "倉鼠、草野",
+   "schedule": "🟡"
+  },
+  {
+   "title": "魔法使いの水葬",
+   "players": "有利",
+   "schedule": "🟣"
+  },
+  {
+   "title": "∴故にサルバトロイド",
+   "players": "墨蛉、阿想",
+   "schedule": ""
+  },
+  {
+   "title": "不想變成男同的調查員vs想要變成男同的世界！？",
+   "players": "紅茶、端木綾",
+   "schedule": "⚫"
+  },
+  {
+   "title": "鈴かもしれない",
+   "players": "阿克",
+   "schedule": "⚫"
+  },
+  {
+   "title": "伽藍堂",
+   "players": "有利",
+   "schedule": ""
+  },
+  {
+   "title": "モーンガータの魔法使い",
+   "players": "莫昀",
+   "schedule": "27/5/二"
+  },
+  {
+   "title": "黄昏時ニ案山子ガ踊ル",
+   "players": "和和、IAN、Mika",
+   "schedule": ""
+  },
+  {
+   "title": "狂氣山脈",
+   "players": "阿克、ㄇㄅ、蛇",
+   "schedule": ""
+  },
+  {
+   "title": "造花葬送曲",
+   "players": "凌羽、Neko",
+   "schedule": ""
+  },
+  {
+   "title": "命の声",
+   "players": "川、ㄅㄐ",
+   "schedule": ""
+  },
+  {
+   "title": "商不幸堂",
+   "players": "竹竹、玥狐",
+   "schedule": ""
+  }
  ],
  "pl": [
-  {"title": "不失其時、催花雨", "players": "北極熊：倉鼠、夏夏", "schedule": "🟢"},
-  {"title": "ニトロとレモン", "players": "95：柳、夏夏", "schedule": "🟡"},
-  {"title": "フロム・フロル・ザ・リッパー", "players": "柳：莫昀、夏夏", "schedule": "🟣"},
-  {"title": "渡る世間は殺人鬼ばかり", "players": "馬芬：倉鼠、夏夏、草野、北極熊", "schedule": "27/02"},
-  {"title": "NOTHINGFOUR", "players": "柳：夏夏、凌雨", "schedule": "27/04"},
-  {"title": "VOID", "players": "MIKA：和和、夏夏、IAN", "schedule": "2027"},
-  {"title": "プルガトリウムの夜", "players": "莫昀：千葉、夏夏", "schedule": "2028"},
-  {"title": "I MEAT YOU", "players": "莫昀：夏夏", "schedule": ""},
-  {"title": "群星燃焰", "players": "和和：IAN、Mika、苡苒、奶茶、凪なぎ、夏夏", "schedule": ""},
-  {"title": "彼方からの君に捧ぐ", "players": "振英：澤、Beat、A、夏夏", "schedule": ""},
-  {"title": "最後的魔法師", "players": "紅茶：凌雨", "schedule": ""},
-  {"title": "聖餐儀式", "players": "紅茶：和和、羽月、阿悠、夏夏", "schedule": "⚫"}
+  {
+   "title": "不失其時、催花雨",
+   "players": "北極熊：倉鼠、夏夏",
+   "schedule": "🟢"
+  },
+  {
+   "title": "ニトロとレモン",
+   "players": "95：柳、夏夏",
+   "schedule": "🟡"
+  },
+  {
+   "title": "フロム・フロル・ザ・リッパー",
+   "players": "柳：莫昀、夏夏",
+   "schedule": "🟣"
+  },
+  {
+   "title": "渡る世間は殺人鬼ばかり",
+   "players": "馬芬：倉鼠、夏夏、草野、北極熊",
+   "schedule": "27/02"
+  },
+  {
+   "title": "NOTHINGFOUR",
+   "players": "柳：夏夏、凌雨",
+   "schedule": "27/04"
+  },
+  {
+   "title": "VOID",
+   "players": "MIKA：和和、夏夏、IAN",
+   "schedule": "2027"
+  },
+  {
+   "title": "プルガトリウムの夜",
+   "players": "莫昀：千葉、夏夏",
+   "schedule": "2028"
+  },
+  {
+   "title": "I MEAT YOU",
+   "players": "莫昀：夏夏",
+   "schedule": ""
+  },
+  {
+   "title": "群星燃焰",
+   "players": "和和：IAN、Mika、苡苒、奶茶、凪なぎ、夏夏",
+   "schedule": ""
+  },
+  {
+   "title": "彼方からの君に捧ぐ",
+   "players": "振英：澤、Beat、A、夏夏",
+   "schedule": ""
+  },
+  {
+   "title": "最後的魔法師",
+   "players": "紅茶：凌雨",
+   "schedule": ""
+  },
+  {
+   "title": "聖餐儀式",
+   "players": "紅茶：和和、羽月、阿悠、夏夏",
+   "schedule": "⚫"
+  }
  ],
  "wishNote": "都可以提供AI機翻繁體文件（自己跑的）",
  "wish": [
   {
    "name": "CoC",
    "items": [
-    {"title": "就讓孩子們來我身邊", "url": "https://www.scribd.com/document/1047977567/Coc%E6%A8%A1%E7%BB%84%E7%BF%BB%E8%AF%91-%E5%B0%B1%E8%AE%A9%E5%AD%A9%E5%AD%90%E4%BB%AC%E6%9D%A5%E6%88%91%E8%BA%AB%E8%BE%B9-let-the-Children-Come-to-Me"},
-    {"title": "黑水溪", "url": "https://www.dicecho.com/zh/scenario/6007fcc8bb660b024e51153c"},
-    {"title": "レプリカントの葬列", "url": "https://booth.pm/zh-tw/items/3601506"},
-    {"title": "同じ空には昇れない", "url": "https://booth.pm/zh-tw/items/5202796"},
-    {"title": "辜月のN", "url": "https://booth.pm/zh-tw/items/2011729"},
-    {"title": "実験体δは青に微笑む", "url": "https://booth.pm/zh-tw/items/2425489"},
-    {"title": "爛爛", "url": "https://booth.pm/zh-tw/items/3086808"},
-    {"title": "怪物a", "url": "https://booth.pm/zh-tw/items/4427070"},
-    {"title": "よもすがらゴーストライト", "url": "https://booth.pm/zh-tw/items/5453256"},
-    {"title": "天啓劫火", "url": "https://booth.pm/zh-tw/items/3469849"},
-    {"title": "人生代理分岐店", "url": "https://booth.pm/zh-tw/items/9259678"},
-    {"title": "逃避行", "url": "https://booth.pm/zh-tw/items/4283532"},
-    {"title": "果てで待ち合わせ", "url": "https://booth.pm/zh-tw/items/6847947"},
-    {"title": "拝啓、愛しの『』へ", "url": "https://booth.pm/zh-tw/items/2008990"},
-    {"title": "████が消えた夏", "url": "https://talto.cc/projects/ci34dte3OHn5hH7JERb_Q"}
+    {
+     "title": "就讓孩子們來我身邊",
+     "url": "https://www.scribd.com/document/1047977567/Coc%E6%A8%A1%E7%BB%84%E7%BF%BB%E8%AF%91-%E5%B0%B1%E8%AE%A9%E5%AD%A9%E5%AD%90%E4%BB%AC%E6%9D%A5%E6%88%91%E8%BA%AB%E8%BE%B9-let-the-Children-Come-to-Me"
+    },
+    {
+     "title": "黑水溪",
+     "url": "https://www.dicecho.com/zh/scenario/6007fcc8bb660b024e51153c"
+    },
+    {
+     "title": "レプリカントの葬列",
+     "url": "https://booth.pm/zh-tw/items/3601506"
+    },
+    {
+     "title": "同じ空には昇れない",
+     "url": "https://booth.pm/zh-tw/items/5202796"
+    },
+    {
+     "title": "辜月のN",
+     "url": "https://booth.pm/zh-tw/items/2011729"
+    },
+    {
+     "title": "実験体δは青に微笑む",
+     "url": "https://booth.pm/zh-tw/items/2425489"
+    },
+    {
+     "title": "爛爛",
+     "url": "https://booth.pm/zh-tw/items/3086808"
+    },
+    {
+     "title": "怪物a",
+     "url": "https://booth.pm/zh-tw/items/4427070"
+    },
+    {
+     "title": "よもすがらゴーストライト",
+     "url": "https://booth.pm/zh-tw/items/5453256"
+    },
+    {
+     "title": "天啓劫火",
+     "url": "https://booth.pm/zh-tw/items/3469849"
+    },
+    {
+     "title": "人生代理分岐店",
+     "url": "https://booth.pm/zh-tw/items/9259678"
+    },
+    {
+     "title": "逃避行",
+     "url": "https://booth.pm/zh-tw/items/4283532"
+    },
+    {
+     "title": "果てで待ち合わせ",
+     "url": "https://booth.pm/zh-tw/items/6847947"
+    },
+    {
+     "title": "拝啓、愛しの『』へ",
+     "url": "https://booth.pm/zh-tw/items/2008990"
+    },
+    {
+     "title": "████が消えた夏",
+     "url": "https://talto.cc/projects/ci34dte3OHn5hH7JERb_Q"
+    }
    ]
   },
   {
    "name": "エモクロア TRPG",
    "items": [
-    {"title": "「幽罪」系列", "url": "https://booth.pm/zh-tw/items/8493819"},
-    {"title": "Jewel", "url": "https://booth.pm/zh-tw/items/8323064"},
-    {"title": "0に捧げるオントロジー", "url": "https://booth.pm/zh-tw/items/8301642"},
-    {"title": "あらしの夜に生まれた悪魔", "url": "https://booth.pm/zh-tw/items/5271395"},
-    {"title": "First Exorcism", "url": "https://booth.pm/zh-tw/items/3741394"},
-    {"title": "また君に囁くもの", "url": "https://talto.cc/projects/1IQ_C3x8b9iryEKPpCgn8"}
+    {
+     "title": "「幽罪」系列",
+     "url": "https://booth.pm/zh-tw/items/8493819"
+    },
+    {
+     "title": "Jewel",
+     "url": "https://booth.pm/zh-tw/items/8323064"
+    },
+    {
+     "title": "0に捧げるオントロジー",
+     "url": "https://booth.pm/zh-tw/items/8301642"
+    },
+    {
+     "title": "あらしの夜に生まれた悪魔",
+     "url": "https://booth.pm/zh-tw/items/5271395"
+    },
+    {
+     "title": "First Exorcism",
+     "url": "https://booth.pm/zh-tw/items/3741394"
+    },
+    {
+     "title": "また君に囁くもの",
+     "url": "https://talto.cc/projects/1IQ_C3x8b9iryEKPpCgn8"
+    }
    ]
   }
  ]
