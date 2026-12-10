@@ -147,7 +147,6 @@ function crud({ store, all, item, title, fields, folder, detail, list, rerender,
 async function pageHome() {
   const profile = await Store.load("profile");
   const { main } = await shell({ active: "home", title: profile.siteTitle || "TRPG 紀錄", iconImg: profile.icon, compact: false });
-  const [scen, logs, chars, queue] = await Promise.all(["scenarios", "logs", "characters", "queue"].map((n) => Store.load(n)));
 
   const draw = () => {
     const p = profile;
@@ -162,12 +161,6 @@ async function pageHome() {
           <div class="greeting">${inlineMd(p.greeting || "")}</div>
           <div class="md">${md(p.intro)}</div>
         </div>
-      </div>
-      <div class="stats">
-        <a class="stat" href="scenarios.html"><b>${scen.length}</b><span>可開團本</span></a>
-        <a class="stat" href="queue.html"><b>${(queue.gm || []).length + (queue.pl || []).length}</b><span>待跑</span></a>
-        <a class="stat" href="logs.html"><b>${logs.length}</b><span>遊玩紀錄</span></a>
-        <a class="stat" href="characters.html"><b>${chars.length}</b><span>角色</span></a>
       </div>
       ${(p.systems || []).length ? `<h2 class="section-title blue">${icon("dice")}接觸過的系統</h2>
       <div class="systems">${p.systems.map((s) => `<div class="system-item">${icon(s.icon || "dice")}${esc(s.name)}</div>`).join("")}</div>` : ""}

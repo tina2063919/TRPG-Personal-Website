@@ -206,14 +206,6 @@ a.contact-item:hover { border-color: var(--purple-200); text-decoration: none; }
 .link-item svg { width: 22px; height: 22px; color: var(--purple); flex: none; }
 .link-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); text-decoration: none; }
 
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
-.stat {
-  border-radius: 12px; padding: 12px 14px; background: #fff; border: 1px solid var(--line);
-  display: block; color: inherit;
-}
-.stat:hover { text-decoration: none; border-color: var(--purple-200); }
-.stat b { display: block; font-size: 1.5rem; color: var(--purple-700); line-height: 1.2; }
-.stat span { color: var(--muted); font-size: .85rem; }
 
 /* ---------------- toolbar / filters ---------------- */
 .toolbar {
@@ -536,7 +528,6 @@ footer.site-foot { text-align: center; color: var(--muted); font-size: .82rem; p
   .intro-grid, .char-grid { grid-template-columns: 1fr; }
   .hero { height: 170px; }
   .page-title { font-size: 1.8rem; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .systems, .links, .info-grid, .form { grid-template-columns: 1fr; }
