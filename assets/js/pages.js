@@ -11,7 +11,14 @@ const pills = (arr, cls = "") => `<div class="pills">${(arr || []).map((t) => pi
 const checkbox = (on) => `<span class="check ${on ? "on" : ""}" title="${on ? "是" : "否"}"></span>`;
 const thumb = (src, title) =>
   src ? `<img src="${esc(imgSrc(src))}" alt="" loading="lazy">` : `<div class="ph">${esc([...String(title || "?")][0])}</div>`;
-const sameTitle = (a, b) => norm(a) && norm(a) === norm(b);
+// 外連按鈕：有網址就另開分頁；沒網址點了跳「無資訊」（頁面需綁定 .no-info）
+const extBtn = (url, label) => {
+  let u = safeUrl(url);
+  if (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u.replace(/^\/+/, "");
+  return u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${icon("link")}${esc(label)}</a>`
+    : `<button class="btn no-info" type="button">${icon("link")}${esc(label)}</button>`;
+};
+const sameTitle =(a, b) => norm(a) && norm(a) === norm(b);
 const options = (arr, cur, allLabel) =>
   `<option value="">${esc(allLabel)}</option>` + arr.map((v) => `<option ${v === cur ? "selected" : ""}>${esc(v)}</option>`).join("");
 
@@ -59,6 +66,7 @@ function logFields(logs, chars) {
     { key: "title", label: "劇本名稱", required: true, full: true },
     { key: "role", label: "身分", type: "select", options: [["GM", "GM（帶團紀錄）"], ["PL", "PL（跑團紀錄）"]] },
     { key: "year", label: "年份", placeholder: String(new Date().getFullYear()) },
+    { key: "month", label: "月份", type: "select", options: [["", "未填"], ...Array.from({ length: 12 }, (_, i) => [String(i + 1), `${i + 1} 月`])] },
     { key: "system", label: "系統", suggest: uniq(["CoC 6th", "CoC 7th", "エモクロアTRPG", ...logs.map((x) => x.system)]) },
     { key: "ho", label: "HO（選填）", placeholder: "例：HO1 高中生" },
     { key: "replay", label: "團錄網址（選填）", placeholder: "https://…" },
@@ -88,6 +96,7 @@ function charFields(all, logs) {
     { key: "tags", label: "標籤（# 關鍵字）", type: "tags", placeholder: "例：孤兒、專一、調香師" },
     { key: "cover", label: "頁首橫幅圖", type: "image" },
     { key: "portrait", label: "角色形象", type: "image" },
+    { key: "sheet", label: "角卡連結網址（選填）", placeholder: "https://…" },
     { key: "profile", label: "基本資料", type: "list", addLabel: "新增欄位", fields: [{ key: "k", label: "項目" }, { key: "v", label: "內容" }] },
     {
       key: "logs", label: "跑團紀錄（勾選）", type: "refs",
@@ -507,9 +516,16 @@ async function pageLogs() {
     const rows = all.filter((l) =>
       (!st.role || l.role === st.role) && (!st.sys || l.system === st.sys) && (!st.year || l.year === st.year) &&
       (!q || norm([l.title, l.ho, ...(l.members || []).flatMap((m) => [m.character, m.player])].join(" ")).includes(q)));
-    const sorted = !st.sort ? rows : rows.map((l, i) => [l, i]).sort(([a, i], [b, j]) => {
-      const c = String(a[st.sort] || "").localeCompare(String(b[st.sort] || ""), "ja");
-      return (st.dir === "desc" ? -c : c) || i - j;
+    // 預設：月份新→舊；沒填月份的排最後
+    const mon = (l) => parseInt(l.month, 10) || 0;
+    const sorted = rows.map((l, i) => [l, i]).sort(([a, i], [b, j]) => {
+      let c;
+      if (!st.sort || st.sort === "month") {
+        if (!mon(a) !== !mon(b)) return mon(a) ? -1 : 1;
+        c = mon(a) - mon(b);
+        if (!st.sort) c = -c;
+      } else c = String(a[st.sort] || "").localeCompare(String(b[st.sort] || ""), "ja");
+      return (st.sort && st.dir === "desc" ? -c : c) || i - j;
     }).map(([l]) => l);
     const byYear = {};
     sorted.forEach((l) => (byYear[l.year || "未填年份"] = byYear[l.year || "未填年份"] || []).push(l));
@@ -519,8 +535,9 @@ async function pageLogs() {
     $("#list").innerHTML = ys.map((y) => `
       <div class="year-head">${esc(y)}<span class="n">${byYear[y].length} 篇</span></div>
       <div class="db"><div class="db-scroll"><table class="dbt responsive logt">
-        <thead><tr>${th("title", "劇本名稱")}${th("role", "身份")}<th class="nosort">玩家姓名</th></tr></thead>
+        <thead><tr>${th("month", "月份")}${th("title", "劇本名稱")}${th("role", "身份")}<th class="nosort">玩家姓名</th></tr></thead>
         <tbody>${byYear[y].map((l) => `<tr>
+          <td class="month" data-label="月份">${mon(l) ? `${mon(l)} 月` : "—"}</td>
           <td class="title"><a href="log.html?id=${encodeURIComponent(l.id)}">${esc(l.title)}</a></td>
           <td data-label="身份">${pill(l.role === "GM" ? "GM 帶團" : l.role === "PL" ? "PL 跑團" : l.role, l.role === "GM" ? "grad" : "")}</td>
           <td data-label="玩家">${pills(uniq((l.members || []).map((m) => (m.player || "").trim()).filter((p) => p && !(l.role === "GM" && p === "夏夏"))), "soft")}</td>
@@ -530,7 +547,7 @@ async function pageLogs() {
     const h = e.target.closest("th[data-s]");
     if (!h) return;
     if (st.sort === h.dataset.s) st.dir = st.dir === "asc" ? "desc" : "asc";
-    else { st.sort = h.dataset.s; st.dir = "asc"; }
+    else { st.sort = h.dataset.s; st.dir = h.dataset.s === "month" ? "desc" : "asc"; }
     draw();
   };
   $$(".tab", main).forEach((t) => (t.onclick = () => { st.role = t.dataset.r; draw(); }));
@@ -555,17 +572,12 @@ async function pageLog() {
       <button class="btn admin-only" id="edit">${icon("edit")}編輯</button></div>
     <table class="props"><tbody>
       ${propRow("身分", "mask", pill(l.role === "GM" ? "GM（帶團）" : "PL（跑團）", l.role === "GM" ? "grad" : ""))}
-      ${propRow("年份", "calendar", esc(l.year))}
+      ${propRow("年份", "calendar", esc([l.year, parseInt(l.month, 10) ? `${parseInt(l.month, 10)} 月` : ""].filter(Boolean).join(" 年 ")))}
       ${propRow("系統", "dice", pill(l.system))}
       ${propRow("HO", "user", esc(l.ho))}
     </tbody></table>
     <div class="ext-links">
-      ${[["replay", "團錄"], ["review", "心得"]].map(([k, label]) => {
-        let u = safeUrl(l[k]);
-        if (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u.replace(/^\/+/, "");
-        return u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${icon("link")}${label}</a>`
-          : `<button class="btn no-info" type="button">${icon("link")}${label}</button>`;
-      }).join("")}
+      ${extBtn(l.replay, "團錄")}${extBtn(l.review, "心得")}
     </div>
     ${l.cover ? `<figure class="cover-figure"><img src="${esc(imgSrc(l.cover))}" alt=""></figure>` : ""}
     ${(l.members || []).length ? `<h2 class="section-title">${icon("users")}車友組成</h2>
@@ -606,7 +618,7 @@ async function pageCharacters() {
       <button class="btn primary admin-only" id="add">${icon("plus")}新增角色</button>
     </div>
     <p class="count" id="count"></p>
-    <div class="grid" id="list"></div>`;
+    <div class="grid four" id="list"></div>`;
 
   const draw = () => {
     writeHash(st, D);
@@ -662,12 +674,14 @@ async function pageCharacter() {
       <div><h4 class="sub-head">角色形象</h4>
         ${c.portrait ? `<div class="portrait"><img src="${esc(imgSrc(c.portrait))}" alt="${esc(c.name)}"></div>` : '<div class="empty card">尚無圖片</div>'}</div>
       <div><h4 class="sub-head">基本資料</h4>
-        <table class="kv"><tbody>${(c.profile || []).map((p) => `<tr><td>${esc(p.k)}</td><td>${esc(p.v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</tbody></table></div>
+        <table class="kv"><tbody>${(c.profile || []).map((p) => `<tr><td>${esc(p.k)}</td><td>${esc(p.v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</tbody></table>
+        <div class="ext-links" style="margin-top:14px">${extBtn(c.sheet, "角卡連結")}</div></div>
     </div>
     ${c.body ? `<h2 class="section-title">${icon("sparkle")}介紹</h2><div class="md">${md(c.body)}</div>` : ""}
     <h2 class="section-title">${icon("checklist")}跑團紀錄<span class="spacer"></span><span class="muted" style="font-size:.85rem;font-weight:500">${myLogs.length} 篇</span></h2>
     ${myLogs.length ? `<div class="link-list">${myLogs.map(logLink).join("")}</div>` : '<p class="muted">尚無紀錄</p>'}
   `;
+  $$(".no-info", main).forEach((b) => (b.onclick = () => toast("無資訊")));
   $("#edit").onclick = () => crud({ store: "characters", all, item: c, title: "角色", fields: charFields(all, logs), folder: "characters", detail: "character.html", list: "characters.html", rerender: () => location.reload() });
 }
 

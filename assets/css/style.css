@@ -274,6 +274,11 @@ table.dbt { width: 100%; border-collapse: collapse; font-size: .93rem; }
 /* ---------------- gallery cards ---------------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
 .grid.wide { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid.four .gcard .body { padding: 9px 11px 11px; gap: 4px; }
+.grid.four .gcard .name { font-size: .92rem; }
+@media (max-width: 900px) { .grid.four { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 .gcard {
   display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line);
   border-radius: var(--radius); overflow: hidden; color: inherit; box-shadow: var(--shadow);
@@ -548,6 +553,7 @@ footer.site-foot { text-align: center; color: var(--muted); font-size: .82rem; p
 /* 遊玩紀錄：各年份表格欄寬一致 */
 @media (min-width: 601px) {
   table.logt { table-layout: fixed; }
-  table.logt th:nth-child(1) { width: 45%; }
-  table.logt th:nth-child(2) { width: 120px; }
+  table.logt th:nth-child(1) { width: 80px; }
+  table.logt th:nth-child(2) { width: 42%; }
+  table.logt th:nth-child(3) { width: 120px; }
 }
