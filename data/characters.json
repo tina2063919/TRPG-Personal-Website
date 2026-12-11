@@ -4,6 +4,56 @@
   "profile": [
    {
     "k": "姓名",
+    "v": "有馬実"
+   },
+   {
+    "k": "年齡",
+    "v": "20"
+   },
+   {
+    "k": "身高",
+    "v": "171 cm"
+   },
+   {
+    "k": "體重",
+    "v": "52 kg"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "name": "有馬実",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "大學生"
+  ],
+  "lost": false,
+  "tags": [
+   "＃雖鬼 #樂天派"
+  ],
+  "cover": "images/characters/mxj4nqlhk5tr.webp",
+  "portrait": "images/characters/mxj4nsc0n9jm.webp",
+  "sheet": "https://docs.google.com/spreadsheets/d/1ESMJS3QRm61lzzUgSqjCpAtAR-Du1s96nSc3nLbGVQ8/edit?gid=1570804706#gid=1570804706",
+  "logs": [],
+  "body": "眼鏡版：\n![](images/characters/mxj4on1f785r.webp)",
+  "id": "mxj4otvlw8cg"
+ },
+ {
+  "era": "現代",
+  "profile": [
+   {
+    "k": "姓名",
     "v": "相馬 律希"
    },
    {
