@@ -1,5 +1,55 @@
 [
  {
+  "era": "現代",
+  "profile": [
+   {
+    "k": "姓名",
+    "v": "相馬 律希"
+   },
+   {
+    "k": "年齡",
+    "v": "29"
+   },
+   {
+    "k": "身高",
+    "v": "176"
+   },
+   {
+    "k": "體重",
+    "v": "67"
+   },
+   {
+    "k": "國籍",
+    "v": "日本"
+   },
+   {
+    "k": "種族",
+    "v": "人類"
+   },
+   {
+    "k": "繪師",
+    "v": ""
+   }
+  ],
+  "name": "相馬 律希",
+  "system": "CoC 7th",
+  "country": "日本",
+  "gender": "男",
+  "jobs": [
+   "刑警"
+  ],
+  "lost": false,
+  "tags": [
+   "龜毛"
+  ],
+  "cover": "images/characters/mxiv9tzn2yr3.webp",
+  "portrait": "images/characters/mxiv9vni2fjg.webp",
+  "sheet": "https://docs.google.com/spreadsheets/d/1ESMJS3QRm61lzzUgSqjCpAtAR-Du1s96nSc3nLbGVQ8/edit?gid=160673481#gid=160673481",
+  "logs": [],
+  "body": "",
+  "id": "mxivajxh2zn8"
+ },
+ {
   "id": "dbe372d98f1c",
   "name": "九鬼宵",
   "system": "CoC 7th",
