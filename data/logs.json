@@ -1,5 +1,34 @@
 [
  {
+  "role": "GM",
+  "year": "2026",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "PC",
+    "character": "浜野 理久",
+    "player": "莫昀"
+   }
+  ],
+  "title": "展示櫃 SHOWCASE",
+  "month": "12",
+  "system": "CoC 6th",
+  "ho": "",
+  "source": "https://pearlcattery.booth.pm/items/6771343",
+  "replay": "",
+  "review": "",
+  "cover": "",
+  "endings": [
+   "Ending 『[A]live』"
+  ],
+  "body": "",
+  "id": "mxiumr1au87r"
+ },
+ {
   "id": "d4dc25239bc5",
   "title": "黄昏時ニ案山子ガ踊ル",
   "role": "GM",
