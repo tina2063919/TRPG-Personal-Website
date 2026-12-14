@@ -2,6 +2,29 @@
  {
   "players": "單人",
   "info": {
+   "人數": "單人",
+   "時間": "語音2-4小時",
+   "時代": "夏天",
+   "撕卡程度": "低",
+   "戰鬥": "有",
+   "推薦技能": "偵查、聆聽、高INT",
+   "其他": "候補技能：和外星人生活的必要技能"
+  },
+  "title": "Hello CQ",
+  "system": "CoC 6th",
+  "mt": "簡中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/4592620",
+  "storage": "https://drive.google.com/drive/folders/1mmziButirfF4hwRAoPEstKfClUlTb2a9?usp=drive_link",
+  "cover": "images/owned/mxnc5i0hsimb.webp",
+  "rules": "新舊卡皆可",
+  "synopsis": "雖然不知道那究竟是什麼，但總之，一個龐大而冰冷的物體就那樣靜靜地矗立在那裡。\n你的思緒正試圖尋找能形容它的詞彙。\n** **\n「宇宙飛船」\n** **\n這個詞，突然浮現在你的腦海中。",
+  "extra": "",
+  "id": "mxnc87zvc1ua"
+ },
+ {
+  "players": "單人",
+  "info": {
    "人數": "1v1或是 2P",
    "時間": "半文字3.5小時",
    "時代": "不限",
