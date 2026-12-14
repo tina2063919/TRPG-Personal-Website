@@ -1,5 +1,28 @@
 [
  {
+  "players": "雙人",
+  "info": {
+   "人數": "2人",
+   "時間": "語音15小時",
+   "時代": "現代日本",
+   "撕卡程度": "低-中",
+   "戰鬥": "有特殊戰鬥",
+   "推薦技能": "見HO設定",
+   "其他": ""
+  },
+  "title": "Mr.アンラッキー＆Ms.グッドラック",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "https://neco-haco.booth.pm/items/3300457",
+  "storage": "https://drive.google.com/drive/folders/1Im_rIyqL1ahCK7qILV1TFL839bUTF7Uq?usp=drive_link",
+  "cover": "images/owned/mxnbfnllpi8v.webp",
+  "rules": "### HO1 Unlucky\nHO1 是個經常遭遇不幸事件的一流保鑣。\n與運氣無關，唯有磨練出的實力才是一切。\n職業固定為保鑣，性別固定為男性。\n### HO2 Goodluck\nHO2 是個只能用「深受神明眷顧」來形容的幸運兒，同時也是富豪的孫女。\n你的人生至今多次因這份幸運而得救。\n職業固定為社交名媛（Dilettante），性別固定為女性。",
+  "synopsis": "只要有錢，任何欲望都能被滿足的娛樂與慾望之都——「諾倫」。\n這裡的輪盤終年不停轉動，色彩繽紛的紙牌被不斷發出，賭徒們追逐著一夜致富的美夢，最終卻多半化為泡影。而今夜，一名富豪的死訊，再次為這座城市投下了骰子。\n** **\n「找到我遺產的人，將可獲得我的全部財產。」\n** **\n在這條勝者與敗者交織、慾望翻騰的不夜城裡，命運的惡作劇讓兩人在霓虹燈下相遇了。",
+  "extra": "",
+  "id": "mxnbjny61fx0"
+ },
+ {
   "players": "單人",
   "info": {
    "人數": "單人",
