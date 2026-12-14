@@ -61,12 +61,16 @@ function scenarioFields(all) {
     { key: "extra", label: "其他補充（選填）", type: "md" },
   ];
 }
+const MT_OPTIONS = ["繁中", "簡中", "無"];
+// 舊資料是勾選框：勾選 → 繁中；未勾選或空白 → 無
+const mtOf = (v) => (v === true ? "繁中" : MT_OPTIONS.includes(v) ? v : "無");
+const loadOwned = async () => (await Store.load("owned")).map((x) => ((x.mt = mtOf(x.mt)), x));
 function ownedFields(all) {
   return [
     { key: "title", label: "劇本名稱", required: true, full: true },
     { key: "system", label: "系統", suggest: uniq(["CoC 6th", "CoC 7th", "エモクロアTRPG", ...all.map((x) => x.system)]) },
     { key: "players", label: "人數", type: "select", options: ["單人", "雙人", "三人", "四人", "多人"] },
-    { key: "mt", label: "機翻中文", type: "bool", text: "已有機翻中文" },
+    { key: "mt", label: "機翻中文", type: "select", options: MT_OPTIONS },
     { key: "opened", label: "已開團", type: "bool", text: "已開團" },
     { key: "source", label: "劇本來源（網址）", placeholder: "https://" },
     { key: "storage", label: "存放處（網址）", placeholder: "https://（雲端硬碟等連結）" },
@@ -350,7 +354,7 @@ const ownedCrud = (all, item) => crud({
 async function pageOwned() {
   const { main } = await shell({ active: "owned", title: "持有劇本", iconName: "box" });
   if (!Store.admin) return loginRequired(main);
-  const all = await Store.load("owned");
+  const all = await loadOwned();
   const D = { q: "", sys: "", ppl: "", mt: "", opened: "", sort: "", dir: "asc" };
   const st = hashState(D);
   const systems = uniq(all.map((x) => x.system)).sort();
@@ -362,8 +366,7 @@ async function pageOwned() {
       <select class="select" id="ppl">${options(Object.keys(PLAYER_ORDER), st.ppl, "全部人數")}</select>
       <select class="select" id="mt">
         <option value="">機翻中文：不限</option>
-        <option value="yes" ${st.mt === "yes" ? "selected" : ""}>已有機翻</option>
-        <option value="no" ${st.mt === "no" ? "selected" : ""}>尚無機翻</option>
+        ${MT_OPTIONS.map((v) => `<option value="${v}" ${st.mt === v ? "selected" : ""}>機翻：${v}</option>`).join("")}
       </select>
       <select class="select" id="opened">
         <option value="">已開團：不限</option>
@@ -393,11 +396,11 @@ async function pageOwned() {
       (!st.q || norm(s.title).includes(norm(st.q))) &&
       (!st.sys || s.system === st.sys) &&
       (!st.ppl || s.players === st.ppl) &&
-      (!st.mt || (st.mt === "yes") === !!s.mt) &&
+      (!st.mt || s.mt === st.mt) &&
       (!st.opened || (st.opened === "yes") === !!s.opened));
     if (st.sort) {
       const k = st.sort;
-      const val = (s) => (k === "players" ? PLAYER_ORDER[s.players] || 9 : k === "mt" || k === "opened" ? (s[k] ? 0 : 1) : String(s[k] || ""));
+      const val = (s) => (k === "players" ? PLAYER_ORDER[s.players] || 9 : k === "mt" ? MT_OPTIONS.indexOf(s.mt) : k === "opened" ? (s.opened ? 0 : 1) : String(s[k] || ""));
       rows = [...rows].sort((a, b) => {
         const x = val(a), y = val(b);
         const c = typeof x === "number" ? x - y : x.localeCompare(y, "ja");
@@ -410,7 +413,7 @@ async function pageOwned() {
     $("#count").textContent = `共 ${rows.length} 本${rows.length !== all.length ? `（全部 ${all.length}）` : ""}`;
     $("#rows").innerHTML = rows.map((s) => `
         <a class="gcard" href="owned-scenario.html?id=${encodeURIComponent(s.id)}">
-          <div class="thumb">${thumb(s.cover, s.title)}<span class="badge">${pill(s.system, "purple")}</span>${s.mt ? `<span class="badge-r">${pill("機翻", "grad")}</span>` : ""}</div>
+          <div class="thumb">${thumb(s.cover, s.title)}<span class="badge">${pill(s.system, "purple")}</span>${s.mt !== "無" ? `<span class="badge-r">${pill(`機翻${s.mt}`, "grad")}</span>` : ""}</div>
           <div class="body"><div class="name">${esc(s.title)}</div>
             <div class="meta">${esc([s.players, s.info?.["時間"]].filter(Boolean).join("・"))}</div></div>
         </a>`).join("") || '<div class="empty" style="grid-column:1/-1">沒有符合條件的劇本</div>';
@@ -432,6 +435,7 @@ async function pageOwned() {
     const rows = add.map((x) => {
       const o = { info: { ...(x.info || {}) } };
       pick.forEach((k) => { if (x[k]) o[k] = x[k]; });
+      o.mt = "無";
       o.id = uid();
       return o;
     });
@@ -446,7 +450,7 @@ async function pageOwnedItem() {
     const { main } = await shell({ active: "owned", title: "持有劇本", iconName: "box" });
     return loginRequired(main);
   }
-  const [all, scen] = await Promise.all([Store.load("owned"), Store.load("scenarios")]);
+  const [all, scen] = await Promise.all([loadOwned(), Store.load("scenarios")]);
   const s = all.find((x) => x.id === qs("id"));
   const { main } = await shell({ active: "owned", title: s ? s.title : "找不到劇本", iconName: "box" });
   if (!s) return notFound(main, "owned.html", "持有劇本");
@@ -458,7 +462,7 @@ async function pageOwnedItem() {
     <table class="props"><tbody>
       ${propRow("人數", "users", pill(s.players))}
       ${propRow("系統", "dice", pill(s.system, "purple"))}
-      ${propRow("機翻中文", "translate", checkbox(s.mt))}
+      ${propRow("機翻中文", "translate", s.mt === "無" ? pill("無") : pill(s.mt, "purple"))}
       ${propRow("已開團", "check", checkbox(s.opened))}
       ${propRow("劇本來源", "link", linkOut(s.source))}
       ${propRow("存放處", "box", linkOut(s.storage))}
