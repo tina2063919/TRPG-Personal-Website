@@ -1,5 +1,28 @@
 [
  {
+  "players": "單人",
+  "info": {
+   "人數": "單人",
+   "時間": "語音2-3小時",
+   "時代": "現代日本",
+   "撕卡程度": "低",
+   "戰鬥": "有",
+   "推薦技能": "偵查、聆聽、戰鬥（含閃避）、手槍",
+   "其他": "不具備〈電腦〉技能的玩家能更自然地享受劇本"
+  },
+  "title": "navigator",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/3042051",
+  "storage": "https://drive.google.com/drive/folders/11Ho5op7b9bak7gj5Jadolha_NtQ7aKxt?usp=drive_link",
+  "cover": "images/owned/mxmyqrosfxss.webp",
+  "rules": "探索者為警察（以刑警身分較為理想）。\n可使用舊卡。",
+  "synopsis": "爆炸。陰謀。權力。黑暗。\n一個難以想像的巨大敵人，擋在貫徹正義的你面前。\n在孤立無援之中支援著你的，是那惡名昭彰、術士級駭客的――「D」。\n** **\n『喲，正義的好警察』\n『妳/你剛才有沒有發現自己被跟蹤了？』\n** **\n你能否依靠身為罪犯的D的〈聲音〉，解決這起事件呢?",
+  "extra": "",
+  "id": "mxmyv4aj491o"
+ },
+ {
   "players": "四人",
   "info": {
    "人數": "4人",
