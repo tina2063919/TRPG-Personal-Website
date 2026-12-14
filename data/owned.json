@@ -1,5 +1,27 @@
 [
  {
+  "players": "多人",
+  "info": {
+   "人數": "2-4人",
+   "時間": "語音4小時",
+   "時代": "無限制",
+   "撕卡程度": "低",
+   "戰鬥": "無",
+   "推薦技能": "機械維修、精神分析",
+   "其他": "無推薦技能也通關。"
+  },
+  "title": "探索者は電気棺で夢を見るか？",
+  "system": "CoC 6th",
+  "mt": true,
+  "source": "https://booth.pm/zh-tw/items/3604133",
+  "storage": "https://drive.google.com/drive/folders/1BQCEplyVR4w4PnirNOntDdTIWyXB3-Su?usp=drive_link",
+  "cover": "images/owned/mxmq3nm1m3pm.webp",
+  "rules": "- 新角色、繼續角色皆可\n- 彼此認識的 PC、初次見面的 PC 皆可\n- 不限 PC 的時代背景",
+  "synopsis": "一覺醒來，身處陌生之地。眼前是一具陌生的屍體。",
+  "extra": "",
+  "id": "mxmq42pudhuw"
+ },
+ {
   "players": "單人",
   "info": {
    "人數": "單人",
