@@ -1,5 +1,28 @@
 [
  {
+  "players": "單人",
+  "info": {
+   "人數": "單人",
+   "時間": "語音2-3小時",
+   "時代": "現代日本",
+   "撕卡程度": "低",
+   "戰鬥": "無",
+   "推薦技能": "偵查、交涉技能",
+   "其他": "KPC存在後遺症"
+  },
+  "title": "KPCが容疑者としてテレビでピースしてるんだが？",
+  "system": "CoC 6th",
+  "mt": "簡中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/3919256",
+  "storage": "https://drive.google.com/drive/folders/1_5KIaV4eMmkKyMC95sE9xkNxuRhEUAu4?usp=drive_link",
+  "cover": "images/owned/mxnap0c8mbuq.webp",
+  "rules": "### ▽KPC 和 PC 的推薦關係？\n- 推薦雙方是友人、夥伴、情人等比較親近的關係。\n\n### ▽什麼樣的調查員比較適合當 KPC？\n- 不知道 TA 腦子裡到底在想什麼的怪人。\n- 啊、到頭來還是做出這種事了嗎？這種感覺的人也 OK。\n- 只要 KP 覺得沒問題，用什麼樣的調查員來當 KPC 都沒關係。",
+  "synopsis": "臉上打著嫌疑人馬賽克的 KPC 出現在了電視上甚至還在比耶？",
+  "extra": "",
+  "id": "mxnat06axey3"
+ },
+ {
   "players": "雙人",
   "info": {
    "人數": "2人",
