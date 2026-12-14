@@ -473,7 +473,12 @@
   "cover": "images/scenarios/ea8231403c76.webp",
   "rules": "你有著重要的父親（母親）。\n你和父親兩個人一起，在森林裡的家快樂地生活著。\n\n**※PC的其他設定請參照本劇本的異形PC建立規則**",
   "synopsis": "無。",
-  "id": "mxmub5cz8gqk"
+  "id": "mxmub5cz8gqk",
+  "mt": true,
+  "opened": true,
+  "source": "",
+  "storage": "",
+  "extra": ""
  },
  {
   "info": {
