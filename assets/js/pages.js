@@ -67,6 +67,7 @@ function ownedFields(all) {
     { key: "system", label: "系統", suggest: uniq(["CoC 6th", "CoC 7th", "エモクロアTRPG", ...all.map((x) => x.system)]) },
     { key: "players", label: "人數", type: "select", options: ["單人", "雙人", "三人", "四人", "多人"] },
     { key: "mt", label: "機翻中文", type: "bool", text: "已有機翻中文" },
+    { key: "opened", label: "已開團", type: "bool", text: "已開團" },
     { key: "source", label: "劇本來源（網址）", placeholder: "https://" },
     { key: "storage", label: "存放處（網址）", placeholder: "https://（雲端硬碟等連結）" },
     { key: "cover", label: "封面圖", type: "image" },
@@ -349,7 +350,7 @@ async function pageOwned() {
   const { main } = await shell({ active: "owned", title: "持有劇本", iconName: "box" });
   if (!Store.admin) return loginRequired(main);
   const all = await Store.load("owned");
-  const D = { q: "", sys: "", ppl: "", mt: "", sort: "", dir: "asc" };
+  const D = { q: "", sys: "", ppl: "", mt: "", opened: "", sort: "", dir: "asc" };
   const st = hashState(D);
   const systems = uniq(all.map((x) => x.system)).sort();
 
@@ -363,6 +364,11 @@ async function pageOwned() {
         <option value="yes" ${st.mt === "yes" ? "selected" : ""}>已有機翻</option>
         <option value="no" ${st.mt === "no" ? "selected" : ""}>尚無機翻</option>
       </select>
+      <select class="select" id="opened">
+        <option value="">已開團：不限</option>
+        <option value="yes" ${st.opened === "yes" ? "selected" : ""}>已開團</option>
+        <option value="no" ${st.opened === "no" ? "selected" : ""}>未開團</option>
+      </select>
       <button class="btn primary admin-only" id="add">${icon("plus")}新增劇本</button>
     </div>
     <div class="sortbar">
@@ -373,6 +379,7 @@ async function pageOwned() {
         <option value="system">排序：系統</option>
         <option value="players">排序：人數</option>
         <option value="mt">排序：機翻中文</option>
+        <option value="opened">排序：已開團</option>
       </select>
       <button class="btn" id="dir" title="切換升冪／降冪"></button>
     </div>
@@ -384,10 +391,11 @@ async function pageOwned() {
       (!st.q || norm(s.title).includes(norm(st.q))) &&
       (!st.sys || s.system === st.sys) &&
       (!st.ppl || s.players === st.ppl) &&
-      (!st.mt || (st.mt === "yes") === !!s.mt));
+      (!st.mt || (st.mt === "yes") === !!s.mt) &&
+      (!st.opened || (st.opened === "yes") === !!s.opened));
     if (st.sort) {
       const k = st.sort;
-      const val = (s) => (k === "players" ? PLAYER_ORDER[s.players] || 9 : k === "mt" ? (s.mt ? 0 : 1) : String(s[k] || ""));
+      const val = (s) => (k === "players" ? PLAYER_ORDER[s.players] || 9 : k === "mt" || k === "opened" ? (s[k] ? 0 : 1) : String(s[k] || ""));
       rows = [...rows].sort((a, b) => {
         const x = val(a), y = val(b);
         const c = typeof x === "number" ? x - y : x.localeCompare(y, "ja");
@@ -407,7 +415,7 @@ async function pageOwned() {
   };
 
   $("#q").oninput = (e) => { st.q = e.target.value; draw(); };
-  ["sys", "ppl", "mt"].forEach((k) => ($("#" + k).onchange = (e) => { st[k] = e.target.value; draw(); }));
+  ["sys", "ppl", "mt", "opened"].forEach((k) => ($("#" + k).onchange = (e) => { st[k] = e.target.value; draw(); }));
   $("#sort").onchange = (e) => { st.sort = e.target.value; st.dir = "asc"; draw(); };
   $("#dir").onclick = () => { st.dir = st.dir === "asc" ? "desc" : "asc"; draw(); };
   $("#add").onclick = () => ownedCrud(all);
@@ -419,7 +427,7 @@ async function pageOwnedItem() {
     const { main } = await shell({ active: "owned", title: "持有劇本", iconName: "box" });
     return loginRequired(main);
   }
-  const all = await Store.load("owned");
+  const [all, scen] = await Promise.all([Store.load("owned"), Store.load("scenarios")]);
   const s = all.find((x) => x.id === qs("id"));
   const { main } = await shell({ active: "owned", title: s ? s.title : "找不到劇本", iconName: "box" });
   if (!s) return notFound(main, "owned.html", "持有劇本");
@@ -432,6 +440,7 @@ async function pageOwnedItem() {
       ${propRow("人數", "users", pill(s.players))}
       ${propRow("系統", "dice", pill(s.system, "purple"))}
       ${propRow("機翻中文", "translate", checkbox(s.mt))}
+      ${propRow("已開團", "check", checkbox(s.opened))}
       ${propRow("劇本來源", "link", linkOut(s.source))}
       ${propRow("存放處", "box", linkOut(s.storage))}
     </tbody></table>
@@ -443,8 +452,19 @@ async function pageOwnedItem() {
     ${s.rules ? `<h2 class="section-title">${icon("user")}角色創建規則</h2><div class="md">${md(s.rules)}</div>` : ""}
     ${s.synopsis ? `<h2 class="section-title">${icon("sparkle")}劇情概要</h2><div class="md">${md(s.synopsis)}</div>` : ""}
     ${s.extra ? `<h2 class="section-title">${icon("list")}補充</h2><div class="md">${md(s.extra)}</div>` : ""}
+    <div class="admin-only" style="margin-top:28px;text-align:center">
+      <button class="btn primary" id="to-scen">${icon("book")}新增至可開團本</button></div>
   `;
   $("#edit").onclick = () => ownedCrud(all, s);
+  // 只帶入可開團本有的欄位；其餘（元素、CCF 房間）留空
+  $("#to-scen").onclick = () => {
+    const dup = scen.find((x) => sameTitle(x.title, s.title));
+    if (dup) toast(`可開團本已有同名劇本「${dup.title}」，請確認是否重複`, "err");
+    const pick = ["title", "system", "players", "source", "cover", "rules", "synopsis", "extra"];
+    const value = { info: { ...(s.info || {}) } };
+    pick.forEach((k) => { if (s[k]) value[k] = s[k]; });
+    crud({ store: "scenarios", all: scen, title: "團本", fields: scenarioFields(scen), folder: "scenarios", detail: "scenario.html", list: "scenarios.html", defaults: value });
+  };
 }
 
 /* ============================================================
