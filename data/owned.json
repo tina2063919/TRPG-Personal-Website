@@ -348,7 +348,11 @@
   "cover": "images/scenarios/mxisgxgw2ekw.webp",
   "rules": "無。新卡舊卡皆可。",
   "synopsis": "醒來時，你身在玻璃櫃之中。\n沒有臉、會說話的人形模特兒們，正在估量你的價值。\n在一覽無遺的小小箱庭裡，孤身一人，惶惶不安。\n回過神來，你的手中握著某樣東西。\n\n那是重21g的、小小的齒輪——",
-  "id": "mxmub5czizpe"
+  "id": "mxmub5czizpe",
+  "mt": true,
+  "opened": true,
+  "storage": "https://drive.google.com/drive/folders/1GWuiP9z5qP7f8zqOpaug2MlPPC7VQL_c?usp=drive_link",
+  "extra": ""
  },
  {
   "info": {
