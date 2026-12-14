@@ -394,7 +394,11 @@
   "cover": "images/scenarios/c0d978546e39.webp",
   "rules": "### HO1：不死之身\n\n你不會死亡。\n你無數次被神話生物殺死，不斷地被死亡帶來的劇痛侵蝕著精神。\n——你沒有記憶。\n\n### HO2：仿生人\n\n你是幾百年來一直從觀測塔上守護這個世界的機器。\n你今天也在避難所中，開始了獨自一人的一天。\n——你受孤獨所折磨。",
   "synopsis": "迎來終結的世界。\n這裡不見任何生靈蹤影，盡是綿延不絕的荒蕪之地。\n在數百年前，世界因一場神話事件而走向滅亡。\n\n這個世界充斥著神話生物。\n人類早已滅絕，不見半個人影。\n只剩下滿是廢墟與雜物的街景，以及那些瀕臨崩壞的機械罷了。",
-  "id": "mxmub5czcij8"
+  "id": "mxmub5czcij8",
+  "mt": true,
+  "opened": true,
+  "storage": "https://drive.google.com/drive/folders/1vCr-LD-rXv2NHKpJM7XxGVpmwaHdERxG?usp=drive_link",
+  "extra": ""
  },
  {
   "info": {
