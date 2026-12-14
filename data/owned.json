@@ -1,5 +1,28 @@
 [
  {
+  "players": "多人",
+  "info": {
+   "人數": "2-4人",
+   "時間": "語音0.5-1小時",
+   "時代": "咖啡館",
+   "撕卡程度": "低",
+   "戰鬥": "有",
+   "推薦技能": "無",
+   "其他": ""
+  },
+  "title": "コーヒー一杯分の恐怖",
+  "system": "CoC 7th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/5649642",
+  "storage": "https://docs.google.com/document/d/1luERLPubCQrvoF3IjZvJAmR_tSxAGVdJ/edit?usp=drive_link&ouid=107102475435629730852&rtpof=true&sd=true",
+  "cover": "images/owned/mxmz4dejme75.webp",
+  "rules": "無",
+  "synopsis": "嚴寒的二月。\n探索者們在首次踏入的咖啡廳裡，經歷了一段難以言喻的體驗。",
+  "extra": "",
+  "id": "mxmz75xzrfz0"
+ },
+ {
   "players": "單人",
   "info": {
    "人數": "單人",
