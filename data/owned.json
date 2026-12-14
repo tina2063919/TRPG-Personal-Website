@@ -1,5 +1,28 @@
 [
  {
+  "players": "雙人",
+  "info": {
+   "人數": "2人",
+   "時間": "語音15小時",
+   "時代": "魔法學園",
+   "撕卡程度": "中-高",
+   "戰鬥": "有PVP可能性",
+   "推薦技能": "偵查、聆聽、圖書館、交涉技能",
+   "其他": "雖有可能發生PvP，但本劇本仍以PC們彼此合作為主軸來製作。"
+  },
+  "title": "モーンガータの魔法使い",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/5895208",
+  "storage": "https://drive.google.com/drive/folders/1xT2bNzb2yZXhNNJCen7hyOnaD_a0Q2q4?usp=drive_link",
+  "cover": "images/owned/mxmx8czmgp4r.webp",
+  "rules": "HO1 你是魔法學園的新生\nHO2你是魔法學園裡不受歡迎的人\n\n### 推薦給這樣的人\n- 喜歡魔法的人\n- 想成為魔法學園學生的人\n- 想沉浸在克蘇魯風格中的人\n- 想體驗充滿夢想與浪漫的世界的人",
+  "synopsis": "歡迎來到魔法學園，各位魔法師！\n這是一個關於你們的善心與勇氣的故事。",
+  "extra": "",
+  "id": "mxmxavt32y4m"
+ },
+ {
   "players": "單人",
   "info": {
    "人數": "單人",
