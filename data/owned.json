@@ -8,6 +8,29 @@
    "撕卡程度": "低",
    "戰鬥": "有",
    "推薦技能": "偵查、聆聽、戰鬥（含閃避）、手槍",
+   "其他": ""
+  },
+  "title": "SYNC",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "https://candela-coc.booth.pm/items/3928859",
+  "storage": "https://drive.google.com/drive/folders/11Ho5op7b9bak7gj5Jadolha_NtQ7aKxt?usp=drive_link",
+  "cover": "images/owned/mxmyw0ps3u3l.webp",
+  "rules": "已通關「navigator」的探索者",
+  "synopsis": "──「navigator」事件過後1年。\n** **\n都內。一間保管美術品的倉庫，發生了因二氧化碳滅火設備誤動作而導致的死亡事故。然而經過詳細調查後發現，這其實是一起由駭客攻擊所引發的犯罪事件。\n與此同時，警視廳的伺服器收到了一則訊息。\n「Catch me if you can──from D.」(「有本事就來抓我啊──來自D」)\n** **\n根據這則訊息，警方將術士級駭客D列為嫌疑人，並設置了搜查總部。",
+  "extra": "",
+  "id": "mxmyxpx6syre"
+ },
+ {
+  "players": "單人",
+  "info": {
+   "人數": "單人",
+   "時間": "語音2-3小時",
+   "時代": "現代日本",
+   "撕卡程度": "低",
+   "戰鬥": "有",
+   "推薦技能": "偵查、聆聽、戰鬥（含閃避）、手槍",
    "其他": "不具備〈電腦〉技能的玩家能更自然地享受劇本"
   },
   "title": "navigator",
