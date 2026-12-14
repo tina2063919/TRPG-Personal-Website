@@ -1,5 +1,28 @@
 [
  {
+  "players": "雙人",
+  "info": {
+   "人數": "2人",
+   "時間": "半文字團約10小時",
+   "時代": "自然災害大國・日本",
+   "撕卡程度": "中",
+   "戰鬥": "有",
+   "推薦技能": "基本探索、戰鬥技能、天文學",
+   "其他": "請盡情地大鬧一場吧"
+  },
+  "title": "World End Breakers",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/2626743",
+  "storage": "https://drive.google.com/drive/folders/1J5M8NtlwfkXRB6xPzZ919fAcHQ7JbbuX?usp=drive_link",
+  "cover": "images/owned/mxn30nl2jbaa.webp",
+  "rules": "### HO天災\n你是激怒自然、引發災禍的存在\n### HO人災\n你是讓人發狂、引發災禍的存在",
+  "synopsis": "西曆20××年，8月3日。\n在自然災害大國・日本，不該相遇的兩人相遇了。\n在洪水之中奇蹟般生還、獲救的兩人在醫院醒來。\n然而除了自己兩人以外空無一人，從醫院望出去的外頭是一片荒廢的街景。\n狂暴的天候，狂舞落淚的人們。\n一切都始於兩人相遇之時。",
+  "extra": "",
+  "id": "mxn32sxq6vrc"
+ },
+ {
   "players": "單人",
   "info": {
    "人數": "單人",
