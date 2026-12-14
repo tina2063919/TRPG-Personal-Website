@@ -54,6 +54,8 @@ const ICONS = {
   star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
   chat: '<path d="M4 5h16v11H9l-5 4z"/>',
   arrowLeft: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+  translate: '<path d="M4 5h8M8 3v2M5.5 5c.8 3 3 5.5 6 7M10.5 5c-.8 3.5-3 6.5-6.5 8"/><path d="m13 21 4-10 4 10M14.5 17.5h5"/>',
 };
 const ICON_CHOICES = ["alien", "ghost", "sword", "theatre", "triangle", "dice", "book", "mask", "heart", "star", "sparkle", "skull", "dress", "bomb", "link", "globe", "chat", "user"];
 
@@ -192,6 +194,7 @@ const DEFAULTS = {
   scenarios: () => [],
   logs: () => [],
   characters: () => [],
+  owned: () => [],
   queue: () => ({ legend: "", gm: [], pl: [], wishNote: "", wish: [] }),
 };
 
@@ -199,6 +202,9 @@ const DEFAULTS = {
    訪客：讀取網站上的 data/*.json
    管理模式：透過 GitHub API 讀寫（即時、免等部署）
 --------------------------------------------- */
+/* 只有登入（管理模式）才讀取的資料：訪客不會去抓這些檔案 */
+const PRIVATE_DATA = ["owned"];
+
 const Store = {
   token: localStorage.getItem("gh_token") || "",
   cache: {},
@@ -223,6 +229,7 @@ const Store = {
   load(name) {
     if (this.cache[name]) return this.cache[name];
     this.cache[name] = (async () => {
+      if (!this.admin && PRIVATE_DATA.includes(name)) return DEFAULTS[name]();
       if (this.admin) {
         try {
           const r = await this.api(`contents/data/${name}.json?ref=${CONFIG.branch}`);
@@ -412,6 +419,7 @@ function renderAdminFab() {
 const NAV = [
   { page: "home", href: "index.html", label: "首頁", icon: "home" },
   { page: "scenarios", href: "scenarios.html", label: "可開團本", icon: "book" },
+  { page: "owned", href: "owned.html", label: "持有劇本", icon: "box", adminOnly: true },
   { page: "queue", href: "queue.html", label: "待跑清單", icon: "list" },
   { page: "logs", href: "logs.html", label: "遊玩紀錄", icon: "checklist" },
   { page: "characters", href: "characters.html", label: "角色一覽表", icon: "pawn" },
@@ -442,7 +450,7 @@ async function shell({ active, title, iconName, iconImg, heroImg, compact = true
     <div class="layout">
       <aside class="sidebar">
         <nav class="nav-card">
-          ${NAV.map((n, i) => `${i === 1 ? "<hr>" : ""}<a href="${n.href}" class="${n.page === active ? "active" : ""}">${icon(n.icon)}<span>${n.label}</span></a>`).join("")}
+          ${NAV.filter((n) => !n.adminOnly || Store.admin).map((n, i) => `${i === 1 ? "<hr>" : ""}<a href="${n.href}" class="${n.page === active ? "active" : ""}">${icon(n.icon)}<span>${n.label}</span></a>`).join("")}
         </nav>
         ${(profile.contacts || []).length ? `<div class="contact-card ${active === "home" ? "show-mobile" : ""}">
           <h3>${icon("cursor")}聯絡我</h3>

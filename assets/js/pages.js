@@ -61,6 +61,23 @@ function scenarioFields(all) {
     { key: "extra", label: "其他補充（選填）", type: "md" },
   ];
 }
+function ownedFields(all) {
+  return [
+    { key: "title", label: "劇本名稱", required: true, full: true },
+    { key: "system", label: "系統", suggest: uniq(["CoC 6th", "CoC 7th", "エモクロアTRPG", ...all.map((x) => x.system)]) },
+    { key: "players", label: "人數", type: "select", options: ["單人", "雙人", "三人", "四人", "多人"] },
+    { key: "mt", label: "機翻中文", type: "bool", text: "已有機翻中文" },
+    { key: "source", label: "劇本來源（網址）", placeholder: "https://" },
+    { key: "storage", label: "存放處（網址）", placeholder: "https://（雲端硬碟等連結）" },
+    { key: "cover", label: "封面圖", type: "image" },
+    { type: "group", label: "劇本資訊" },
+    ...INFO_KEYS.map((k) => ({ key: `info.${k}`, label: k, full: k === "其他" })),
+    { type: "group", label: "內容" },
+    { key: "rules", label: "角色創建規則", type: "md" },
+    { key: "synopsis", label: "劇情概要", type: "md", tall: true },
+    { key: "extra", label: "其他補充（選填）", type: "md" },
+  ];
+}
 function logFields(logs, chars) {
   return [
     { key: "title", label: "劇本名稱", required: true, full: true },
@@ -308,6 +325,126 @@ async function pageScenario() {
     ${s.extra ? `<h2 class="section-title">${icon("list")}補充</h2><div class="md">${md(s.extra)}</div>` : ""}
   `;
   $("#edit").onclick = () => crud({ store: "scenarios", all, item: s, title: "團本", fields: scenarioFields(all), folder: "scenarios", detail: "scenario.html", list: "scenarios.html", rerender: () => location.reload() });
+}
+
+/* ============================================================
+   持有劇本（僅登入可見）
+   ============================================================ */
+function loginRequired(main) {
+  main.innerHTML = `<div class="empty">此頁面需要登入管理模式才能查看。<br><br>
+    <button class="btn primary" id="need-login">${icon("key")}管理登入</button></div>`;
+  $("#need-login").onclick = openLogin;
+}
+const linkOut = (url) => {
+  const u = safeUrl(url);
+  return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(url)}</a>` : "";
+};
+const ownedCrud = (all, item) => crud({
+  store: "owned", all, item, title: "持有劇本", fields: ownedFields(all), folder: "owned",
+  detail: "owned-scenario.html", list: "owned.html",
+  ...(item ? { rerender: () => location.reload() } : { defaults: { players: "單人", info: {} } }),
+});
+
+async function pageOwned() {
+  const { main } = await shell({ active: "owned", title: "持有劇本", iconName: "box" });
+  if (!Store.admin) return loginRequired(main);
+  const all = await Store.load("owned");
+  const D = { q: "", sys: "", ppl: "", mt: "", sort: "", dir: "asc" };
+  const st = hashState(D);
+  const systems = uniq(all.map((x) => x.system)).sort();
+
+  main.innerHTML = `
+    <div class="toolbar">
+      <label class="search">${icon("search")}<input type="search" id="q" placeholder="搜尋劇本名稱…" value="${esc(st.q)}"></label>
+      <select class="select" id="sys">${options(systems, st.sys, "全部系統")}</select>
+      <select class="select" id="ppl">${options(Object.keys(PLAYER_ORDER), st.ppl, "全部人數")}</select>
+      <select class="select" id="mt">
+        <option value="">機翻中文：不限</option>
+        <option value="yes" ${st.mt === "yes" ? "selected" : ""}>已有機翻</option>
+        <option value="no" ${st.mt === "no" ? "selected" : ""}>尚無機翻</option>
+      </select>
+      <button class="btn primary admin-only" id="add">${icon("plus")}新增劇本</button>
+    </div>
+    <div class="sortbar">
+      <p class="count" id="count"></p><span style="flex:1"></span>
+      <select class="select" id="sort">
+        <option value="">排序：預設</option>
+        <option value="title">排序：名稱</option>
+        <option value="system">排序：系統</option>
+        <option value="players">排序：人數</option>
+        <option value="mt">排序：機翻中文</option>
+      </select>
+      <button class="btn" id="dir" title="切換升冪／降冪"></button>
+    </div>
+    <div class="grid" id="rows"></div>`;
+
+  const draw = () => {
+    writeHash(st, D);
+    let rows = all.filter((s) =>
+      (!st.q || norm(s.title).includes(norm(st.q))) &&
+      (!st.sys || s.system === st.sys) &&
+      (!st.ppl || s.players === st.ppl) &&
+      (!st.mt || (st.mt === "yes") === !!s.mt));
+    if (st.sort) {
+      const k = st.sort;
+      const val = (s) => (k === "players" ? PLAYER_ORDER[s.players] || 9 : k === "mt" ? (s.mt ? 0 : 1) : String(s[k] || ""));
+      rows = [...rows].sort((a, b) => {
+        const x = val(a), y = val(b);
+        const c = typeof x === "number" ? x - y : x.localeCompare(y, "ja");
+        return st.dir === "desc" ? -c : c;
+      });
+    }
+    $("#sort").value = st.sort;
+    $("#dir").textContent = st.dir === "asc" ? "▲ 升冪" : "▼ 降冪";
+    $("#dir").disabled = !st.sort;
+    $("#count").textContent = `共 ${rows.length} 本${rows.length !== all.length ? `（全部 ${all.length}）` : ""}`;
+    $("#rows").innerHTML = rows.map((s) => `
+        <a class="gcard" href="owned-scenario.html?id=${encodeURIComponent(s.id)}">
+          <div class="thumb">${thumb(s.cover, s.title)}<span class="badge">${pill(s.system, "purple")}</span>${s.mt ? `<span class="badge-r">${pill("機翻", "grad")}</span>` : ""}</div>
+          <div class="body"><div class="name">${esc(s.title)}</div>
+            <div class="meta">${esc([s.players, s.info?.["時間"]].filter(Boolean).join("・"))}</div></div>
+        </a>`).join("") || '<div class="empty" style="grid-column:1/-1">沒有符合條件的劇本</div>';
+  };
+
+  $("#q").oninput = (e) => { st.q = e.target.value; draw(); };
+  ["sys", "ppl", "mt"].forEach((k) => ($("#" + k).onchange = (e) => { st[k] = e.target.value; draw(); }));
+  $("#sort").onchange = (e) => { st.sort = e.target.value; st.dir = "asc"; draw(); };
+  $("#dir").onclick = () => { st.dir = st.dir === "asc" ? "desc" : "asc"; draw(); };
+  $("#add").onclick = () => ownedCrud(all);
+  draw();
+}
+
+async function pageOwnedItem() {
+  if (!Store.admin) {
+    const { main } = await shell({ active: "owned", title: "持有劇本", iconName: "box" });
+    return loginRequired(main);
+  }
+  const all = await Store.load("owned");
+  const s = all.find((x) => x.id === qs("id"));
+  const { main } = await shell({ active: "owned", title: s ? s.title : "找不到劇本", iconName: "box" });
+  if (!s) return notFound(main, "owned.html", "持有劇本");
+  const info = s.info || {};
+
+  main.innerHTML = `
+    <div class="crumbs"><a href="owned.html">${icon("arrowLeft", "")} 持有劇本</a><span style="flex:1"></span>
+      <button class="btn admin-only" id="edit">${icon("edit")}編輯</button></div>
+    <table class="props"><tbody>
+      ${propRow("人數", "users", pill(s.players))}
+      ${propRow("系統", "dice", pill(s.system, "purple"))}
+      ${propRow("機翻中文", "translate", checkbox(s.mt))}
+      ${propRow("劇本來源", "link", linkOut(s.source))}
+      ${propRow("存放處", "box", linkOut(s.storage))}
+    </tbody></table>
+    ${s.cover ? `<figure class="cover-figure"><img src="${esc(imgSrc(s.cover))}" alt=""></figure>` : ""}
+    <h2 class="section-title">${icon("book")}劇本資訊</h2>
+    <div class="info-grid">
+      ${INFO_KEYS.map((k) => `<div class="info-row ${k === "其他" ? "full" : ""}"><b>${k === "戰鬥" ? "戰　鬥" : esc(k)}</b><span>${esc(info[k] || "—")}</span></div>`).join("")}
+    </div>
+    ${s.rules ? `<h2 class="section-title">${icon("user")}角色創建規則</h2><div class="md">${md(s.rules)}</div>` : ""}
+    ${s.synopsis ? `<h2 class="section-title">${icon("sparkle")}劇情概要</h2><div class="md">${md(s.synopsis)}</div>` : ""}
+    ${s.extra ? `<h2 class="section-title">${icon("list")}補充</h2><div class="md">${md(s.extra)}</div>` : ""}
+  `;
+  $("#edit").onclick = () => ownedCrud(all, s);
 }
 
 /* ============================================================
@@ -750,7 +887,7 @@ async function pageCharacter() {
    啟動
    ============================================================ */
 const PAGES = {
-  home: pageHome, scenarios: pageScenarios, scenario: pageScenario, queue: pageQueue,
+  home: pageHome, scenarios: pageScenarios, scenario: pageScenario, owned: pageOwned, ownedItem: pageOwnedItem, queue: pageQueue,
   logs: pageLogs, log: pageLog, characters: pageCharacters, character: pageCharacter,
 };
 document.addEventListener("DOMContentLoaded", async () => {

@@ -36,6 +36,7 @@
 | --- | --- |
 | 首頁 | 編輯名稱、自介、系統、連結、聯絡方式、頭像等 |
 | 可開團本 | 新增劇本（右上「新增」），在劇本頁面可「編輯」／刪除 |
+| 持有劇本 | **僅登入後可見**；新增／編輯劇本（人數、系統、機翻中文、劇本來源、存放處） |
 | 待跑清單 | 新增、編輯、長按拖曳排序、刪除；想跑清單可新增分類 |
 | 遊玩紀錄 | 新增紀錄（車友組成、結局、內文與圖片） |
 | 角色一覽表 | 新增角色（基本資料、立繪、跑團紀錄連結） |
@@ -62,6 +63,7 @@
 
 ```
 index.html / scenarios.html / scenario.html / queue.html
+owned.html / owned-scenario.html（持有劇本，僅登入可見）
 logs.html / log.html / characters.html / character.html
 assets/css/style.css     樣式（主色 #9a6bb4、#4485cd）
 assets/js/core.js        共用功能、GitHub 存取、版面
