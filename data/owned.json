@@ -1,5 +1,28 @@
 [
  {
+  "players": "雙人",
+  "info": {
+   "人數": "2人（或改編為1v1）",
+   "時間": "半文字約4小時",
+   "時代": "半城市、半密室",
+   "撕卡程度": "無",
+   "戰鬥": "無",
+   "推薦技能": "電腦使用",
+   "其他": "本劇本以都市傳說「一人捉迷藏」為原始題材。"
+  },
+  "title": "ふたりかくれんぼ",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "https://meikai-kikan.booth.pm/items/3593151",
+  "storage": "https://drive.google.com/drive/folders/1uUnJGpnTvRKBckbEMyGJv-qNaohP9HAc?usp=drive_link",
+  "cover": "images/owned/mxn1z03uwkqg.webp",
+  "rules": "新、舊卡皆可。\n若是能受理委託的職業，或是對神秘學有興趣的角色，會比較容易融入導入。",
+  "synopsis": "一件委託找上了你們。\n委託人說自己正為一件煩惱所苦——自從弟弟做了「一人捉迷藏」的那天起，家裡就開始被怪奇現象所困擾。\n你們身為探索者，為了解決這起怪奇現象，決定動身前往那個家。",
+  "extra": "",
+  "id": "mxn1zij0ui6y"
+ },
+ {
   "players": "單人",
   "info": {
    "人數": "單人",
