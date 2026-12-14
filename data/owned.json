@@ -579,7 +579,11 @@
   "cover": "images/scenarios/d88a87c45f8c.webp",
   "rules": "無特別設定，推薦舊卡。\n\n最好的情況是kp認識的角色。",
   "synopsis": "……真是疲憊的一天。但現在，你終於能躺在床上了。\n\n明天是假日。沒有不速之客打擾你休息。真的沒有任何人。\n\n關掉所有鬧鐘，閉上眼睛吧。是時候讓你的大腦得到充分休息了。\n\n當你試著慢慢入睡時……鬧鐘響了。\n\n……為什麼？明明你把所有鬧鐘都關掉了啊？",
-  "id": "mxmub5cz22lh"
+  "id": "mxmub5cz22lh",
+  "mt": true,
+  "opened": true,
+  "storage": "https://drive.google.com/drive/folders/1mlL0DltE9WBZSSkCZqRtAoIPvlKvtdj6?usp=drive_link",
+  "extra": ""
  },
  {
   "info": {
