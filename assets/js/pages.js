@@ -127,7 +127,7 @@ function charFields(all, logs) {
 }
 
 /* 新增 / 編輯 / 刪除 — 陣列型資料（劇本、紀錄、角色）*/
-function crud({ store, all, item, title, fields, folder, detail, list, rerender, defaults = {} }) {
+function crud({ store, all, item, title, fields, folder, detail, list, rerender, afterSave, defaults = {} }) {
   const isNew = !item;
   openForm({
     title: (isNew ? "新增" : "編輯") + title,
@@ -145,6 +145,7 @@ function crud({ store, all, item, title, fields, folder, detail, list, rerender,
       }
       const ok = await saveWithToast(store, next, `${isNew ? "新增" : "更新"}${title}：${data.title || data.name}`);
       if (ok) {
+        if (afterSave) await afterSave(data);
         if (isNew) location.href = `${detail}?id=${data.id}`;
         else rerender && rerender();
       }
@@ -369,6 +370,7 @@ async function pageOwned() {
         <option value="yes" ${st.opened === "yes" ? "selected" : ""}>已開團</option>
         <option value="no" ${st.opened === "no" ? "selected" : ""}>未開團</option>
       </select>
+      <button class="btn admin-only" id="import">${icon("upload")}從可開團本匯入</button>
       <button class="btn primary admin-only" id="add">${icon("plus")}新增劇本</button>
     </div>
     <div class="sortbar">
@@ -419,6 +421,23 @@ async function pageOwned() {
   $("#sort").onchange = (e) => { st.sort = e.target.value; st.dir = "asc"; draw(); };
   $("#dir").onclick = () => { st.dir = st.dir === "asc" ? "desc" : "asc"; draw(); };
   $("#add").onclick = () => ownedCrud(all);
+  // 把可開團本的劇本複製進來：同名的略過；只帶入共有欄位，其餘（機翻、存放處、已開團）留空
+  $("#import").onclick = async () => {
+    const scen = await Store.load("scenarios");
+    const add = scen.filter((x) => !all.some((o) => sameTitle(o.title, x.title)));
+    if (!add.length) return toast("可開團本的劇本都已在持有劇本中了");
+    const skip = scen.length - add.length;
+    if (!(await confirmBox(`將從可開團本匯入 ${add.length} 本劇本${skip ? `（${skip} 本同名已存在，略過）` : ""}，確定嗎？`, `${icon("upload")}確定匯入`, "primary"))) return;
+    const pick = ["title", "system", "players", "source", "cover", "rules", "synopsis", "extra"];
+    const rows = add.map((x) => {
+      const o = { info: { ...(x.info || {}) } };
+      pick.forEach((k) => { if (x[k]) o[k] = x[k]; });
+      o.id = uid();
+      return o;
+    });
+    const next = [...all, ...rows];
+    if (await saveWithToast("owned", next, `從可開團本匯入 ${rows.length} 本持有劇本`)) setTimeout(() => location.reload(), 500);
+  };
   draw();
 }
 
@@ -463,7 +482,15 @@ async function pageOwnedItem() {
     const pick = ["title", "system", "players", "source", "cover", "rules", "synopsis", "extra"];
     const value = { info: { ...(s.info || {}) } };
     pick.forEach((k) => { if (s[k]) value[k] = s[k]; });
-    crud({ store: "scenarios", all: scen, title: "團本", fields: scenarioFields(scen), folder: "scenarios", detail: "scenario.html", list: "scenarios.html", defaults: value });
+    crud({
+      store: "scenarios", all: scen, title: "團本", fields: scenarioFields(scen), folder: "scenarios", detail: "scenario.html", list: "scenarios.html", defaults: value,
+      // 導入成功後，自動把這本持有劇本勾選「已開團」
+      afterSave: async () => {
+        if (s.opened) return;
+        s.opened = true;
+        await saveWithToast("owned", all, `持有劇本已開團：${s.title}`);
+      },
+    });
   };
 }
 

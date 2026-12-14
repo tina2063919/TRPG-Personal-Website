@@ -340,13 +340,13 @@ function modal({ title, body, foot = "", small = false }) {
   return { el: back, body: bodyEl, close };
 }
 
-function confirmBox(text) {
+function confirmBox(text, okHtml = `${icon("trash")}確定刪除`, okCls = "danger") {
   return new Promise((res) => {
     const m = modal({
       title: "確認",
       small: true,
       body: `<p>${esc(text)}</p>`,
-      foot: `<button class="btn" data-no>取消</button><button class="btn danger" data-yes>${icon("trash")}確定刪除</button>`,
+      foot: `<button class="btn" data-no>取消</button><button class="btn ${okCls}" data-yes>${okHtml}</button>`,
     });
     $("[data-no]", m.el).onclick = () => { m.close(); res(false); };
     $("[data-yes]", m.el).onclick = () => { m.close(); res(true); };
