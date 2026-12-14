@@ -1,5 +1,27 @@
 [
  {
+  "players": "雙人",
+  "info": {
+   "人數": "2人",
+   "時間": "語音5小時",
+   "時代": "現代日本",
+   "撕卡程度": "中",
+   "戰鬥": "低",
+   "推薦技能": "偵查",
+   "其他": "劇本內含有大量暴力描寫。"
+  },
+  "title": "MIDNIGHT ARCADIA",
+  "system": "CoC 6th",
+  "mt": true,
+  "source": "https://booth.pm/zh-tw/items/8655479",
+  "storage": "https://drive.google.com/drive/folders/1dQ4UNKvaahBHq_DYT7DHxyfi-ypYKPCB?usp=drive_link",
+  "cover": "images/owned/mxmnb27bz7ge.webp",
+  "rules": "### 共通HO\n你們是在街上一間小型電動遊樂場結識半年以上的朋友。 每天都會在格鬥遊戲裡互相對戰，切磋技藝。\n### HO1-CIGARETTE（香菸）\n你是社會人士。 那一天，你被公司趕了出來。\n### HO2-LOLLIPOP（棒棒糖）\n你是國中生或高中生。 那天晚上，你從家裡逃了出來。",
+  "synopsis": "你們是電動遊樂場的玩伴。\n那是個星空格外清澈的冬夜。 \n兩人各自帶著香菸與棒棒糖，一起逃往夜晚的街頭。",
+  "extra": "",
+  "id": "mxmnegxfxcxc"
+ },
+ {
   "players": "單人",
   "info": {
    "人數": "單人",
