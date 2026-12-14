@@ -1,5 +1,28 @@
 [
  {
+  "players": "單人",
+  "info": {
+   "人數": "1v1或是 2P",
+   "時間": "半文字3.5小時",
+   "時代": "不限",
+   "撕卡程度": "低",
+   "戰鬥": "無",
+   "推薦技能": "偵查、POW6以上",
+   "其他": ""
+  },
+  "title": "52光年先のあなたへ",
+  "system": "CoC 6th",
+  "mt": "簡中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/2380396",
+  "storage": "https://drive.google.com/drive/folders/1G2eXy1PAwh-iavZyJcD-3XX2mGiwGGPt?usp=drive_link",
+  "cover": "images/owned/mxnbupa7i9ol.webp",
+  "rules": "新卡舊卡都可以使用。\n不限制 PC之間的關係/國籍。",
+  "synopsis": "眼前上演著慘烈的景象。儘管四周瀰漫著濃霧，那景象卻依然清晰可見。\n** **\n雙腳凍僵得動彈不得。喉嚨緊繃，連聲音都發不出來。\n正當我心生放棄，聽著那宛如青蛙被壓扁般的嗚咽聲時——\n** **\n突然間，原本只是貼在冰冷地面上的手，觸碰到了一絲暖意。",
+  "extra": "",
+  "id": "mxnbvfj78x1q"
+ },
+ {
   "players": "雙人",
   "info": {
    "人數": "2人",
