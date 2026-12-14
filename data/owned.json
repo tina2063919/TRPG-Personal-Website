@@ -1598,10 +1598,13 @@
   "players": "四人",
   "source": "https://akitako.booth.pm/items/2108125",
   "cover": "images/scenarios/fbedb87fb717.webp",
-  "rules": "探索者全員都是中學教師。\n\nHO1 老師的視線冰冷\n→可以任意選擇不和其他HO擔當的科目衝突的科目執教。\n\nHO2 老師總是笑容滿面\n→體育老師，在HO之中屬於新人，年齡也是最小的。\n\nHO3 老師講話很溫柔\n→保健室的老師，平常總是穿著白衣的類型。\n\nHO4 老師在想什麼呢\n→美術老師，有著奇怪的興趣愛好。",
+  "rules": "探索者全員都是中學教師。\n\n### HO1 老師的視線冰冷\n→可以任意選擇不和其他HO擔當的科目衝突的科目執教。\n\n### HO2 老師總是笑容滿面\n→體育老師，在HO之中屬於新人，年齡也是最小的。\n\n### HO3 老師講話很溫柔\n→保健室的老師，平常總是穿著白衣的類型。\n\n### HO4 老師在想什麼呢\n→美術老師，有著奇怪的興趣愛好。",
   "synopsis": "有一名學生自殺了。",
   "id": "mxmub5cztuss",
-  "mt": "無"
+  "mt": "簡中",
+  "opened": true,
+  "storage": "https://drive.google.com/drive/folders/1fatSBnPmU7U5Ct8PY--MVP7VA7C5r3S3?usp=drive_link",
+  "extra": ""
  },
  {
   "info": {
