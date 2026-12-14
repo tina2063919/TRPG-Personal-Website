@@ -313,6 +313,74 @@ async function pageScenario() {
 /* ============================================================
    待跑清單
    ============================================================ */
+
+/* 長按拖曳排序（滑鼠與觸控皆可）：tbody 內的 tr[data-i]，放開後以新順序（原索引陣列）呼叫 onDrop */
+function dragSort(tbody, onDrop) {
+  const HOLD = 350, SLOP = 8;
+  let row = null, timer = 0, dragging = false, sx = 0, sy = 0, pid = null;
+
+  const rowsOf = () => [...tbody.querySelectorAll(":scope > tr[data-i]")];
+  const reset = () => {
+    clearTimeout(timer);
+    if (row) row.classList.remove("drag-pending", "dragging");
+    document.body.classList.remove("drag-sorting");
+    row = null; dragging = false; pid = null;
+  };
+
+  tbody.addEventListener("pointerdown", (e) => {
+    if (!document.body.classList.contains("admin")) return;
+    if (e.button !== 0 || e.target.closest("button, input, select, textarea")) return;
+    const tr = e.target.closest("tr[data-i]");
+    if (!tr || tr.parentElement !== tbody) return;
+    row = tr; sx = e.clientX; sy = e.clientY; pid = e.pointerId;
+    row.classList.add("drag-pending");
+    timer = setTimeout(() => {
+      dragging = true;
+      row.classList.remove("drag-pending");
+      row.classList.add("dragging");
+      document.body.classList.add("drag-sorting");
+      try { tbody.setPointerCapture(pid); } catch {}
+      if (navigator.vibrate) navigator.vibrate(15);
+    }, HOLD);
+  });
+
+  tbody.addEventListener("pointermove", (e) => {
+    if (!row || e.pointerId !== pid) return;
+    if (!dragging) {
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > SLOP) reset();
+      return;
+    }
+    e.preventDefault();
+    const over = rowsOf().find((r) => {
+      if (r === row) return false;
+      const b = r.getBoundingClientRect();
+      return e.clientY >= b.top && e.clientY <= b.bottom;
+    });
+    if (!over) return;
+    const b = over.getBoundingClientRect();
+    tbody.insertBefore(row, e.clientY < b.top + b.height / 2 ? over : over.nextSibling);
+  });
+
+  const finish = (e) => {
+    if (!row || e.pointerId !== pid) return;
+    const was = dragging;
+    reset();
+    if (!was) return;
+    // 拖曳結束後吞掉緊接的 click，避免誤開連結
+    const eat = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+    window.addEventListener("click", eat, true);
+    setTimeout(() => window.removeEventListener("click", eat, true), 50);
+    const order = rowsOf().map((r) => +r.dataset.i);
+    if (order.some((v, i) => v !== i)) onDrop(order);
+  };
+  tbody.addEventListener("pointerup", finish);
+  tbody.addEventListener("pointercancel", finish);
+
+  // 觸控拖曳時阻止頁面捲動、長按選單
+  tbody.addEventListener("touchmove", (e) => { if (dragging) e.preventDefault(); }, { passive: false });
+  tbody.addEventListener("contextmenu", (e) => { if (row) e.preventDefault(); });
+}
+
 async function pageQueue() {
   const { main } = await shell({ active: "queue", title: "待跑清單", iconName: "list" });
   const queue = await Store.load("queue");
@@ -341,14 +409,12 @@ async function pageQueue() {
         <button class="btn primary admin-only" data-add="${k}">${icon("plus")}新增</button></div>
       <div class="db"><div class="db-scroll"><table class="dbt responsive">
         <thead><tr><th class="nosort">劇本名稱</th><th class="nosort">${k === "pl" ? "GM：玩家" : "玩家"}</th><th class="nosort center">排程</th>${k === "pl" ? '<th class="nosort center">車卡</th>' : ""}<th class="nosort admin-only"></th></tr></thead>
-        <tbody>${rows.map((r, i) => `<tr>
+        <tbody data-drag="${k}">${rows.map((r, i) => `<tr data-i="${i}">
           <td class="title">${scenLink(r.title)}</td>
           <td data-label="${k === "pl" ? "GM：玩家" : "玩家"}">${esc(r.players)}</td>
           <td class="center status">${esc(r.schedule)}</td>
           ${k === "pl" ? `<td class="center" data-label="車卡">${checkbox(r.sheet)}</td>` : ""}
           <td class="admin-only" style="white-space:nowrap"><span class="row-actions">
-            <button class="btn icon" data-mv="${k}:${i}:-1" title="上移">${icon("up")}</button>
-            <button class="btn icon" data-mv="${k}:${i}:1" title="下移">${icon("down")}</button>
             <button class="btn icon" data-ed="${k}:${i}" title="編輯">${icon("edit")}</button></span></td>
         </tr>`).join("") || `<tr><td colspan="${k === "pl" ? 5 : 4}" class="empty">目前沒有項目</td></tr>`}</tbody>
       </table></div></div>`;
@@ -437,12 +503,9 @@ async function pageQueue() {
         },
       });
     }));
-    $$("[data-mv]", main).forEach((b) => (b.onclick = async () => {
-      const [k, i, d] = b.dataset.mv.split(":").map((x, j) => (j ? +x : x));
-      const arr = queue[k];
-      const j = i + d;
-      if (j < 0 || j >= arr.length) return;
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+    $$("[data-drag]", main).forEach((tb) => dragSort(tb, async (order) => {
+      const k = tb.dataset.drag;
+      queue[k] = order.map((i) => queue[k][i]);
       draw();
       await save("調整待跑順序");
     }));

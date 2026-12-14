@@ -430,6 +430,12 @@ body.admin td.admin-only, body.admin th.admin-only { display: table-cell !import
 body.admin div.admin-only { display: block !important; }
 .row-actions { display: inline-flex; gap: 4px; }
 
+/* 長按拖曳排序 */
+body.admin [data-drag] > tr[data-i] { cursor: grab; -webkit-touch-callout: none; }
+body.drag-sorting, body.drag-sorting * { user-select: none !important; cursor: grabbing !important; }
+tr.drag-pending { background: var(--hover, rgba(0,0,0,.04)); transition: background .3s; }
+tr.dragging { background: var(--card, #fff); box-shadow: 0 4px 16px rgba(0,0,0,.18); position: relative; z-index: 2; opacity: .92; }
+
 .admin-fab {
   position: fixed; right: 20px; top: 16px; z-index: 50;
   display: flex; gap: 8px; align-items: center;
