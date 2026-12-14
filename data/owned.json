@@ -755,7 +755,7 @@
   "rules": "由於本模組需要透過委託開始模組，預想是以下述職業的調查員進行主動調查。\n下述為例子。只要能夠順暢地進行導入，其他職業也沒有問題。\n\n- **偵探/刑事等：**會私人或透過組織接到調查怪奇現象的委託。\n\n- **超心理學家/神秘學作家等：**與委託人關係親密，因為被認為熟悉怪奇現象而接到委託。\n\n- **舊卡：**跟上述一樣，因為被認為熟悉怪奇現象而接到委託。",
   "synopsis": "因為熟人的商談或委託，調查員動身解明怪奇現象。\n據說，似乎是「自己的［妻子／丈夫］每到深夜四點，就會搖響特別的鈴鐺，喝下黑水」。",
   "id": "mxmub5czolgb",
-  "mt": true,
+  "mt": false,
   "opened": true,
   "storage": "https://drive.google.com/drive/folders/1J086xTIhVDTKcSghqvtAtlftPCphGZdI?usp=drive_link",
   "extra": ""
