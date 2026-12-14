@@ -9,6 +9,40 @@
     "player": "夏夏"
    },
    {
+    "role": "HO1",
+    "character": "",
+    "player": "蛇"
+   },
+   {
+    "role": "HO2",
+    "character": "",
+    "player": "和悅"
+   }
+  ],
+  "title": "片鱗",
+  "month": "12",
+  "system": "CoC 6th",
+  "ho": "",
+  "source": "",
+  "replay": "https://tina2063919.github.io/CCFolia-Personal-Plugins/log-viewer/?s=3b390fe7f25834f7dba965ef14da5052",
+  "review": "",
+  "cover": "images/logs/mxnesg6cyedy.webp",
+  "endings": [
+   "B-2"
+  ],
+  "body": "[高中生紀錄](https://tina2063919.github.io/CCFolia-Personal-Plugins/log-viewer/?s=c9b615604b57aceac9f654ace32b6622)\n[殺人鬼紀錄](https://tina2063919.github.io/CCFolia-Personal-Plugins/log-viewer/?s=2147986598da6f650bfa11dd20ed951d)",
+  "id": "mxneslr1gcr1"
+ },
+ {
+  "role": "GM",
+  "year": "2026",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
     "role": "PC",
     "character": "浜野 理久",
     "player": "莫昀"
