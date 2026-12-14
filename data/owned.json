@@ -1,5 +1,28 @@
 [
  {
+  "players": "雙人",
+  "info": {
+   "人數": "2人",
+   "時間": "語音4~8小時",
+   "時代": "現代日本 / 季節不限 / 舊書店及其周邊",
+   "撕卡程度": "依據擲骰結果",
+   "戰鬥": "無",
+   "推薦技能": "偵查、圖書館、神祕學、歷史",
+   "其他": "依據擲骰結果可能有後遺症"
+  },
+  "title": "枝に鳥、月に魚",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/5930904",
+  "storage": "https://drive.google.com/drive/folders/1ItTdW3n2JPnJMsVDCPqeHe1OLwq9Hfgh?usp=drive_link",
+  "cover": "images/owned/mxmxq3r4cpzv.webp",
+  "rules": "### HO1 候鳥 \n你是旅人。正在持續尋找■■■■■■。\n職業推薦『流浪者』。\n\n### HO2 閑古鳥 \n你是顧店員。被命令要■■■■■■■■。\n職業不指定。另有本業也OK。",
+  "synopsis": "——快點、快點讓我見那個人。",
+  "extra": "",
+  "id": "mxmxtn6lez93"
+ },
+ {
   "players": "單人",
   "info": {
    "人數": "單人",
