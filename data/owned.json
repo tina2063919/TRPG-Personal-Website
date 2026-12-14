@@ -2,6 +2,29 @@
  {
   "players": "雙人",
   "info": {
+   "人數": "2人（或改編為1v1）",
+   "時間": "語音2小時",
+   "時代": "現代城市",
+   "撕卡程度": "無（貓咪也不會！）",
+   "戰鬥": "無",
+   "推薦技能": "追蹤、偵查、交涉類技能、DEX",
+   "其他": "沒有推薦技能也能開心遊玩。"
+  },
+  "title": "Kitty Search Buddy！",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/5206560",
+  "storage": "https://drive.google.com/drive/folders/1JyO70gzxDSoGI0txDaqL29nOmQT26OS2?usp=drive_link",
+  "cover": "images/owned/mxmvhjlaenjh.webp",
+  "rules": "新舊卡皆可。",
+  "synopsis": "嶄新的一張告示。\n上面用大大的紅字醒目地寫著【尋找小貓！】。\n正專心看著那張有著可愛眼睛的小貓照片時，身旁感覺到有人的氣息，於是轉過視線。\n** **\n四目相交\n** **\n在對望的你們其中一方開口之前，身後傳來了聲音。\n** **\n「啊啊！來得正好。如果不介意的話，可以請兩位一起幫忙找那孩子嗎？」",
+  "extra": "",
+  "id": "mxmvk6x1yrfi"
+ },
+ {
+  "players": "雙人",
+  "info": {
    "人數": "2人",
    "時間": "語音5-7小時",
    "時代": "2025年現代日本",
