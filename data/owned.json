@@ -1256,7 +1256,10 @@
   "rules": "HO1「賣不幸的人」：你以令別人不幸為生計。\nHO2「買不幸的人」：你想從HO1那裡買不幸。\n\n請注意，在遊玩劇本前，只會在玩家間共享的資訊包括：\n「名字」、「性別」、「性格」（不涉及人物秘密）、「年齢」、「外貌」。",
   "synopsis": "這裡是華譚街，一個肆無忌憚的瘋狂之城。\n你、或者說，你和你的朋友們，在逃亡中來到了這個城市。",
   "id": "mxmub5czer2l",
-  "mt": "無"
+  "mt": "繁中",
+  "opened": true,
+  "storage": "https://drive.google.com/drive/folders/1l8Wr1kkE9uKJm7MrpxqcrEQMwXJU1AUG?usp=drive_link",
+  "extra": ""
  },
  {
   "info": {
