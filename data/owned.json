@@ -3,6 +3,29 @@
   "players": "單人",
   "info": {
    "人數": "單人",
+   "時間": "",
+   "時代": "現代日本",
+   "撕卡程度": "PC低/KPC低-中",
+   "戰鬥": "無",
+   "推薦技能": "見HO創建",
+   "其他": ""
+  },
+  "title": "隣人のジレンマ",
+  "system": "CoC 6th",
+  "mt": "無",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/8637908",
+  "storage": "https://drive.google.com/drive/folders/1PLSDjkEqHPpxgaRfAKAMVbX8fuvpUIyH?usp=drive_link",
+  "cover": "images/owned/mxo0qvl9ncd5.webp",
+  "rules": "### PC\n- 推薦技能：〈觀察力〉、〈跳躍〉\n- 次推薦技能：〈創意〉、〈交涉技能〉\n- 不建議的屬性：極低的SAN、低HP、低DEX\n\n### KPC\n- 次推薦技能：〈心理學〉、〈跳躍〉\n- 推薦屬性：高POW\n- 不建議的屬性：低HP、低DEX\n\n### ✦推薦給這樣的PC・KPC（PL・KP）\n**［PC］**\n- 珍視KPC\n- 曾有過自我犧牲的經歷\n- 具備與KPC共度一生的意志\n** **\n**［KPC］**\n- 珍視PC\n- 為了PC不惜自我犧牲\n- 不願看到PC受傷",
+  "synopsis": "主角醒來時，發現自己被獨自困在一個像網咖那樣狹窄、昏暗且封閉的空間裡。\n正當他試圖回想剛才的記憶卻怎麼也想不起來時，眼前的螢幕突然啟動了。\n螢幕上顯示著「您將體驗一場思考實驗遊戲」的字樣。\n接著是標題為《囚犯們的選擇》的遊戲名稱，以及其下方。\n作為玩家顯示的兩個名字，正是主角與KPC的──……。",
+  "extra": "",
+  "id": "mxo0rjgi0vwr"
+ },
+ {
+  "players": "單人",
+  "info": {
+   "人數": "單人",
    "時間": "語音5-8小時",
    "時代": "現代日本・City系",
    "撕卡程度": "低",
