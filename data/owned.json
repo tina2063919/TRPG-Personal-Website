@@ -1,5 +1,28 @@
 [
  {
+  "players": "多人",
+  "info": {
+   "人數": "2-3人",
+   "時間": "語音5小時",
+   "時代": "現代日本『加禍市』",
+   "撕卡程度": "中",
+   "戰鬥": "有",
+   "推薦技能": "觀察、聆聽、交涉技能",
+   "其他": ""
+  },
+  "title": "愚者の雨乞い",
+  "system": "CoC 7th",
+  "mt": "簡中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/6400406",
+  "storage": "https://drive.google.com/drive/folders/17peIBNSRqx2XZlGSwtaXS82u5mM--PAL?usp=drive_link",
+  "cover": "images/owned/mxo14pbsipdq.webp",
+  "rules": "你有理由追蹤那位「雨男」。",
+  "synopsis": "在雨中的街道上，追尋瘋狂。\n** **\n這是一群探案者因各種動機，追緝身分不明的連環殺人犯，並為查明真相而四處奔走的故事。\n當日常被瘋狂蠶食之際，他們最終將迎來怎樣的結局……",
+  "extra": "",
+  "id": "mxo17ov3vzu5"
+ },
+ {
   "players": "單人",
   "info": {
    "人數": "單人",
