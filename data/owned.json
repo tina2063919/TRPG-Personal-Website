@@ -3,6 +3,29 @@
   "players": "單人",
   "info": {
    "人數": "單人",
+   "時間": "語音5-8小時",
+   "時代": "現代日本・City系",
+   "撕卡程度": "低",
+   "戰鬥": "無",
+   "推薦技能": "調查係技能",
+   "其他": "KPC有一定的可能性會留下後遺症。"
+  },
+  "title": "Hello Hello, Again!",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/3732685",
+  "storage": "https://drive.google.com/drive/folders/1YQvkabE3U2Tj5905O3iRTyi4hbfv5VO4?usp=drive_link",
+  "cover": "images/owned/mxo0jqya52to.webp",
+  "rules": "推薦舊卡。\n只要是認為對方對自己來說很重要的關係，不是戀人也可以。",
+  "synopsis": "傳入你耳中的，是最近轟動街頭巷尾的神秘新聞。\n以及，樣子有些奇怪的KPC的聲音。\n** **\n但，你卻突然被無法抵抗的睏意侵襲，\n如斷線般失去了意識。\n** **\n再度醒來時，出現在眼前的是一位陌生人。\n陌生人？真的是這樣嗎…？\n** **\n你們將「再度」相遇。\n再道一聲「初次見面」吧。",
+  "extra": "",
+  "id": "mxo0k28fj5bu"
+ },
+ {
+  "players": "單人",
+  "info": {
+   "人數": "單人",
    "時間": "語音2-4小時",
    "時代": "夏天",
    "撕卡程度": "低",
