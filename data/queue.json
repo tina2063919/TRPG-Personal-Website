@@ -7,11 +7,6 @@
    "schedule": "🟢"
   },
   {
-   "title": "片鱗",
-   "players": "蛇、和悅",
-   "schedule": "🟢"
-  },
-  {
    "title": "∴故にサルバトロイド",
    "players": "倉鼠、草野",
    "schedule": "🟡"
@@ -117,15 +112,15 @@
    "schedule": "2028"
   },
   {
-   "title": "I MEAT YOU",
-   "players": "莫昀：夏夏",
-   "schedule": ""
-  },
-  {
    "title": "辜月之ꓠ",
    "players": "莫昀：夏夏、柳",
    "schedule": "2027",
    "sheet": true
+  },
+  {
+   "title": "I MEAT YOU",
+   "players": "莫昀：夏夏",
+   "schedule": ""
   },
   {
    "title": "群星燃焰",
@@ -151,7 +146,7 @@
    "sheet": true
   }
  ],
- "wishNote": "都可以提供AI機翻繁體文件（自己跑的）",
+ "wishNote": "可自行購買劇本提供，若文件許可可以提供機翻文件",
  "wish": [
   {
    "name": "CoC",
@@ -215,6 +210,18 @@
     {
      "title": "\"C\"OLD CASE -再来患者\"C\" / 未解決事件",
      "url": "https://booth.pm/zh-tw/items/3376030"
+    },
+    {
+     "title": "THE LAST GOLDEN RECORD",
+     "url": "https://www.postype.com/@salmon-fish12/post/15661560"
+    },
+    {
+     "title": "My dear,“H”",
+     "url": "https://booth.pm/zh-tw/items/4383414"
+    },
+    {
+     "title": "闇暗山",
+     "url": "https://booth.pm/zh-tw/items/4071574"
     }
    ]
   },
