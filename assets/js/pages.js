@@ -70,7 +70,7 @@ function ownedFields(all) {
     { key: "title", label: "劇本名稱", required: true, full: true },
     { key: "system", label: "系統", suggest: uniq(["CoC 6th", "CoC 7th", "エモクロアTRPG", ...all.map((x) => x.system)]) },
     { key: "players", label: "人數", type: "select", options: ["單人", "雙人", "三人", "四人", "多人"] },
-    { key: "mt", label: "機翻中文", type: "select", options: MT_OPTIONS },
+    { key: "mt", label: "翻譯", type: "select", options: MT_OPTIONS },
     { key: "opened", label: "已開團", type: "bool", text: "已開團" },
     { key: "source", label: "劇本來源（網址）", placeholder: "https://" },
     { key: "storage", label: "存放處（網址）", placeholder: "https://（雲端硬碟等連結）" },
@@ -362,19 +362,20 @@ async function pageOwned() {
   main.innerHTML = `
     <div class="toolbar">
       <label class="search">${icon("search")}<input type="search" id="q" placeholder="搜尋劇本名稱…" value="${esc(st.q)}"></label>
+      <button class="btn admin-only" id="import">${icon("upload")}從可開團本匯入</button>
+      <button class="btn primary admin-only" id="add">${icon("plus")}新增劇本</button>
+      <div style="flex-basis:100%;height:0"></div>
       <select class="select" id="sys">${options(systems, st.sys, "全部系統")}</select>
       <select class="select" id="ppl">${options(Object.keys(PLAYER_ORDER), st.ppl, "全部人數")}</select>
       <select class="select" id="mt">
-        <option value="">機翻中文：不限</option>
-        ${MT_OPTIONS.map((v) => `<option value="${v}" ${st.mt === v ? "selected" : ""}>機翻：${v}</option>`).join("")}
+        <option value="">翻譯：不限</option>
+        ${MT_OPTIONS.map((v) => `<option value="${v}" ${st.mt === v ? "selected" : ""}>${v === "無" ? "無" : `翻譯：${v}`}</option>`).join("")}
       </select>
       <select class="select" id="opened">
         <option value="">已開團：不限</option>
         <option value="yes" ${st.opened === "yes" ? "selected" : ""}>已開團</option>
         <option value="no" ${st.opened === "no" ? "selected" : ""}>未開團</option>
       </select>
-      <button class="btn admin-only" id="import">${icon("upload")}從可開團本匯入</button>
-      <button class="btn primary admin-only" id="add">${icon("plus")}新增劇本</button>
     </div>
     <div class="sortbar">
       <p class="count" id="count"></p><span style="flex:1"></span>
@@ -383,7 +384,7 @@ async function pageOwned() {
         <option value="title">排序：名稱</option>
         <option value="system">排序：系統</option>
         <option value="players">排序：人數</option>
-        <option value="mt">排序：機翻中文</option>
+        <option value="mt">排序：翻譯</option>
         <option value="opened">排序：已開團</option>
       </select>
       <button class="btn" id="dir" title="切換升冪／降冪"></button>
@@ -413,7 +414,7 @@ async function pageOwned() {
     $("#count").textContent = `共 ${rows.length} 本${rows.length !== all.length ? `（全部 ${all.length}）` : ""}`;
     $("#rows").innerHTML = rows.map((s) => `
         <a class="gcard" href="owned-scenario.html?id=${encodeURIComponent(s.id)}">
-          <div class="thumb">${thumb(s.cover, s.title)}<span class="badge">${pill(s.system, "purple")}</span>${s.mt !== "無" ? `<span class="badge-r">${pill(`機翻${s.mt}`, "grad")}</span>` : ""}</div>
+          <div class="thumb">${thumb(s.cover, s.title)}<span class="badge">${pill(s.system, "purple")}</span>${s.mt !== "無" ? `<span class="badge-r">${pill(s.mt, "grad")}</span>` : ""}</div>
           <div class="body"><div class="name">${esc(s.title)}</div>
             <div class="meta">${esc([s.players, s.info?.["時間"]].filter(Boolean).join("・"))}</div></div>
         </a>`).join("") || '<div class="empty" style="grid-column:1/-1">沒有符合條件的劇本</div>';
@@ -462,7 +463,7 @@ async function pageOwnedItem() {
     <table class="props"><tbody>
       ${propRow("人數", "users", pill(s.players))}
       ${propRow("系統", "dice", pill(s.system, "purple"))}
-      ${propRow("機翻中文", "translate", s.mt === "無" ? pill("無") : pill(s.mt, "purple"))}
+      ${propRow("翻譯", "translate", s.mt === "無" ? pill("無") : pill(s.mt, "purple"))}
       ${propRow("已開團", "check", checkbox(s.opened))}
       ${propRow("劇本來源", "link", linkOut(s.source))}
       ${propRow("存放處", "box", linkOut(s.storage))}
