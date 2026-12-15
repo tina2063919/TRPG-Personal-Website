@@ -2,6 +2,29 @@
  {
   "players": "雙人",
   "info": {
+   "人數": "2人",
+   "時間": "語音4小時",
+   "時代": "現代/封閉式",
+   "撕卡程度": "中",
+   "戰鬥": "無",
+   "推薦技能": "電子學、醫、藝術（推理小說）、偵查、聆聽",
+   "其他": ""
+  },
+  "title": "紲",
+  "system": "CoC 6th",
+  "mt": "簡中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/736177",
+  "storage": "https://drive.google.com/drive/folders/1aZAk2eI4riEr2p6OcmwWH9pq6xrKmcjJ?usp=drive_link",
+  "cover": "images/owned/mxo2zr95joa6.webp",
+  "rules": "兩位探索者會相約一起出門的關係。\n四肢健全。",
+  "synopsis": "在某一方的提議之下，兩位探索者決定一起出門。\n雖然是約在了在某個地方碰頭，卻在碰頭後，失去了意識。\n再次甦醒時，發現自己身處陌生的「實驗所」。並且，兩人被手銬給拷在了一起。\n探索者將被迫接下自稱「伏行混沌」者的挑戰書，以這個無法自由行動的狀態開展調查。",
+  "extra": "",
+  "id": "mxo32k00degg"
+ },
+ {
+  "players": "雙人",
+  "info": {
    "人數": "2人（可改編為1v1）",
    "時間": "文字12小時",
    "時代": "在某個時代，某個國家",
