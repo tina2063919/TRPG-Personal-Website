@@ -3,6 +3,29 @@
   "players": "單人",
   "info": {
    "人數": "單人",
+   "時間": "語音4-5小時",
+   "時代": "現代封閉式",
+   "撕卡程度": "低",
+   "戰鬥": "無",
+   "推薦技能": "藝術繪畫系技能",
+   "其他": ""
+  },
+  "title": "IRIS COLOR",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "",
+  "storage": "https://drive.google.com/drive/folders/12epad5HtnSbZoxx1IMJxXu0ZE_RxwkgK?usp=drive_link",
+  "cover": "images/owned/mxo0yrfpowmf.webp",
+  "rules": "職業為藝術家的舊卡。",
+  "synopsis": "藝術即是「創造」＿＿＿。\n創造即是「力量」＿＿＿。\n** **\n藝術即是「永恆」＿＿＿。\n永恆即是「　」＿＿＿。\n** **\n「真實」遜於「美」。\n「虛假」即是「惡」。\n** **\n** **\n如此美麗之物。\n** **\n** **\n你來到某座美術館。\n你眼前有六幅畫作。\n你手中握著一支畫筆。\n這是贗品的世界。你們這群贗品。\n「既然你自稱是藝術家」\n「就用那支畫筆和你的功力來證明吧」",
+  "extra": "",
+  "id": "mxo0zozbe25n"
+ },
+ {
+  "players": "單人",
+  "info": {
+   "人數": "單人",
    "時間": "",
    "時代": "現代日本",
    "撕卡程度": "PC低/KPC低-中",
