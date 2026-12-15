@@ -1,5 +1,28 @@
 [
  {
+  "players": "雙人",
+  "info": {
+   "人數": "2人",
+   "時間": "語音6-7小時",
+   "時代": "現代日本/舞台（夏）",
+   "撕卡程度": "中-高",
+   "戰鬥": "有",
+   "推薦技能": "戰鬥技能、觀察、聆聽、圖書館、符合HO推薦技能之項目",
+   "其他": ""
+  },
+  "title": "灰も残らぬぼくら",
+  "system": "CoC 6th",
+  "mt": "無",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/5550153",
+  "storage": "https://drive.google.com/drive/folders/1jjPayG1ig-XJvgaODqLs65T5iufbeBZx?usp=drive_link",
+  "cover": "images/owned/mxo3lt40yd0m.webp",
+  "rules": "### HO1 歷史的旁觀者\n你精通歷史、考古學及超自然現象。\n這是因為，\n\n### HO2 時代的先驅者\n你精通機械工程、電子工程及戰鬥。\n這是因為，",
+  "synopsis": "故事發生在現代的日本。\n\n全球首款具備自主思考能力的機械人偶，\n即將正式亮相。",
+  "extra": "",
+  "id": "mxo3ptwa7msq"
+ },
+ {
   "players": "單人",
   "info": {
    "人數": "單人",
