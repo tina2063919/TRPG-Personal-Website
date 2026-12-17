@@ -230,15 +230,17 @@ async function pageScenarios() {
   main.innerHTML = `
     <div class="toolbar">
       <label class="search">${icon("search")}<input type="search" id="q" placeholder="搜尋劇本名稱…" value="${esc(st.q)}"></label>
-      <select class="select" id="sys">${options(systems, st.sys, "全部系統")}</select>
-      <select class="select" id="ppl">${options(Object.keys(PLAYER_ORDER), st.ppl, "全部人數")}</select>
-      <select class="select" id="ccf">
-        <option value="">CCF 房間：不限</option>
-        <option value="yes" ${st.ccf === "yes" ? "selected" : ""}>已有房間</option>
-        <option value="no" ${st.ccf === "no" ? "selected" : ""}>尚無房間</option>
-      </select>
-      <button class="btn" id="tagToggle" aria-expanded="false"></button>
       <button class="btn primary admin-only" id="add">${icon("plus")}新增團本</button>
+      <div class="toolbar-row">
+        <select class="select" id="sys">${options(systems, st.sys, "全部系統")}</select>
+        <select class="select" id="ppl">${options(Object.keys(PLAYER_ORDER), st.ppl, "全部人數")}</select>
+        <select class="select" id="ccf">
+          <option value="">CCF 房間：不限</option>
+          <option value="yes" ${st.ccf === "yes" ? "selected" : ""}>已有房間</option>
+          <option value="no" ${st.ccf === "no" ? "selected" : ""}>尚無房間</option>
+        </select>
+        <button class="btn" id="tagToggle" aria-expanded="false"></button>
+      </div>
     </div>
     <div class="chipbar tag-area" id="tags">${tags.map((t) => `<button class="chip ${st.tag.split(",").includes(t) ? "on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
     <div class="sortbar">
@@ -856,16 +858,18 @@ async function pageCharacters() {
   main.innerHTML = `
     <div class="toolbar">
       <label class="search">${icon("search")}<input type="search" id="q" placeholder="搜尋角色、職業、標籤…" value="${esc(st.q)}"></label>
-      <select class="select" id="sys">${options(opt("system"), st.sys, "全部版本")}</select>
-      <select class="select" id="country">${options(opt("country"), st.country, "全部國家")}</select>
-      <select class="select" id="gender">${options(opt("gender"), st.gender, "全部性別")}</select>
-      <select class="select" id="era">${options(opt("era"), st.era, "全部年代")}</select>
-      <select class="select" id="lost">
-        <option value="">撕卡：不限</option>
-        <option value="no" ${st.lost === "no" ? "selected" : ""}>存活</option>
-        <option value="yes" ${st.lost === "yes" ? "selected" : ""}>已撕卡</option>
-      </select>
       <button class="btn primary admin-only" id="add">${icon("plus")}新增角色</button>
+      <div class="toolbar-row">
+        <select class="select" id="sys">${options(opt("system"), st.sys, "全部版本")}</select>
+        <select class="select" id="country">${options(opt("country"), st.country, "全部國家")}</select>
+        <select class="select" id="gender">${options(opt("gender"), st.gender, "全部性別")}</select>
+        <select class="select" id="era">${options(opt("era"), st.era, "全部年代")}</select>
+        <select class="select" id="lost">
+          <option value="">撕卡：不限</option>
+          <option value="no" ${st.lost === "no" ? "selected" : ""}>存活</option>
+          <option value="yes" ${st.lost === "yes" ? "selected" : ""}>已撕卡</option>
+        </select>
+      </div>
     </div>
     <p class="count" id="count"></p>
     <div class="grid four" id="list"></div>`;

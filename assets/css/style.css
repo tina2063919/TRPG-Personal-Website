@@ -211,6 +211,7 @@ a.contact-item:hover { border-color: var(--purple-200); text-decoration: none; }
 .toolbar {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;
 }
+.toolbar-row { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .search {
   flex: 1 1 220px; display: flex; align-items: center; gap: 8px;
   background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
