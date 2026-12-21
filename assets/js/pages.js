@@ -695,7 +695,7 @@ async function pageQueue() {
         },
       });
     }));
-    // 匯入遊玩紀錄：帶入劇本名稱、KP 與各 PC 的玩家（以「、」分隔，一位玩家一個 PC 欄位）
+    // 匯入遊玩紀錄：帶入劇本名稱、KP 與各 PC 的玩家（以「、」分隔，一位玩家一個 PC 欄位）；存檔後自動刪除該筆待跑
     $$("[data-tolog]", main).forEach((b) => (b.onclick = async () => {
       const [k, i] = b.dataset.tolog.split(":");
       const r = queue[k][+i];
@@ -716,7 +716,16 @@ async function pageQueue() {
         const s = scen.find((x) => sameTitle(x.title, r.title));
         if (s && s.source) value.source = s.source;
       }
-      crud({ store: "logs", all: logs, title: "遊玩紀錄", fields: logFields(logs, chars), folder: "logs", detail: "log.html", list: "logs.html", defaults: value });
+      crud({
+        store: "logs", all: logs, title: "遊玩紀錄", fields: logFields(logs, chars), folder: "logs", detail: "log.html", list: "logs.html", defaults: value,
+        // 紀錄存好後，把這筆從待跑清單刪除
+        afterSave: async () => {
+          const j = queue[k].indexOf(r);
+          if (j < 0) return;
+          queue[k].splice(j, 1);
+          await save(`刪除待跑：${r.title}`);
+        },
+      });
     }));
     $$("[data-drag]", main).forEach((tb) => dragSort(tb, async (order) => {
       const k = tb.dataset.drag;
