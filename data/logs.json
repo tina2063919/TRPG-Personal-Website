@@ -9,6 +9,35 @@
     "player": "夏夏"
    },
    {
+    "role": "PC",
+    "character": "安西弘巳",
+    "player": "闇流"
+   }
+  ],
+  "title": "展示櫃 SHOWCASE",
+  "month": "12",
+  "system": "CoC 6th",
+  "ho": "",
+  "source": "",
+  "replay": "",
+  "review": "",
+  "cover": "",
+  "endings": [
+   "Ending 『[A]live』"
+  ],
+  "body": "",
+  "id": "mxwzdfsa896y"
+ },
+ {
+  "role": "GM",
+  "year": "2026",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
     "role": "HO1",
     "character": "丸山 明",
     "player": "蛇"
