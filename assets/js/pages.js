@@ -606,6 +606,7 @@ async function pageQueue() {
           <td class="center status">${esc(r.schedule)}</td>
           ${k === "pl" ? `<td class="center" data-label="車卡">${checkbox(r.sheet)}</td>` : ""}
           <td class="admin-only" style="white-space:nowrap"><span class="row-actions">
+            <button class="btn icon" data-tolog="${k}:${i}" title="匯入遊玩紀錄">${icon("checklist")}</button>
             <button class="btn icon" data-ed="${k}:${i}" title="編輯">${icon("edit")}</button></span></td>
         </tr>`).join("") || `<tr><td colspan="${k === "pl" ? 5 : 4}" class="empty">目前沒有項目</td></tr>`}</tbody>
       </table></div></div>`;
@@ -693,6 +694,29 @@ async function pageQueue() {
           return ok;
         },
       });
+    }));
+    // 匯入遊玩紀錄：帶入劇本名稱、KP 與各 PC 的玩家（以「、」分隔，一位玩家一個 PC 欄位）
+    $$("[data-tolog]", main).forEach((b) => (b.onclick = async () => {
+      const [k, i] = b.dataset.tolog.split(":");
+      const r = queue[k][+i];
+      const [logs, chars] = await Promise.all([Store.load("logs"), Store.load("characters")]);
+      let kp = "夏夏", rest = r.players || "";
+      if (k === "pl") {
+        const m = rest.match(/^([^：:]*)[：:](.*)$/s);
+        if (m) { kp = m[1].trim(); rest = m[2]; } else kp = "";
+      }
+      const players = rest.split(/[、,，]/).map((p) => p.trim()).filter(Boolean);
+      const value = {
+        title: r.title,
+        role: k === "pl" ? "PL" : "GM",
+        year: String(new Date().getFullYear()),
+        members: [{ role: "KP", player: kp }, ...(players.length ? players : [""]).map((p) => ({ role: "PC", player: p }))],
+      };
+      if (k === "gm") {
+        const s = scen.find((x) => sameTitle(x.title, r.title));
+        if (s && s.source) value.source = s.source;
+      }
+      crud({ store: "logs", all: logs, title: "遊玩紀錄", fields: logFields(logs, chars), folder: "logs", detail: "log.html", list: "logs.html", defaults: value });
     }));
     $$("[data-drag]", main).forEach((tb) => dragSort(tb, async (order) => {
       const k = tb.dataset.drag;
