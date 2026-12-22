@@ -2,6 +2,29 @@
  {
   "players": "單人",
   "info": {
+   "人數": "單人/KPLess",
+   "時間": "半語音2小時",
+   "時代": "現代日本",
+   "撕卡程度": "低",
+   "戰鬥": "無",
+   "推薦技能": "聆聽、偵查、圖書館",
+   "其他": ""
+  },
+  "title": "フカシカ▲▲▲",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "source": "https://booth.pm/zh-tw/items/3694163",
+  "storage": "https://drive.google.com/file/d/122clynWGrzrdrT1m98_E0IUbPFdGcTEd/view?usp=drive_link",
+  "cover": "images/owned/mxys0jpwcjma.webp",
+  "rules": "新舊卡皆可",
+  "synopsis": "",
+  "extra": "",
+  "id": "mxys39gwtfsq"
+ },
+ {
+  "players": "單人",
+  "info": {
    "人數": "單人",
    "時間": "語音3小時",
    "時代": "充滿現代與藍色調的美術館",
