@@ -159,7 +159,8 @@
   "rules": "無需創建角色。可使用舊卡遊玩。\n可能遺失角色。",
   "synopsis": "",
   "extra": "",
-  "id": "mxo3hez1qhkk"
+  "id": "mxo3hez1qhkk",
+  "played": true
  },
  {
   "players": "雙人",
