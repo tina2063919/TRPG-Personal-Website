@@ -1,6 +1,6 @@
 [
  {
-  "players": "單人",
+  "players": "KPLess",
   "info": {
    "人數": "單人/KPLess",
    "時間": "半語音2小時",
@@ -20,7 +20,8 @@
   "rules": "新舊卡皆可",
   "synopsis": "",
   "extra": "",
-  "id": "mxys39gwtfsq"
+  "id": "mxys39gwtfsq",
+  "played": true
  },
  {
   "players": "單人",
