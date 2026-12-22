@@ -3,6 +3,8 @@
    ============================================================ */
 
 const PLAYER_ORDER = { 單人: 1, 雙人: 2, 三人: 3, 四人: 4, 多人: 5 };
+// 持有劇本多一個 KPLess 選項（可開團本不需要）
+const OWNED_PLAYER_ORDER = { ...PLAYER_ORDER, KPLess: 6 };
 const INFO_KEYS = ["人數", "時間", "時代", "撕卡程度", "戰鬥", "推薦技能", "其他"];
 const DEFAULT_PROFILE_ROWS = ["姓名", "年齡", "身高", "體重", "國籍", "種族", "繪師"].map((k) => ({ k, v: "" }));
 
@@ -69,9 +71,10 @@ function ownedFields(all) {
   return [
     { key: "title", label: "劇本名稱", required: true, full: true },
     { key: "system", label: "系統", suggest: uniq(["CoC 6th", "CoC 7th", "エモクロアTRPG", ...all.map((x) => x.system)]) },
-    { key: "players", label: "人數", type: "select", options: ["單人", "雙人", "三人", "四人", "多人"] },
+    { key: "players", label: "人數", type: "select", options: Object.keys(OWNED_PLAYER_ORDER) },
     { key: "mt", label: "翻譯", type: "select", options: MT_OPTIONS },
     { key: "opened", label: "已開團", type: "bool", text: "已開團" },
+    { key: "played", label: "玩過", type: "bool", text: "玩過" },
     { key: "source", label: "劇本來源（網址）", placeholder: "https://" },
     { key: "storage", label: "存放處（網址）", placeholder: "https://（雲端硬碟等連結）" },
     { key: "cover", label: "封面圖", type: "image" },
@@ -357,7 +360,7 @@ async function pageOwned() {
   const { main } = await shell({ active: "owned", title: "持有劇本", iconName: "box" });
   if (!Store.admin) return loginRequired(main);
   const all = await loadOwned();
-  const D = { q: "", sys: "", ppl: "", mt: "", opened: "", sort: "", dir: "asc" };
+  const D = { q: "", sys: "", ppl: "", mt: "", opened: "", played: "", sort: "", dir: "asc" };
   const st = hashState(D);
   const systems = uniq(all.map((x) => x.system)).sort();
 
@@ -368,7 +371,7 @@ async function pageOwned() {
       <button class="btn primary admin-only" id="add">${icon("plus")}新增劇本</button>
       <div style="flex-basis:100%;height:0"></div>
       <select class="select" id="sys">${options(systems, st.sys, "全部系統")}</select>
-      <select class="select" id="ppl">${options(Object.keys(PLAYER_ORDER), st.ppl, "全部人數")}</select>
+      <select class="select" id="ppl">${options(Object.keys(OWNED_PLAYER_ORDER), st.ppl, "全部人數")}</select>
       <select class="select" id="mt">
         <option value="">翻譯：不限</option>
         ${MT_OPTIONS.map((v) => `<option value="${v}" ${st.mt === v ? "selected" : ""}>${v === "無" ? "無" : `翻譯：${v}`}</option>`).join("")}
@@ -377,6 +380,11 @@ async function pageOwned() {
         <option value="">已開團：不限</option>
         <option value="yes" ${st.opened === "yes" ? "selected" : ""}>已開團</option>
         <option value="no" ${st.opened === "no" ? "selected" : ""}>未開團</option>
+      </select>
+      <select class="select" id="played">
+        <option value="">玩過：不限</option>
+        <option value="yes" ${st.played === "yes" ? "selected" : ""}>玩過</option>
+        <option value="no" ${st.played === "no" ? "selected" : ""}>沒玩過</option>
       </select>
     </div>
     <div class="sortbar">
@@ -388,6 +396,7 @@ async function pageOwned() {
         <option value="players">排序：人數</option>
         <option value="mt">排序：翻譯</option>
         <option value="opened">排序：已開團</option>
+        <option value="played">排序：玩過</option>
       </select>
       <button class="btn" id="dir" title="切換升冪／降冪"></button>
     </div>
@@ -400,10 +409,11 @@ async function pageOwned() {
       (!st.sys || s.system === st.sys) &&
       (!st.ppl || s.players === st.ppl) &&
       (!st.mt || s.mt === st.mt) &&
-      (!st.opened || (st.opened === "yes") === !!s.opened));
+      (!st.opened || (st.opened === "yes") === !!s.opened) &&
+      (!st.played || (st.played === "yes") === !!s.played));
     if (st.sort) {
       const k = st.sort;
-      const val = (s) => (k === "players" ? PLAYER_ORDER[s.players] || 9 : k === "mt" ? MT_OPTIONS.indexOf(s.mt) : k === "opened" ? (s.opened ? 0 : 1) : String(s[k] || ""));
+      const val = (s) => (k === "players" ? OWNED_PLAYER_ORDER[s.players] || 9 : k === "mt" ? MT_OPTIONS.indexOf(s.mt) : k === "opened" || k === "played" ? (s[k] ? 0 : 1) : String(s[k] || ""));
       rows = [...rows].sort((a, b) => {
         const x = val(a), y = val(b);
         const c = typeof x === "number" ? x - y : x.localeCompare(y, "ja");
@@ -423,7 +433,7 @@ async function pageOwned() {
   };
 
   $("#q").oninput = (e) => { st.q = e.target.value; draw(); };
-  ["sys", "ppl", "mt", "opened"].forEach((k) => ($("#" + k).onchange = (e) => { st[k] = e.target.value; draw(); }));
+  ["sys", "ppl", "mt", "opened", "played"].forEach((k) => ($("#" + k).onchange = (e) => { st[k] = e.target.value; draw(); }));
   $("#sort").onchange = (e) => { st.sort = e.target.value; st.dir = "asc"; draw(); };
   $("#dir").onclick = () => { st.dir = st.dir === "asc" ? "desc" : "asc"; draw(); };
   $("#add").onclick = () => ownedCrud(all);
@@ -467,6 +477,7 @@ async function pageOwnedItem() {
       ${propRow("系統", "dice", pill(s.system, "purple"))}
       ${propRow("翻譯", "translate", s.mt === "無" ? pill("無") : pill(s.mt, "purple"))}
       ${propRow("已開團", "check", checkbox(s.opened))}
+      ${propRow("玩過", "check", checkbox(s.played))}
       ${propRow("劇本來源", "link", linkOut(s.source))}
       ${propRow("存放處", "box", linkOut(s.storage))}
     </tbody></table>
