@@ -2,6 +2,30 @@
  {
   "players": "KPLess",
   "info": {
+   "人數": "單人",
+   "時間": "1-2小時",
+   "時代": "現代",
+   "撕卡程度": "低",
+   "戰鬥": "無",
+   "推薦技能": "圖書館、目標鎖定、電器維修、醫學、神秘學、化學、電腦、心理學、生物學、電子工程學、天文學、物理學",
+   "其他": "雖然有機會接觸這些領域，但都不是必修的。"
+  },
+  "title": "空白の航海",
+  "system": "CoC 6th",
+  "mt": "繁中",
+  "opened": false,
+  "played": true,
+  "source": "https://booth.pm/zh-tw/items/3790708",
+  "storage": "https://drive.google.com/file/d/1WuZjDoBzgprRcS_mHhg0m1bNS5uA2OLD/view?usp=drive_link",
+  "cover": "images/owned/my17maqn9yjd.webp",
+  "rules": "新舊卡皆可",
+  "synopsis": "以「　」的身分送出「開機」發言之後，就會開始短短的旅程。",
+  "extra": "",
+  "id": "my17oncl914j"
+ },
+ {
+  "players": "KPLess",
+  "info": {
    "人數": "單人/KPLess",
    "時間": "半語音2小時",
    "時代": "現代日本",
