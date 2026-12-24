@@ -1,5 +1,34 @@
 [
  {
+  "role": "PL",
+  "year": "2026",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "KPLess"
+   },
+   {
+    "role": "PC",
+    "character": "小荷匠一",
+    "player": "夏夏"
+   }
+  ],
+  "title": "空白の航海",
+  "month": "12",
+  "system": "CoC 6th",
+  "ho": "",
+  "source": "https://booth.pm/zh-tw/items/3790708",
+  "replay": "",
+  "review": "https://www.plurk.com/p/3jjsmaj5by",
+  "cover": "",
+  "endings": [
+   "END - 往新天地的旅程"
+  ],
+  "body": "",
+  "id": "my17pzgpcjgh"
+ },
+ {
   "role": "GM",
   "year": "2026",
   "members": [
