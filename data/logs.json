@@ -1,5 +1,39 @@
 [
  {
+  "title": "∴故にサルバトロイド",
+  "role": "GM",
+  "year": "2026",
+  "members": [
+   {
+    "role": "KP",
+    "character": "",
+    "player": "夏夏"
+   },
+   {
+    "role": "HO1 不死之身",
+    "character": "神無月旬",
+    "player": "三號"
+   },
+   {
+    "role": "HO2 仿生人",
+    "character": "久世守",
+    "player": "莫昀"
+   }
+  ],
+  "source": "https://somu.booth.pm/items/4436875",
+  "month": "12",
+  "system": "CoC 6th",
+  "ho": "",
+  "replay": "",
+  "review": "",
+  "cover": "images/logs/my36dtmiddtl.webp",
+  "endings": [
+   "END —— 「永遠不會醒來的夢」"
+  ],
+  "body": "",
+  "id": "my36fd1z3qr9"
+ },
+ {
   "role": "PL",
   "year": "2026",
   "members": [
