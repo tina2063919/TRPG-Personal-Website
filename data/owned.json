@@ -1,5 +1,29 @@
 [
  {
+  "players": "單人",
+  "info": {
+   "人數": "單人",
+   "時間": "文字6-8小時",
+   "時代": "現代",
+   "撕卡程度": "機率不算高，但存在一種稱為「特殊生還」的失敗形式",
+   "戰鬥": "無",
+   "推薦技能": "聆聽、圖書館、閃避",
+   "其他": ""
+  },
+  "title": "月翳",
+  "system": "CoC 6th",
+  "mt": "無",
+  "opened": false,
+  "played": false,
+  "source": "https://sa9rifice.booth.pm/items/8896432",
+  "storage": "https://drive.google.com/drive/folders/1qZyQabXPyO2gNMQdtmUMMHfKY8yuncm7?usp=drive_link",
+  "cover": "images/owned/my2iveht0ahs.webp",
+  "rules": "新舊卡皆可",
+  "synopsis": "你知道今夜懸浮於天際的那一輪是滿月。\n** **\n心血來潮，便走出了門外。\n** **\n然而天際上，唯有漆黑的虛空張開大口，連一絲光影都看不見。\n陰影深邃，深不可測。\n聽見人群的喧囂，以及浪潮拍岸、退去時……的潮鳴聲。\n** **\n奇怪，這裡根本沒有海。\n** **\n總之，那輪完美的白月消失了。",
+  "extra": "",
+  "id": "my2ixwtsttam"
+ },
+ {
   "players": "KPLess",
   "info": {
    "人數": "單人",
